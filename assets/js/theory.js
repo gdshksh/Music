@@ -194,6 +194,7 @@
      音程：14 种（单八度内），从 root 出发的"低音 + 高音"对
      ------------------------------------------------------------------ */
   var INTERVALS = {
+    P1:  { label: '纯一度', semitones: 0,  formula: '根音 → 根音',       color: '完全重合' },
     m2:  { label: '小二度', semitones: 1,  formula: '根音 → 小三度 - 全音', color: '极近，摩擦感' },
     M2:  { label: '大二度', semitones: 2,  formula: '根音 → 全音',       color: '相邻，级进' },
     m3:  { label: '小三度', semitones: 3,  formula: '根音 → 小三度',     color: '柔和幽暗' },
@@ -233,7 +234,7 @@
   }
 
   /* 听辨用：随机返回一个音程 key（不含 A4/d5 与 TT 重复） */
-  var INTERVAL_KEYS = ['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'];
+  var INTERVAL_KEYS = ['P1','m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'];
   function randomInterval() {
     var key = INTERVAL_KEYS[Math.floor(Math.random() * INTERVAL_KEYS.length)];
     return key;

@@ -123,13 +123,18 @@
       toast.setAttribute('aria-live', 'polite');
       document.body.appendChild(toast);
     }
-    var notes = info.notes.map(function (n) { return n.name; }).join(' · ');
-    toast.innerHTML = '<b>' + info.symbol + '</b><span>' + notes + '　' + info.qualityLabel + '</span>';
+    /* 兼容三种 notes 格式：对象数组 / MIDI 数字数组 / 混合 */
+    var notesText = (info.notes || []).map(function (n) {
+      if (typeof n === 'number') return HT.pcName((n % 12 + 12) % 12);
+      if (n && typeof n === 'object') return n.name || HT.pcName((n.midi % 12 + 12) % 12);
+      return String(n);
+    }).join(' · ');
+    var symbol = info.symbol || info.label || '';
+    var quality = info.qualityLabel || info.color || '';
+    toast.innerHTML = '<b>' + symbol + '</b><span>' + notesText + '　' + quality + '</span>';
     toast.classList.add('is-show');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      toast.classList.remove('is-show');
-    }, 2200);
+    /* 常驻：不再自动消失，下一次试听覆盖内容 */
+    if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
   }
 
   /* ------------------------------------------------------------------
@@ -186,6 +191,11 @@
         mode: mode,
         duration: mode === 'block' ? 2.2 : 1.9,
         gap: 0.085
+      });
+      showToast({
+        symbol: el.textContent.trim() || el.getAttribute('aria-label') || 'MIDI 和弦',
+        notes: midis,
+        qualityLabel: '半音 ' + midis.join(' + ')
       });
       el.classList.add('is-playing');
       armRemove(el, Math.min(3200, Math.round((res.duration || 1.6) * 1000)));
@@ -281,10 +291,15 @@
       if (!btn._label) btn._label = btn.textContent;
       btn.classList.add('is-playing');
       btn.textContent = '停止播放';
+      /* 先显示进行起点 */
+      if (chords[0]) showToast(chords[0]);
       btn._seq = HT.playSequence(chords, {
         bpm: parseInt(btn.getAttribute('data-bpm') || '88', 10),
         beats: parseFloat(btn.getAttribute('data-beats') || '2'),
         mode: btn.getAttribute('data-mode') || 'block',
+        onstep: function (i) {
+          if (chords[i]) showToast(chords[i]);
+        },
         onend: function () {
           btn._seq = null;
           btn.classList.remove('is-playing');
