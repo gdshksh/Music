@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和弦的字母表 · 第一章 | 和声笔记</title>
+<meta name="description" content="第一章：从泛音列出发，认识音程、四种三和弦、五种七和弦、转位与扩展和弦；每个和弦都可以点击试听，并配和弦构造器与听辨实验。">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<button class="nav-toggle" id="navToggle" aria-label="打开目录" aria-expanded="false" aria-controls="rail">
+  <span></span><span></span><span></span>
+</button>
+<div class="rail-mask" id="railMask" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <a class="brand" href="index.html" title="返回课程主页">
+      <span class="brand__kicker">Harmony · Chapter 01</span>
+      <span class="brand__name">和声笔记<em>和弦篇</em></span>
+      <span class="brand__meta">12 节 · 约 28 分钟 · 全程可听</span>
+    </a>
+
+    <nav class="toc" aria-label="章节目录">
+      <ol>
+        <li><a href="#story"><span class="toc__num">00</span><span>先听三个音同时响起</span></a></li>
+        <li><a href="#pitch"><span class="toc__num">01</span><span>音高、音名与十二平均律</span></a></li>
+        <li><a href="#intervals"><span class="toc__num">02</span><span>音程：和弦的度量衡</span></a></li>
+        <li><a href="#triads"><span class="toc__num">03</span><span>四种三和弦</span></a></li>
+        <li><a href="#sevenths"><span class="toc__num">04</span><span>七和弦：再叠一个三度</span></a></li>
+        <li><a href="#inversions"><span class="toc__num">05</span><span>转位、低音与斜杠和弦</span></a></li>
+        <li><a href="#colors"><span class="toc__num">06</span><span>挂留、加音与六和弦</span></a></li>
+        <li><a href="#listening"><span class="toc__num">07</span><span>怎样听出一个和弦</span></a></li>
+        <li><a href="#pitfalls"><span class="toc__num">08</span><span>五个常见误区</span></a></li>
+        <li><a href="#lab"><span class="toc__num">09</span><span>动手实验室</span></a></li>
+        <li><a href="#quiz"><span class="toc__num">10</span><span>自测：你掌握了吗</span></a></li>
+        <li><a href="#glossary"><span class="toc__num">11</span><span>术语表与速查</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="rail__note">
+      <p>「和声是把同时发声的音，组织成有方向的时间。」</p>
+      <span>—— 本章所有和弦均由浏览器实时合成，无需联网</span>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main id="main">
+      <span id="top"></span>
+
+      <section class="chapter-masthead">
+        <a class="backlink" href="index.html">← 返回课程主页</a>
+        <p class="chapter-masthead__kicker reveal">Chapter 01 · Chords</p>
+        <h1 class="reveal" style="--d:60ms">和弦的字母表</h1>
+        <p class="chapter-masthead__lead reveal" style="--d:120ms">
+          在谈论和声之前，先学会辨认手里这些「音块」：它们由哪些音构成，
+          为什么听上去明亮或忧郁，以及同一个和弦为什么可以有不同低音。
+        </p>
+      </section>
+
+      <!-- ============================================================
+           00 · 序章
+           ============================================================ -->
+      <section class="chapter" id="story">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">00</span>
+          <p class="chapter__kicker">Prologue</p>
+          <h2>先听三个音同时响起</h2>
+          <p class="chapter__lead">
+            拨动一根弦，你听到的不止一个音。泛音在上面悄悄叠起，
+            其中最早被听见的几个，恰好组成一个大三和弦。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p class="dropcap">
+            任何一条振动的弦，都不会只发出一个频率。整条弦振动给出基音，
+            弦的二分之一、三分之一、四分之一处同时也在振动，产出一串越来越弱的
+            <b>泛音</b>。它们按整数倍频率排列：2 倍、3 倍、4 倍……
+          </p>
+          <p>
+            把前六个泛音按音高排出来，以 C 为基音，会得到
+            <span class="math">C–C–G–C–E–G</span>。
+            去掉重复的音，剩下的正是 <b>C、E、G</b>——一个 C 大三和弦。
+            换句话说，三和弦不是谁发明的，而是从单个音的自然泛音里「长」出来的。
+          </p>
+        </div>
+
+        <div class="case reveal">
+          <div class="case__board">
+            <div class="case__row">
+              <span class="case__player">泛音 1–2</span>
+              <span class="case__score">C · C</span>
+            </div>
+            <div class="case__row">
+              <span class="case__player">泛音 3</span>
+              <span class="case__score">G</span>
+            </div>
+            <div class="case__row">
+              <span class="case__player">泛音 4</span>
+              <span class="case__score">C</span>
+            </div>
+            <div class="case__row">
+              <span class="case__player">泛音 5</span>
+              <span class="case__score">E</span>
+            </div>
+            <div class="case__pot">基音 C　·　频率比 1 : 2 : 3 : 4 : 5 : 6</div>
+          </div>
+          <div class="case__reasoning">
+            <h3>把泛音一个个按顺序放出来</h3>
+            <p>
+              下面的按钮会从低到高依次播放这六个泛音。注意第 4、5、6 个泛音
+              合在一起时，耳朵会自动把它们归成一个熟悉的「明亮」音响。
+            </p>
+            <div class="control-row">
+              <button class="play-btn" id="overtonePlay" type="button">播放泛音列</button>
+              <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">直接听 C 大三和弦</button>
+            </div>
+            <p class="case__result">
+              这就是本章的起点：<b>和弦是音高的纵向组合</b>。
+              接下来要做的，是给这些组合一套准确的命名与度量方式。
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline reveal">
+          <h3 class="timeline__title">和弦概念的三次转身</h3>
+          <ol class="timeline__list">
+            <li>
+              <span class="timeline__year">9 世纪</span>
+              <div><b>奥尔加农</b><p>最初的复调只是给圣咏加一条平行声部，纯五度与纯八度被视为最协和。</p></div>
+            </li>
+            <li>
+              <span class="timeline__year">17 世纪</span>
+              <div><b>数字低音</b><p>和弦开始被当作独立单位记写，演奏者按低音上方的数字即兴补全声部。</p></div>
+            </li>
+            <li class="timeline__li--key">
+              <span class="timeline__year">18–19 世纪</span>
+              <div><b>功能和声</b><p>拉莫、里曼等人把和弦放回调性关系里，主、下属、属的功能框架逐渐成形。</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           01 · 音高
+           ============================================================ -->
+      <section class="chapter" id="pitch">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">01</span>
+          <p class="chapter__kicker">Pitch &amp; Names</p>
+          <h2>音高、音名与十二平均律</h2>
+          <p class="chapter__lead">
+            在键盘上，一个八度被切成十二个相等的半音。
+            这十二个键位，是所有和弦共用的坐标系。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            现代钢琴把每个八度均分为 <b>12 个半音</b>，相邻两个键的频率比固定为
+            <span class="math">2<sup>1/12</sup> ≈ 1.0595</span>。这套制度叫
+            <b>十二平均律</b>，它让任意调都能自由转调，代价是除了八度之外，
+            所有音程都略微偏离「纯」的整数比。
+          </p>
+          <p>
+            音名用 A–G 七个字母循环表示，遇到黑键就加升号（♯）或降号（♭）。
+            因此同一个黑键可能有两个名字：<b>C♯ 与 D♭ 是等音</b>，
+            音响完全相同，写法和功能意义却可能不同。
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>音名</th><th>唱名</th><th>半音位置</th><th>等音写法</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="sym">C</td><td>do</td><td class="mono">0</td><td class="dim">B♯ / D♭♭</td><td class="dim">大调最稳定的主音</td></tr>
+              <tr><td class="sym">D</td><td>re</td><td class="mono">2</td><td class="dim">C♯♯ / E♭♭</td><td class="dim">上主音</td></tr>
+              <tr><td class="sym">E</td><td>mi</td><td class="mono">4</td><td class="dim">F♭ / D♯♯</td><td class="dim">与 C 构成大三度</td></tr>
+              <tr><td class="sym">F</td><td>fa</td><td class="mono">5</td><td class="dim">E♯ / G♭♭</td><td class="dim">下属音</td></tr>
+              <tr><td class="sym">G</td><td>sol</td><td class="mono">7</td><td class="dim">F♯♯ / A♭♭</td><td class="dim">与 C 构成纯五度</td></tr>
+              <tr><td class="sym">A</td><td>la</td><td class="mono">9</td><td class="dim">G♯♯ / B♭♭</td><td class="dim">标准音 A4 = 440 Hz</td></tr>
+              <tr><td class="sym">B</td><td>si</td><td class="mono">11</td><td class="dim">C♭ / A♯♯</td><td class="dim">导音，倾向回到 C</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose reveal">
+          <p>
+            在代码与乐器通信里，音高常用 <b>MIDI 音高编号</b>表示：
+            C4（中央 C）是 60，每升高一个半音编号加一。频率则由
+            <span class="math">f = 440 × 2<sup>(m − 69)/12</sup></span> 给出。
+          </p>
+        </div>
+
+        <div class="lab-panel reveal">
+          <p class="lab-panel__title">试听键盘 · C3 – C5</p>
+          <div class="piano" id="pitchPiano"></div>
+          <div class="piano-legend">
+            <span>点击琴键试听</span>
+            <span>白键标音名，黑键标升降音</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           02 · 音程
+           ============================================================ -->
+      <section class="chapter" id="intervals">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">02</span>
+          <p class="chapter__kicker">Intervals</p>
+          <h2>音程：和弦的度量衡</h2>
+          <p class="chapter__lead">
+            两个音之间的距离叫音程。和弦的性质，几乎完全由其中的
+            三度、五度、七度决定。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            音程用「度数 + 性质」命名：C 到 E 是 <b>大三度</b>，包含 4 个半音；
+            C 到 E♭ 是 <b>小三度</b>，只有 3 个半音。这一个半音之差，
+            正是大调明亮、小调忧郁的根源。
+          </p>
+          <p>
+            下表把常用音程从 C 出发一一列出。点「听」可以先听 C，再听目标音，
+            建议闭上眼睛，只注意两个音之间的「距离感」。
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>音程</th><th>半音数</th><th>从 C 出发</th><th>听感</th><th>试听</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>纯一度</td><td class="mono">0</td><td class="sym">C – C</td><td class="dim">完全重合</td><td><button class="play-btn" type="button" data-interval="0">听</button></td></tr>
+              <tr><td>小二度</td><td class="mono">1</td><td class="sym">C – D♭</td><td class="dim">尖锐、紧张</td><td><button class="play-btn" type="button" data-interval="1">听</button></td></tr>
+              <tr><td>大二度</td><td class="mono">2</td><td class="sym">C – D</td><td class="dim">相邻、流动</td><td><button class="play-btn" type="button" data-interval="2">听</button></td></tr>
+              <tr><td>小三度</td><td class="mono">3</td><td class="sym">C – E♭</td><td class="dim">柔和、忧郁</td><td><button class="play-btn" type="button" data-interval="3">听</button></td></tr>
+              <tr><td>大三度</td><td class="mono">4</td><td class="sym">C – E</td><td class="dim">明亮、开阔</td><td><button class="play-btn" type="button" data-interval="4">听</button></td></tr>
+              <tr><td>纯四度</td><td class="mono">5</td><td class="sym">C – F</td><td class="dim">空旷、庄重</td><td><button class="play-btn" type="button" data-interval="5">听</button></td></tr>
+              <tr><td>三全音</td><td class="mono">6</td><td class="sym">C – F♯</td><td class="dim">不稳定、悬疑</td><td><button class="play-btn" type="button" data-interval="6">听</button></td></tr>
+              <tr><td>纯五度</td><td class="mono">7</td><td class="sym">C – G</td><td class="dim">稳固、中空</td><td><button class="play-btn" type="button" data-interval="7">听</button></td></tr>
+              <tr><td>小六度</td><td class="mono">8</td><td class="sym">C – A♭</td><td class="dim">宽广、略带阴影</td><td><button class="play-btn" type="button" data-interval="8">听</button></td></tr>
+              <tr><td>大六度</td><td class="mono">9</td><td class="sym">C – A</td><td class="dim">抒情、上扬</td><td><button class="play-btn" type="button" data-interval="9">听</button></td></tr>
+              <tr><td>小七度</td><td class="mono">10</td><td class="sym">C – B♭</td><td class="dim">圆润、带推力</td><td><button class="play-btn" type="button" data-interval="10">听</button></td></tr>
+              <tr><td>大七度</td><td class="mono">11</td><td class="sym">C – B</td><td class="dim">尖锐、悬在空中</td><td><button class="play-btn" type="button" data-interval="11">听</button></td></tr>
+              <tr><td>纯八度</td><td class="mono">12</td><td class="sym">C – C</td><td class="dim">同一个音的高层</td><td><button class="play-btn" type="button" data-interval="12">听</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">转位 · 一个省力的记忆法</span>
+          <p>
+            把音程的上方音移低八度，度数相加等于 9，性质「大小互换、纯留纯」：
+            大三度 ↔ 小六度，小三度 ↔ 大六度，纯四度 ↔ 纯五度。
+            所以记住三度，就等于同时记住了六度。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           03 · 三和弦
+           ============================================================ -->
+      <section class="chapter" id="triads">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">03</span>
+          <p class="chapter__kicker">Triads</p>
+          <h2>四种三和弦</h2>
+          <p class="chapter__lead">
+            两个三度叠起来就是三和弦。三度的「大小」组合不同，
+            产生四种基本形态：大三、小三、减三、增三。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            从根音往上，先叠一个三度，再叠一个三度，就得到三个音：
+            <b>根音 – 三音 – 五音</b>。根音到三音决定明暗，根音到五音决定稳定程度。
+            下面四个和弦都以 C 为根音，只有三音或五音发生变化，请连续点击对比。
+          </p>
+        </div>
+
+        <div class="chord-grid chord-grid--wide reveal">
+          <button class="chord-card" type="button" data-chord="C:maj" data-mode="block">
+            <span class="chord-card__sym">C</span>
+            <span class="chord-card__name">Major · 大三和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:min" data-mode="block">
+            <span class="chord-card__sym">Cm</span>
+            <span class="chord-card__name">Minor · 小三和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:dim" data-mode="block">
+            <span class="chord-card__sym">Cdim</span>
+            <span class="chord-card__name">Diminished · 减三和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:aug" data-mode="block">
+            <span class="chord-card__sym">Caug</span>
+            <span class="chord-card__name">Augmented · 增三和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+
+        <div class="control-row reveal">
+          <button class="play-btn" id="triadCompare" type="button">依次听四种三和弦</button>
+          <span class="value-badge">C · Cm · Cdim · Caug</span>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>和弦</th><th>结构</th><th>三音</th><th>五音</th><th>性格</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="sym">大三</td><td class="mono">大三度 + 小三度</td><td>大三度</td><td>纯五度</td><td class="dim">明亮、稳定，最常做「家」</td></tr>
+              <tr><td class="sym">小三</td><td class="mono">小三度 + 大三度</td><td>小三度</td><td>纯五度</td><td class="dim">柔和、内敛，常表达忧郁</td></tr>
+              <tr><td class="sym">减三</td><td class="mono">小三度 + 小三度</td><td>小三度</td><td>减五度</td><td class="dim">紧张、不稳定，强烈倾向解决</td></tr>
+              <tr><td class="sym">增三</td><td class="mono">大三度 + 大三度</td><td>大三度</td><td>增五度</td><td class="dim">对称、悬浮，方向感模糊</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout reveal">
+          <span class="callout__tag">结构速记</span>
+          <p>
+            大三和弦 = 大三度 + 小三度；小三和弦 = 小三度 + 大三度。
+            两者只交换了两个三度的顺序，情绪却完全相反。减三和弦把两个三度都压小，
+            增三和弦把两个三度都撑大——记忆可以靠「同时变大 / 同时变小」。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           04 · 七和弦
+           ============================================================ -->
+      <section class="chapter" id="sevenths">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">04</span>
+          <p class="chapter__kicker">Seventh Chords</p>
+          <h2>七和弦：再叠一个三度</h2>
+          <p class="chapter__lead">
+            在三和弦的顶上继续叠三度，就得到四个音的和弦。
+            它比三和弦多一层色彩，也多一股需要解决的力量。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            七和弦的命名由两部分组成：<b>三和弦的性质</b> + <b>七度的性质</b>。
+            例如 C 大三和弦加上大七度，记作 <b>Cmaj7</b>；
+            加上小七度，则记作 <b>C7</b>（属七和弦）。
+            两者只差一个半音，听感却从「温暖」变成「急着回家」。
+          </p>
+        </div>
+
+        <div class="chord-grid reveal">
+          <button class="chord-card" type="button" data-chord="C:maj7" data-mode="block">
+            <span class="chord-card__sym">Cmaj<sup>7</sup></span>
+            <span class="chord-card__name">大七和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:min7" data-mode="block">
+            <span class="chord-card__sym">Cm<sup>7</sup></span>
+            <span class="chord-card__name">小七和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:dom7" data-mode="block">
+            <span class="chord-card__sym">C<sup>7</sup></span>
+            <span class="chord-card__name">属七和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:m7b5" data-mode="block">
+            <span class="chord-card__sym">Cm<sup>7♭5</sup></span>
+            <span class="chord-card__name">半减七和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:dim7" data-mode="block">
+            <span class="chord-card__sym">Cdim<sup>7</sup></span>
+            <span class="chord-card__name">减七和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>记法</th><th>三和弦</th><th>七度</th><th>结构（半音）</th><th>常见场景</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="sym">Cmaj7</td><td>大三</td><td>大七度</td><td class="mono">0 · 4 · 7 · 11</td><td class="dim">都市流行、爵士抒情</td></tr>
+              <tr><td class="sym">Cm7</td><td>小三</td><td>小七度</td><td class="mono">0 · 3 · 7 · 10</td><td class="dim">R&amp;B、灵魂乐</td></tr>
+              <tr><td class="sym">C7</td><td>大三</td><td>小七度</td><td class="mono">0 · 4 · 7 · 10</td><td class="dim">属功能，强烈解决到 F</td></tr>
+              <tr><td class="sym">Cm7♭5</td><td>减三</td><td>小七度</td><td class="mono">0 · 3 · 6 · 10</td><td class="dim">小调 Ⅱ 级、爵士 Ⅱ–Ⅴ–Ⅰ</td></tr>
+              <tr><td class="sym">Cdim7</td><td>减三</td><td>减七度</td><td class="mono">0 · 3 · 6 · 9</td><td class="dim">戏剧性过渡、悬疑配乐</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--warn reveal">
+          <span class="callout__tag">命名陷阱</span>
+          <p>
+            <b>C7 不等于 Cmaj7</b>。前者是「大三和弦 + 小七度」的属七和弦，
+            后者是「大三和弦 + 大七度」。在乐谱上它们只差一个降号，
+            在功能上却常常一个负责「离开」，一个负责「停留」。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           05 · 转位
+           ============================================================ -->
+      <section class="chapter" id="inversions">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">05</span>
+          <p class="chapter__kicker">Inversions</p>
+          <h2>转位、低音与斜杠和弦</h2>
+          <p class="chapter__lead">
+            同样三个音，换一个音放在最低处，和弦的「重心」就变了。
+            转位不改变和弦身份，却改变它听起来有多稳定。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            以 C 大三和弦为例，三种排列方式分别是：
+            <b>原位</b>（C 在低音）、<b>第一转位</b>（E 在低音）、
+            <b>第二转位</b>（G 在低音）。流行乐谱常用斜杠记法：
+            <b>C/E</b> 读作「C 和弦，E 在低音」，<b>C/G</b> 同理。
+          </p>
+        </div>
+
+        <div class="control-row reveal">
+          <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">C　原位</button>
+          <button class="chord-chip" type="button" data-chord="C:maj" data-inv="1" data-mode="block">C/E　第一转位</button>
+          <button class="chord-chip" type="button" data-chord="C:maj" data-inv="2" data-mode="block">C/G　第二转位</button>
+          <button class="chord-chip" type="button" data-chord="C:maj7" data-inv="3" data-mode="block">Cmaj7/B　第三转位</button>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>转位</th><th>低音</th><th>斜杠写法</th><th>数字低音</th><th>稳定度</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>原位</td><td>根音</td><td class="mono">C</td><td class="mono">5 / 3</td><td class="dim">最稳定，适合做终点</td></tr>
+              <tr><td>第一转位</td><td>三音</td><td class="mono">C/E</td><td class="mono">6</td><td class="dim">较轻，常用于经过</td></tr>
+              <tr><td>第二转位</td><td>五音</td><td class="mono">C/G</td><td class="mono">6 / 4</td><td class="dim">不稳定，需要解决</td></tr>
+              <tr><td>第三转位</td><td>七音</td><td class="mono">Cmaj7/B</td><td class="mono">4 / 2</td><td class="dim">七和弦专属，张力最强</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">听低音，而不是听最高音</span>
+          <p>
+            判断转位时，先找到<b>最低的那个音</b>。很多初学者被右手的高音吸引，
+            误以为最高音就是根音。一个可靠的办法：先单独哼最低音，
+            再问「这个低音是和弦里的哪一个音」。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           06 · 挂留与加音
+           ============================================================ -->
+      <section class="chapter" id="colors">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">06</span>
+          <p class="chapter__kicker">Colors</p>
+          <h2>挂留、加音与六和弦</h2>
+          <p class="chapter__lead">
+            把三音换掉、在五音之上再加一个音，或者用六度代替七度，
+            都能让同一个根音呈现完全不同的颜色。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            <b>挂留和弦（sus）</b>把三度替换成二度或四度，因此既不是大三也不是小三，
+            听上去悬而未决；<b>加音和弦（add）</b>则保留三和弦，再额外加一个音，
+            例如 add9 在根音上方加九度，但不加七度。
+          </p>
+        </div>
+
+        <div class="chord-grid reveal">
+          <button class="chord-card" type="button" data-chord="C:sus2" data-mode="block">
+            <span class="chord-card__sym">Csus<sup>2</sup></span>
+            <span class="chord-card__name">挂二和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:sus4" data-mode="block">
+            <span class="chord-card__sym">Csus<sup>4</sup></span>
+            <span class="chord-card__name">挂四和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:add9" data-mode="block">
+            <span class="chord-card__sym">Cadd<sup>9</sup></span>
+            <span class="chord-card__name">加九和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:six" data-mode="block">
+            <span class="chord-card__sym">C<sup>6</sup></span>
+            <span class="chord-card__name">大六和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="chord-card" type="button" data-chord="C:maj9" data-mode="block">
+            <span class="chord-card__sym">Cmaj<sup>9</sup></span>
+            <span class="chord-card__name">大九和弦</span>
+            <span class="chord-card__notes"></span>
+            <span class="chord-card__play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>和弦</th><th>关键变化</th><th>有没有三音</th><th>听感与用法</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="sym">Csus2</td><td>三音 → 二度</td><td>无</td><td class="dim">空灵、开放，民谣吉他常用</td></tr>
+              <tr><td class="sym">Csus4</td><td>三音 → 四度</td><td>无</td><td class="dim">悬念、期待，常解决回 C</td></tr>
+              <tr><td class="sym">Cadd9</td><td>加九度，不加七度</td><td>有</td><td class="dim">明亮辽阔，流行抒情常见</td></tr>
+              <tr><td class="sym">C6</td><td>加六度，不加七度</td><td>有</td><td class="dim">复古、轻快，也可视为 Am7 的转位</td></tr>
+              <tr><td class="sym">Cmaj9</td><td>大七度 + 九度</td><td>有</td><td class="dim">通透、高级，爵士与 City Pop</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--history reveal">
+          <span class="callout__tag">一个有趣等式</span>
+          <p>
+            <b>C6 = Am7/C</b>。C–E–G–A 这四个音，既可以理解成「C 加六度」，
+            也可以理解成「A 小七和弦，C 在低音」。同一个音块，换一个根音视角，
+            名字和功能都会变——这正是和声分析里「看上下文」的重要性。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           07 · 听辨
+           ============================================================ -->
+      <section class="chapter" id="listening">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">07</span>
+          <p class="chapter__kicker">Listening</p>
+          <h2>怎样听出一个和弦</h2>
+          <p class="chapter__lead">
+            听辨不是玄学，而是一套固定的检查顺序：
+            先听低音，再听三度，最后听七度与延伸音。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            第一次听到一个和弦时，不要试图同时抓住四个音。把注意力分成三层，
+            每次只回答一个问题：
+          </p>
+        </div>
+
+        <ol class="steps-list reveal">
+          <li>
+            <span class="steps-list__tag">第一层 · 低音</span>
+            最低的音是哪个？它往往决定和弦的根音或转位。先哼出低音，再往上找。
+          </li>
+          <li>
+            <span class="steps-list__tag">第二层 · 三度</span>
+            三音离根音是大三度还是小三度？这一秒就能判断明亮或忧郁，
+            也就分出了大三和弦与小三和弦。
+          </li>
+          <li>
+            <span class="steps-list__tag">第三层 · 七度与色彩</span>
+            顶上有没有一个「多出来」的音？它是大七度（离根音 11 个半音）、
+            小七度（10 个半音），还是九度、六度？这一步决定和弦的完整名字。
+          </li>
+        </ol>
+
+        <div class="control-row reveal">
+          <span class="value-badge">对比练习</span>
+          <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">C</button>
+          <button class="chord-chip" type="button" data-chord="C:min" data-mode="block">Cm</button>
+          <button class="chord-chip" type="button" data-chord="C:dom7" data-mode="block">C7</button>
+          <button class="chord-chip" type="button" data-chord="C:maj7" data-mode="block">Cmaj7</button>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">练习建议</span>
+          <p>
+            每天用两分钟，随机点四个和弦，先不看名字，凭听感判断「大 / 小 / 有七度」，
+            再点开答案。比起一次听二十个，短而频繁的练习更符合记忆规律。
+            复习页的听辨模式会自动按间隔安排题目。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           08 · 误区
+           ============================================================ -->
+      <section class="chapter" id="pitfalls">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">08</span>
+          <p class="chapter__kicker">Pitfalls</p>
+          <h2>五个常见误区</h2>
+          <p class="chapter__lead">
+            这些说法听上去都很有道理，却会在分析乐谱时把你带偏。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th style="width:36%">常见说法</th><th>更准确的理解</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>「和弦必须三个音同时响」</b></td>
+                <td class="dim">分解和弦、琶音同样是和弦。和弦的本质是一组音高关系，而不是发声方式。</td>
+              </tr>
+              <tr>
+                <td><b>「C/E 是 E 和弦」</b></td>
+                <td class="dim">斜杠右边只说明低音。C/E 仍是 C 和弦的第一转位，E 只是最低音。</td>
+              </tr>
+              <tr>
+                <td><b>「增三和弦就是更响的大三和弦」</b></td>
+                <td class="dim">增三和弦的五音升高半音，形成两个大三度，听感悬浮且方向不明，与音量无关。</td>
+              </tr>
+              <tr>
+                <td><b>「sus 和弦是另一种大三和弦」</b></td>
+                <td class="dim">sus 和弦没有三音，因此既不是大也不是小；它制造的是「等待解决」的状态。</td>
+              </tr>
+              <tr>
+                <td><b>「C7 就是 Cmaj7 的简写」</b></td>
+                <td class="dim">C7 的七度是小七度，Cmaj7 的七度是大七度。爵士谱里尤其不能混写。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--warn reveal">
+          <span class="callout__tag">一个检验方法</span>
+          <p>
+            每当你怀疑自己认错和弦，回到三个数字：<b>根音、三音、七音</b>。
+            把这三个音单独唱出来，再判断它们之间的距离。名字自然会浮现。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           09 · 实验室
+           ============================================================ -->
+      <section class="chapter" id="lab">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">09</span>
+          <p class="chapter__kicker">Laboratory</p>
+          <h2>动手实验室</h2>
+          <p class="chapter__lead">
+            三个小实验：亲手构造和弦、在键盘上查看音阶，
+            再用耳朵做一次快速听辨。
+          </p>
+        </header>
+
+        <!-- 实验 01 -->
+        <div class="lab reveal" id="builderLab">
+          <header class="lab__head">
+            <div>
+              <h3>实验 01 · 和弦构造器</h3>
+              <p>任选根音与性质，音符、公式与键盘会同步更新</p>
+            </div>
+            <span class="lab__tag">Interactive</span>
+          </header>
+          <div class="lab__body">
+            <div class="lab-panel">
+              <p class="lab-panel__title">Step 01 · 选择根音与和弦性质</p>
+              <div class="control-row">
+                <label>根音 <select id="builderRoot" aria-label="选择根音"></select></label>
+                <div class="seg" id="builderQuality" role="group" aria-label="选择和弦性质"></div>
+              </div>
+              <div class="readout" id="builderSymbol">C<small>大三和弦</small></div>
+              <div class="note-list" id="builderNotes"></div>
+            </div>
+
+            <div class="lab-panel">
+              <p class="lab-panel__title">Step 02 · 在键盘上查看与试听</p>
+              <div class="piano" id="builderPiano"></div>
+              <div class="piano-legend">
+                <span><i style="background:#e3a982"></i>和弦音</span>
+                <span>点击琴键可单独试听</span>
+              </div>
+              <div class="control-row">
+                <button class="play-btn" id="builderBlock" type="button">整和弦</button>
+                <button class="play-btn" id="builderArp" type="button">分解和弦</button>
+                <span class="value-badge" id="builderFormula">1 · 3 · 5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实验 02 -->
+        <div class="lab reveal" id="scaleLab">
+          <header class="lab__head">
+            <div>
+              <h3>实验 02 · 音阶高亮</h3>
+              <p>切换调式，观察哪些琴键属于这条音阶</p>
+            </div>
+            <span class="lab__tag">Keyboard</span>
+          </header>
+          <div class="lab__body">
+            <div class="lab-panel">
+              <p class="lab-panel__title">选择音阶</p>
+              <div class="control-row">
+                <div class="seg" id="scaleSwitch" role="group" aria-label="选择音阶">
+                  <button type="button" data-scale="C:major" class="is-active">C 大调</button>
+                  <button type="button" data-scale="A:naturalMinor">A 自然小调</button>
+                  <button type="button" data-scale="A:harmonicMinor">A 和声小调</button>
+                </div>
+              </div>
+              <div class="piano" id="scalePiano"></div>
+              <div class="piano-legend">
+                <span><i style="background:#e3a982"></i>音阶音</span>
+                <span id="scaleCaption">C 大调：C · D · E · F · G · A · B</span>
+              </div>
+              <div class="readout" id="scaleReadout">C4<small>点击键盘上的任意琴键</small></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实验 03 -->
+        <div class="lab reveal" id="earLab">
+          <header class="lab__head">
+            <div>
+              <h3>实验 03 · 三和弦听辨</h3>
+              <p>随机播放一个大三、小三、减三、增三或属七和弦</p>
+            </div>
+            <span class="lab__tag">Ear Training</span>
+          </header>
+          <div class="lab__body">
+            <div class="lab-panel">
+              <div class="control-row control-row--between">
+                <button class="play-btn" id="earPlay" type="button">播放和弦</button>
+                <span class="value-badge" id="earScore">0 / 0</span>
+              </div>
+              <div class="ear-options" id="earOptions">
+                <button type="button" data-q="maj">大三和弦</button>
+                <button type="button" data-q="min">小三和弦</button>
+                <button type="button" data-q="dim">减三和弦</button>
+                <button type="button" data-q="aug">增三和弦</button>
+                <button type="button" data-q="dom7">属七和弦</button>
+                <button type="button" data-q="maj7">大七和弦</button>
+              </div>
+              <p class="ear-feedback" id="earFeedback">点击「播放和弦」，再选择你听到的性质。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           10 · 自测
+           ============================================================ -->
+      <section class="chapter" id="quiz">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">10</span>
+          <p class="chapter__kicker">Quiz</p>
+          <h2>自测：你掌握了吗</h2>
+          <p class="chapter__lead">五道题，选完即可看到解析。需要时可以点开和弦再听一遍。</p>
+        </header>
+
+        <div class="quiz reveal">
+          <div class="quiz-item" data-answer="0">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q1</span><span>C–E–G 这三个音构成什么和弦？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">C 大三和弦</button>
+              <button class="quiz-option" type="button" data-key="B">C 小三和弦</button>
+              <button class="quiz-option" type="button" data-key="C">C 减三和弦</button>
+              <button class="quiz-option" type="button" data-key="D">C 增三和弦</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>C 到 E 是大三度（4 个半音），E 到 G 是小三度（3 个半音），因此是大三和弦。可以点 <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">C</button> 对照。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="2">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q2</span><span>小三和弦的结构是？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">大三度 + 大三度</button>
+              <button class="quiz-option" type="button" data-key="B">大三度 + 小三度</button>
+              <button class="quiz-option" type="button" data-key="C">小三度 + 大三度</button>
+              <button class="quiz-option" type="button" data-key="D">小三度 + 小三度</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>小三和弦从根音先叠小三度，再叠大三度；反过来（大三度 + 小三度）就是大三和弦。点 <button class="chord-chip" type="button" data-chord="C:min" data-mode="block">Cm</button> 试听。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="1">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q3</span><span>C7 与 Cmaj7 的关键区别是？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">C7 没有五音</button>
+              <button class="quiz-option" type="button" data-key="B">C7 的七度是小七度，Cmaj7 是大七度</button>
+              <button class="quiz-option" type="button" data-key="C">C7 是小三和弦</button>
+              <button class="quiz-option" type="button" data-key="D">Cmaj7 多了一个九度</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>两者都是大三和弦，差别只在七度：C7 的小七度是 B♭，Cmaj7 的大七度是 B。对比 <button class="chord-chip" type="button" data-chord="C:dom7" data-mode="block">C7</button> 与 <button class="chord-chip" type="button" data-chord="C:maj7" data-mode="block">Cmaj7</button>。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="3">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q4</span><span>C/E 表示什么？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">E 大三和弦，C 在低音</button>
+              <button class="quiz-option" type="button" data-key="B">C 与 E 两个音组成的二音和弦</button>
+              <button class="quiz-option" type="button" data-key="C">C 增三和弦</button>
+              <button class="quiz-option" type="button" data-key="D">C 和弦第一转位，E 在低音</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>斜杠左边是和弦，右边是低音。C/E 仍是 C 大三和弦，只是把三音 E 放到最低处，属于第一转位。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="2">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q5</span><span>Cadd9 与 C9 的差别是？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">完全一样</button>
+              <button class="quiz-option" type="button" data-key="B">Cadd9 多一个小七度</button>
+              <button class="quiz-option" type="button" data-key="C">C9 含小七度，Cadd9 不含七度</button>
+              <button class="quiz-option" type="button" data-key="D">Cadd9 没有三音</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>「9」是七和弦的延伸，默认包含小七度；「add9」只加九度、不加七度。对比 <button class="chord-chip" type="button" data-chord="C:add9" data-mode="block">Cadd9</button> 与 <button class="chord-chip" type="button" data-chord="C:nine" data-mode="block">C9</button>。</p>
+          </div>
+
+          <div class="quiz-score">
+            <span>得分 <b data-quiz-score>0</b> / <b data-quiz-total>5</b></span>
+            <span data-quiz-state>点选选项查看解析</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           11 · 术语表
+           ============================================================ -->
+      <section class="chapter" id="glossary">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">11</span>
+          <p class="chapter__kicker">Glossary</p>
+          <h2>术语表与速查</h2>
+          <p class="chapter__lead">本章出现的核心词，按首次出现的顺序排列。</p>
+        </header>
+
+        <div class="glossary reveal">
+          <dl class="gloss-grid">
+            <div class="gloss-item"><dt>泛音 <span>Overtone</span></dt><dd>一条弦除基音外，按整数倍频率同时振动的成分。前几个泛音常组成大三和弦。</dd></div>
+            <div class="gloss-item"><dt>半音 <span>Semitone</span></dt><dd>十二平均律中最小的音高单位，钢琴上相邻两个键的距离。</dd></div>
+            <div class="gloss-item"><dt>等音 <span>Enharmonic</span></dt><dd>音高相同、写法不同的音，如 C♯ 与 D♭。意义随调性上下文变化。</dd></div>
+            <div class="gloss-item"><dt>音程 <span>Interval</span></dt><dd>两个音之间的距离，用度数与性质共同描述，如大三度、纯五度。</dd></div>
+            <div class="gloss-item"><dt>三和弦 <span>Triad</span></dt><dd>由根音、三音、五音叠置而成的三个音的和弦。</dd></div>
+            <div class="gloss-item"><dt>七和弦 <span>Seventh Chord</span></dt><dd>在三和弦上再叠一个三度，形成四个音的和弦。</dd></div>
+            <div class="gloss-item"><dt>转位 <span>Inversion</span></dt><dd>把和弦的低音换成三音、五音或七音，和弦身份不变，稳定度改变。</dd></div>
+            <div class="gloss-item"><dt>斜杠和弦 <span>Slash Chord</span></dt><dd>用「和弦 / 低音」标明转位或特殊低音的写法，如 C/E。</dd></div>
+            <div class="gloss-item"><dt>挂留和弦 <span>Suspension</span></dt><dd>用二度或四度替换三音，缺少大小性质，产生等待解决的感觉。</dd></div>
+            <div class="gloss-item"><dt>加音和弦 <span>Added Tone</span></dt><dd>在三和弦基础上额外加入九度、六度等色彩音，但不改变基本性质。</dd></div>
+            <div class="gloss-item"><dt>减七和弦 <span>Diminished 7th</span></dt><dd>由三个小三度叠成，四个音等距排列，张力极强。</dd></div>
+            <div class="gloss-item"><dt>声部 <span>Voice</span></dt><dd>和弦中每一个独立的音高线条；下一章会讨论它们如何平稳移动。</dd></div>
+          </dl>
+        </div>
+
+        <div class="control-row reveal">
+          <button class="play-btn" type="button" data-chord="C:maj" data-mode="block">再听一次 C</button>
+          <a class="btn btn--ghost btn--sm" href="review.html">去复习页巩固 →</a>
+        </div>
+      </section>
+
+      <nav class="chapter-nav reveal" aria-label="章节导航">
+        <a href="index.html">
+          <small>← 返回</small>
+          <b>课程主页</b>
+        </a>
+        <a href="chapter-02-functions.html">
+          <small>下一章 →</small>
+          <b>调内和弦与功能</b>
+        </a>
+      </nav>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <div>
+            <div class="site-footer__brand">和声笔记 · Harmony Notes</div>
+            <p>第一章 · 和弦的字母表　|　全部音响由 Web Audio 实时合成</p>
+          </div>
+          <p class="site-footer__meta">建议配合复习页使用 · 1 / 2 / 4 / 7 / 15 天</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/theory.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/glossary.js"></script>
+<script src="assets/js/chapter-01.js"></script>
+</body>
+</html>

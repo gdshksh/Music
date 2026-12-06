@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1a17">
+<title>第二章 · 调内和弦与功能 | 和声笔记 手机版</title>
+<meta name="description" content="把和弦放回调里：级数、功能圈、终止式，以及副属和弦与借用和弦。">
+<link rel="stylesheet" href="assets/css/mobile.css">
+<script src="../assets/js/theory.js"></script>
+<script src="../assets/js/main.js"></script>
+</head>
+<body>
+
+<a class="m-skip" href="#main">跳到正文</a>
+
+<header class="m-topnav">
+  <a class="m-topnav__back" href="index.html">‹</a>
+  <div class="m-topnav__title">第二章 · 功能篇</div>
+  <a class="m-topnav__cta" href="../chapter-02-functions.html">桌面</a>
+</header>
+
+<div class="m-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<div class="m-shell">
+  <main class="m-main" id="main">
+
+    <section class="m-chapter-head" style="background:linear-gradient(140deg,#3a56a8 0%,#2a3f73 100%)">
+      <p class="m-chapter-head__kicker" style="color:#a4b8e0">Chapter 02 · Functions</p>
+      <h1>调内和弦与功能</h1>
+      <p class="m-chapter-head__lead">
+        把一个和弦放回调里，它就不再只是 Cm 或 G7，而是有了「身份」——
+        级数、功能，以及该去哪里。
+      </p>
+    </section>
+
+    <nav class="m-toc" id="toc">
+      <button class="m-toc__toggle" type="button">本章目录</button>
+      <div class="m-toc__body">
+        <ol class="m-toc__list">
+          <li><a href="#story"><span class="m-toc__num">00</span>为什么最后一个像家</a></li>
+          <li><a href="#scale"><span class="m-toc__num">01</span>大调音阶与七个级数</a></li>
+          <li><a href="#diatonic"><span class="m-toc__num">02</span>顺阶三和弦一览</a></li>
+          <li><a href="#functions"><span class="m-toc__num">03</span>功能圈：T → S → D → T</a></li>
+          <li><a href="#cadences"><span class="m-toc__num">04</span>四种终止式</a></li>
+          <li><a href="#minor"><span class="m-toc__num">05</span>小调：三种音阶</a></li>
+          <li><a href="#secondary"><span class="m-toc__num">06</span>副属和弦</a></li>
+          <li><a href="#mixture"><span class="m-toc__num">07</span>借用和弦</a></li>
+          <li><a href="#lab"><span class="m-toc__num">08</span>功能实验室</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- 00 序 -->
+    <section class="m-section" id="story">
+      <div class="m-section__num">00</div>
+      <p class="m-section__kicker">Prologue</p>
+      <h2 class="m-section__title">为什么最后一个和弦像「家」</h2>
+      <p class="m-section__lead">
+        同样是三个音，有的和弦听上去安定，有的非要往下走才能舒服。
+        这种不同，就是功能。
+      </p>
+      <div class="m-callout m-callout--accent">
+        <p>🔄 <b>核心循环：</b>主(T)稳 → 下属(S)张 → 属(D)紧 → 主(T)归。像呼吸：吸-张-紧-呼。</p>
+      </div>
+    </section>
+
+    <!-- 01 音阶与级数 -->
+    <section class="m-section" id="scale">
+      <div class="m-section__num">01</div>
+      <p class="m-section__kicker">Scale Degrees</p>
+      <h2 class="m-section__title">大调音阶与七个级数</h2>
+      <p class="m-section__lead">
+        C 大调音阶有 C D E F G A B 七个音，每个音上都能叠三和弦。
+        它们从 Ⅰ 到 Ⅶ 编号。
+      </p>
+      <div class="m-chord-grid">
+        <button class="m-chord-btn" type="button" data-chord="C:maj" data-mode="block">
+          <div class="m-chord-btn__sym">Ⅰ · C</div>
+          <div class="m-chord-btn__name">主和弦 · 稳定</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="D:min" data-mode="block">
+          <div class="m-chord-btn__sym">ⅱ · Dm</div>
+          <div class="m-chord-btn__name">上主 · 小</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="E:min" data-mode="block">
+          <div class="m-chord-btn__sym">ⅲ · Em</div>
+          <div class="m-chord-btn__name">中音 · 小</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="F:maj" data-mode="block">
+          <div class="m-chord-btn__sym">Ⅳ · F</div>
+          <div class="m-chord-btn__name">下属 · 大</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="G:maj" data-mode="block">
+          <div class="m-chord-btn__sym">Ⅴ · G</div>
+          <div class="m-chord-btn__name">属 · 大</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="A:min" data-mode="block">
+          <div class="m-chord-btn__sym">ⅵ · Am</div>
+          <div class="m-chord-btn__name">下中音 · 小</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="B:dim" data-mode="block">
+          <div class="m-chord-btn__sym">ⅶ° · Bdim</div>
+          <div class="m-chord-btn__name">导音 · 减</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="C:maj" data-mode="block">
+          <div class="m-chord-btn__sym">Ⅰ · C</div>
+          <div class="m-chord-btn__name">回到主</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 03 功能圈 -->
+    <section class="m-section" id="functions">
+      <div class="m-section__num">03</div>
+      <p class="m-section__kicker">Harmonic Function</p>
+      <h2 class="m-section__title">功能圈：T → S → D → T</h2>
+      <p class="m-section__lead">
+        七个和弦被归成三组功能。功能之间有大致的走向规则。
+      </p>
+      <div class="m-prose">
+        <p>
+          <b>Tonic (T) 主功能：</b>Ⅰ 是绝对核心，像「家」。
+        </p>
+        <p>
+          <b>Subdominant (S) 下属功能：</b>Ⅳ、ⅱ、ⅵ，像「出门走走」。
+        </p>
+        <p>
+          <b>Dominant (D) 属功能：</b>Ⅴ、ⅶ°、ⅲ，像「想回家了」。
+        </p>
+      </div>
+      <div class="m-callout m-callout--gold">
+        <p>🎯 <b>黄金进行：</b>T → S → D → T（Ⅰ → Ⅳ → Ⅴ → Ⅰ）是人类写了几百年的套路，因为它天然好听。</p>
+      </div>
+    </section>
+
+    <!-- 04 终止式 -->
+    <section class="m-section" id="cadences">
+      <div class="m-section__num">04</div>
+      <p class="m-section__kicker">Cadences</p>
+      <h2 class="m-section__title">四种终止式</h2>
+      <p class="m-section__lead">
+        和弦进行的「句号」。不同的结尾，感觉完全不同。
+      </p>
+      <div class="m-chord-grid">
+        <button class="m-chord-btn" type="button" data-progression="C:maj,G:maj,C:maj">
+          <div class="m-chord-btn__sym">正格</div>
+          <div class="m-chord-btn__name">Ⅴ → Ⅰ · 圆满</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-progression="C:maj,F:maj,C:maj">
+          <div class="m-chord-btn__sym">变格</div>
+          <div class="m-chord-btn__name">Ⅳ → Ⅰ · 温柔</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-progression="C:maj,G:maj,A:min">
+          <div class="m-chord-btn__sym">阻碍</div>
+          <div class="m-chord-btn__name">Ⅴ → ⅵ · 没回</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-progression="C:maj,G:maj">
+          <div class="m-chord-btn__sym">半终止</div>
+          <div class="m-chord-btn__name">停在 Ⅴ · 未完</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 05 小调 -->
+    <section class="m-section" id="minor">
+      <div class="m-section__num">05</div>
+      <p class="m-section__kicker">Minor Keys</p>
+      <h2 class="m-section__title">小调：三种音阶，三种色彩</h2>
+      <p class="m-section__lead">
+        小调比大调多一个选择题——第七音要升还是不升？
+      </p>
+      <div class="m-chord-grid">
+        <button class="m-chord-btn" type="button" data-chord="A:min" data-mode="block">
+          <div class="m-chord-btn__sym">A 自然小调</div>
+          <div class="m-chord-btn__name">像弹白键</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="A:min" data-mode="block">
+          <div class="m-chord-btn__sym">A 和声小调</div>
+          <div class="m-chord-btn__name">升七级 · 张力</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="A:min" data-mode="block">
+          <div class="m-chord-btn__sym">A 旋律小调</div>
+          <div class="m-chord-btn__name">上行升六七级</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 06 副属 -->
+    <section class="m-section" id="secondary">
+      <div class="m-section__num">06</div>
+      <p class="m-section__kicker">Secondary Dominants</p>
+      <h2 class="m-section__title">副属和弦：临时借来的导音</h2>
+      <p class="m-section__lead">
+        任何一个和弦前面，都可以放一个「它的属七和弦」，让那个和弦瞬间变得有期待。
+      </p>
+      <div class="m-chord-grid">
+        <button class="m-chord-btn" type="button" data-progression="C:maj,D:dom7,G:maj">
+          <div class="m-chord-btn__sym">D<sup>7</sup> → G</div>
+          <div class="m-chord-btn__name">Ⅴ/Ⅴ · 强推进</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-progression="C:maj,E:dom7,A:min">
+          <div class="m-chord-btn__sym">E<sup>7</sup> → Am</div>
+          <div class="m-chord-btn__name">Ⅴ/ⅵ</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 07 借用 -->
+    <section class="m-section" id="mixture">
+      <div class="m-section__num">07</div>
+      <p class="m-section__kicker">Modal Mixture</p>
+      <h2 class="m-section__title">借用和弦与调式交替</h2>
+      <p class="m-section__lead">
+        大调里偷偷拿来几个小调的和弦，一下就有了「电影感」。
+      </p>
+      <div class="m-chord-grid">
+        <button class="m-chord-btn" type="button" data-chord="F:min" data-mode="block">
+          <div class="m-chord-btn__sym">♭Bmaj</div>
+          <div class="m-chord-btn__name">Ⅳm · 忽然暗</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+        <button class="m-chord-btn" type="button" data-chord="D:dom7" data-mode="block">
+          <div class="m-chord-btn__sym">♭VII · B♭</div>
+          <div class="m-chord-btn__name">平行大调借来</div>
+          <span class="m-chord-btn__play">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 08 实验室 -->
+    <section class="m-section" id="lab">
+      <div class="m-section__num">08</div>
+      <p class="m-section__kicker">Laboratory</p>
+      <h2 class="m-section__title">功能实验室</h2>
+      <div class="m-lab">
+        <div class="m-lab__head">
+          <h3>级数播放器</h3>
+          <span class="m-lab__head__badge">LIVE</span>
+        </div>
+        <div class="m-lab__body">
+          <div class="m-lab__row">
+            <label class="m-lab__label">调性</label>
+            <select class="m-lab__select" id="funcKey">
+              <option value="C">C 大调</option><option value="D">D 大调</option>
+              <option value="G">G 大调</option><option value="A">A 小调</option>
+              <option value="E">E 小调</option>
+            </select>
+          </div>
+          <div class="m-lab__chord-display">
+            <div class="m-lab__sym" id="funcDegree">Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ</div>
+          </div>
+          <button class="m-lab__play-btn" id="funcPlayAll" type="button">▶ 顺阶逐个播放</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="m-chapter-nav">
+      <a href="chapter-01-chords.html">
+        <span class="m-chapter-nav__label">← 上一章</span>
+        <span class="m-chapter-nav__title">和弦的字母表</span>
+      </a>
+      <a href="chapter-03-voice-leading.html">
+        <span class="m-chapter-nav__label">下一章 →</span>
+        <span class="m-chapter-nav__title">声部进行</span>
+      </a>
+    </nav>
+
+  </main>
+</div>
+
+<nav class="m-tabbar">
+  <a class="m-tabbar__item" href="index.html">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    <span>首页</span>
+  </a>
+  <a class="m-tabbar__item is-active" href="chapter-02-functions.html">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+    <span>章节</span>
+  </a>
+  <a class="m-tabbar__item" href="review.html">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.5L4 17.5V4z"/><path d="M8 9h8M8 12h5"/></svg>
+    <span>复习</span>
+  </a>
+</nav>
+
+<script>
+(function () {
+  var toc = document.getElementById('toc');
+  var btn = toc.querySelector('.m-toc__toggle');
+  btn.addEventListener('click', function () { toc.classList.toggle('is-open'); });
+
+  var bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement;
+    var total = h.scrollHeight - h.clientHeight;
+    bar.style.width = (total > 0 ? h.scrollTop / total * 100 : 0) + '%';
+  }, { passive: true });
+
+  // 和弦试听
+  document.querySelectorAll('[data-chord]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (!window.HT) return;
+      var parts = el.dataset.chord.split(':');
+      HT.playChord(parts[0], parts[1], { mode: el.dataset.mode || 'block' });
+    });
+  });
+
+  // 进行试听
+  document.querySelectorAll('[data-progression]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (!window.HT) return;
+      var seq = el.dataset.progression.split(',').map(function (c) {
+        var p = c.split(':');
+        return { root: p[0], quality: p[1] };
+      });
+      HT.playSequence(seq, { bpm: 96, beats: 1, mode: 'block' });
+    });
+  });
+
+  // 级数播放
+  var keySel = document.getElementById('funcKey');
+  var playAll = document.getElementById('funcPlayAll');
+  var degreeDisplay = document.getElementById('funcDegree');
+  var roman = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ'];
+
+  function isMinorKey(root) { return ['A', 'E', 'B'].indexOf(root) >= 0; }
+
+  playAll.addEventListener('click', function () {
+    if (!window.HT) return;
+    var root = keySel.value;
+    var isMin = isMinorKey(root);
+    var degrees = [];
+    for (var i = 1; i <= 7; i++) {
+      degrees.push(HT.degreeChord(root, isMin ? 'minor' : 'major', i));
+    }
+    HT.playSequence(degrees, { bpm: 88, beats: 1.5, mode: 'block' });
+  });
+})();
+</script>
+</body>
+</html>

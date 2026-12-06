@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和声笔记 · 从基础和弦到和声学 | 课程主页</title>
+<meta name="description" content="一份可以点着听的和声学笔记：从音程、三和弦、七和弦出发，走进调内功能、声部进行与常用和弦进行，并用艾宾浩斯间隔复习把知识留住。">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="home">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="home-nav">
+  <div class="home-nav__inner">
+    <a class="home-nav__brand" href="index.html" aria-label="和声笔记课程主页">
+      <span class="home-nav__mark" aria-hidden="true">♭</span>
+      <span class="home-nav__word">
+        <b>和声笔记</b>
+        <small>Harmony Notes</small>
+      </span>
+    </a>
+    <nav class="home-nav__links" aria-label="主导航">
+      <a href="#map">课程地图</a>
+      <a href="chapter-01-chords.html">第一章</a>
+      <a href="chapter-02-functions.html">第二章</a>
+      <a href="chapter-03-voice-leading.html">第三章</a>
+      <a href="chapter-04-progressions.html">第四章</a>
+      <a href="chapter-05-modes.html">第五章</a>
+      <a href="review.html">复习卡</a>
+    </nav>
+    <a class="btn btn--primary home-nav__cta" href="chapter-01-chords.html">开始学习 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main class="home-main" id="main">
+
+  <!-- ============================================================
+       首屏
+       ============================================================ -->
+  <section class="hero hero--home">
+    <div class="hero__copy">
+      <p class="eyebrow reveal">Harmony Notes · 可以听的和声学</p>
+      <h1 class="reveal" style="--d:60ms">听见和弦<br>的<em>逻辑</em></h1>
+      <p class="hero__lead reveal" style="--d:120ms">
+        一个音是颜色，两个音是关系，三个音才开始讲故事。
+        从最基础的三和弦出发，把「为什么这样连接好听」拆成可以听见、
+        可以验证的规则；再用艾宾浩斯间隔复习，把它们真正留在脑子里。
+      </p>
+      <div class="hero__actions reveal" style="--d:180ms">
+        <a class="btn btn--primary" href="chapter-01-chords.html#story">从第一个和弦开始 <span aria-hidden="true">→</span></a>
+        <button class="btn btn--ghost" id="heroDemo" type="button">听一遍 Ⅰ–Ⅴ–Ⅵ–Ⅳ</button>
+      </div>
+      <dl class="hero__stats reveal" style="--d:240ms">
+        <div><dt>5</dt><dd>章主线</dd></div>
+        <div><dt>40+</dt><dd>可点击和弦</dd></div>
+        <div><dt>12</dt><dd>交互实验</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__cards reveal" style="--d:160ms">
+      <button class="fcard fcard--a" type="button" data-chord="C:maj7" data-mode="block" aria-label="试听 C 大七和弦">
+        <span class="fcard__idx">Tonic · 主和弦</span>
+        <span class="fcard__math">Cmaj<sup>7</sup></span>
+        <span class="fcard__cap">明亮、温暖，像推开一扇窗</span>
+        <span class="fcard__notes"></span>
+        <span class="fcard__play">点击试听</span>
+      </button>
+      <button class="fcard fcard--b" type="button" data-chord="A:min7" data-mode="block" aria-label="试听 A 小七和弦">
+        <span class="fcard__idx">Submediant · 下中音</span>
+        <span class="fcard__math">Am<sup>7</sup></span>
+        <span class="fcard__cap">柔和、内敛，是主和弦的影子</span>
+        <span class="fcard__notes"></span>
+        <span class="fcard__play">点击试听</span>
+      </button>
+      <button class="fcard fcard--c" type="button" data-chord="G:dom7" data-mode="block" aria-label="试听 G 属七和弦">
+        <span class="fcard__idx">Dominant · 属和弦</span>
+        <span class="fcard__math">G<sup>7</sup></span>
+        <span class="fcard__cap">紧张、向前，非要回到 C 不可</span>
+        <span class="fcard__notes"></span>
+        <span class="fcard__play">点击试听</span>
+      </button>
+      <span class="hero__stamp" aria-hidden="true">THE SOUND<br>OF FUNCTION</span>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>向下探索</span>
+      <span class="hero__line"></span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       第一章快速入口
+       ============================================================ -->
+  <section class="home-index reveal" aria-label="第一章快速入口">
+    <p class="home-index__label">第一章 · 快速入口</p>
+    <nav class="home-index__links">
+      <a href="chapter-01-chords.html#story"><span>00</span>泛音里的和弦</a>
+      <a href="chapter-01-chords.html#intervals"><span>02</span>音程</a>
+      <a href="chapter-01-chords.html#triads"><span>03</span>四种三和弦</a>
+      <a href="chapter-01-chords.html#sevenths"><span>04</span>七和弦</a>
+      <a href="chapter-01-chords.html#lab"><span>09</span>和弦构造器</a>
+      <a href="chapter-01-chords.html#quiz"><span>10</span>自测</a>
+    </nav>
+  </section>
+
+  <!-- ============================================================
+       课程地图
+       ============================================================ -->
+  <section class="home-map" id="map">
+    <header class="home-section-head reveal">
+      <p class="eyebrow">Course Map · 课程地图</p>
+      <h2>从三个音，走到一整首歌</h2>
+      <p>
+        五章沿着同一条线索展开：先把和弦听清楚，再问它为什么属于这个调，
+        然后学习如何让几个声部平稳地走，再把规则写成真正的进行，
+        最后换一个主音，看同一串音如何改变颜色。
+      </p>
+    </header>
+
+    <a class="map-feature reveal" href="chapter-01-chords.html">
+      <span class="map-feature__num" aria-hidden="true">01</span>
+      <span class="map-feature__body">
+        <span class="map-feature__status">已上线 · 12 节 · 3 个交互实验</span>
+        <span class="map-feature__title">和弦的字母表</span>
+        <span class="map-feature__desc">
+          从泛音列里「长」出来的三和弦讲起：音程、四种三和弦、五种七和弦、
+          转位与扩展音，每个和弦都点一下就能听见。
+        </span>
+        <span class="map-feature__topics">
+          <span>音程</span><span>大三 / 小三 / 减 / 增</span><span>七和弦</span><span>转位</span><span>sus / add9</span>
+        </span>
+      </span>
+      <span class="map-feature__cta">进入这一章 <span aria-hidden="true">→</span></span>
+    </a>
+
+    <div class="map-soon-grid">
+      <a class="map-soon map-soon--live reveal" href="chapter-02-functions.html" aria-label="第二章：调内和弦与功能，已上线">
+        <header class="map-soon__head">
+          <span class="map-soon__status">已上线 · 12 节 · 3 个交互实验</span>
+          <span class="map-soon__num" aria-hidden="true">02</span>
+        </header>
+        <h3>调内和弦与功能</h3>
+        <p>把一个和弦放回调里：级数、功能圈、终止式，以及副属和弦与借用和弦带来的色彩。</p>
+        <ul class="map-soon__topics">
+          <li>大调与小调的顺阶和弦</li>
+          <li>主 / 下属 / 属的功能循环</li>
+          <li>终止式、副属与调式交替</li>
+        </ul>
+        <span class="map-soon__foot">进入这一章 →</span>
+      </a>
+
+      <a class="map-soon map-soon--live reveal" style="--d:60ms" href="chapter-03-voice-leading.html" aria-label="第三章：声部进行，已上线">
+        <header class="map-soon__head">
+          <span class="map-soon__status">已上线 · 12 节 · 3 个交互实验</span>
+          <span class="map-soon__num" aria-hidden="true">03</span>
+        </header>
+        <h3>声部进行</h3>
+        <p>四个声部像四个人一起走路：共同音保持、级进优先，以及为什么平行五八度听起来会「塌」。</p>
+        <ul class="map-soon__topics">
+          <li>SATB 四声部与音域</li>
+          <li>连接规则与禁则</li>
+          <li>转位、低音与旋律配和声</li>
+        </ul>
+        <span class="map-soon__foot">进入这一章 →</span>
+      </a>
+
+      <a class="map-soon map-soon--live reveal" style="--d:120ms" href="chapter-04-progressions.html" aria-label="第四章：进行、风格与转调，已上线">
+        <header class="map-soon__head">
+          <span class="map-soon__status">已上线 · 12 节 · 3 个交互实验</span>
+          <span class="map-soon__num" aria-hidden="true">04</span>
+        </header>
+        <h3>进行、风格与转调</h3>
+        <p>把前面的规则组装成歌：从 Ⅰ–Ⅴ–Ⅵ–Ⅳ 到 Ⅱ–Ⅴ–Ⅰ，从十二小节布鲁斯到一次平滑的转调。</p>
+        <ul class="map-soon__topics">
+          <li>常用和弦进行</li>
+          <li>七和弦与和声节奏</li>
+          <li>共同和弦、副属与转调</li>
+        </ul>
+        <span class="map-soon__foot">进入这一章 →</span>
+      </a>
+
+      <a class="map-soon map-soon--live reveal" style="--d:180ms" href="chapter-05-modes.html" aria-label="第五章：调式与音阶，已上线">
+        <header class="map-soon__head">
+          <span class="map-soon__status">已上线 · 13 节 · 3 个交互实验</span>
+          <span class="map-soon__num" aria-hidden="true">05</span>
+        </header>
+        <h3>调式与音阶</h3>
+        <p>同一个主音，换一条音阶就换一种颜色：大调、三种小调，以及六条教会调式与它们的调内和弦。</p>
+        <ul class="map-soon__topics">
+          <li>大调、自然 / 和声 / 旋律小调</li>
+          <li>多利亚、弗里几亚、利底亚等教会调式</li>
+          <li>每条音阶的调内和弦与特征音</li>
+        </ul>
+        <span class="map-soon__foot">进入这一章 →</span>
+      </a>
+    </div>
+
+    <p class="home-map__note reveal">
+      每一章都配一个可以上手操作的实验室：选根音、换性质、改进行，声音会立刻告诉你结果。
+      建议按顺序阅读，但每个章节也可独立查阅。
+    </p>
+  </section>
+
+  <!-- ============================================================
+       艾宾浩斯复习
+       ============================================================ -->
+  <section class="home-review reveal" aria-label="艾宾浩斯复习计划">
+    <div class="home-review__copy">
+      <p class="eyebrow">Spaced Review · 艾宾浩斯复习</p>
+      <h2>学得快，<br>不如忘得慢。</h2>
+      <p>
+        新学的和弦与功能，如果不复习，一天后就只剩下大约三分之一。
+        复习页按 1 / 2 / 4 / 7 / 15 天的间隔安排卡片，并配一组听辨练习，
+        让「知道」慢慢变成「听得出」。
+      </p>
+      <a class="btn btn--primary" href="review.html">打开今日复习 <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="home-review__curve">
+      <svg viewBox="0 0 340 200" role="img" aria-label="艾宾浩斯遗忘曲线与五次复习的示意">
+        <defs>
+          <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8d2b33" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#8d2b33" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#4a3e2e" stroke-width="1" opacity=".7">
+          <line x1="30" y1="170" x2="322" y2="170"/>
+          <line x1="30" y1="20" x2="30" y2="170"/>
+          <line x1="30" y1="58" x2="322" y2="58" stroke-dasharray="3 4" opacity=".28"/>
+          <line x1="30" y1="114" x2="322" y2="114" stroke-dasharray="3 4" opacity=".28"/>
+        </g>
+        <path d="M30 34 C56 88 66 120 82 142 L82 64 C112 112 124 130 140 142 L140 72 C170 116 182 132 198 142 L198 78 C228 118 240 134 256 144 L256 84 C286 120 300 134 320 144 L320 170 L30 170 Z"
+              fill="url(#curveFill)"/>
+        <path d="M30 34 C56 88 66 120 82 142 L82 64 C112 112 124 130 140 142 L140 72 C170 116 182 132 198 142 L198 78 C228 118 240 134 256 144 L256 84 C286 120 300 134 320 144"
+              fill="none" stroke="#d8b062" stroke-width="2" stroke-linejoin="round"/>
+        <g fill="#d8b062">
+          <circle cx="82" cy="64" r="3"/>
+          <circle cx="140" cy="72" r="3"/>
+          <circle cx="198" cy="78" r="3"/>
+          <circle cx="256" cy="84" r="3"/>
+        </g>
+        <g font-family="Cascadia Mono, Consolas, monospace" font-size="7" fill="#9f9077">
+          <text x="4" y="24">100%</text>
+          <text x="12" y="176">0</text>
+          <text x="76" y="188">1d</text>
+          <text x="134" y="188">2d</text>
+          <text x="192" y="188">4d</text>
+          <text x="250" y="188">7d</text>
+          <text x="306" y="188">15d</text>
+        </g>
+      </svg>
+      <figcaption>每复习一次，遗忘曲线被重新推高一次。</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================================================
+       收尾 CTA
+       ============================================================ -->
+  <section class="home-cta reveal">
+    <p class="home-cta__kicker">Chapter 01 · Chords</p>
+    <h2>先按下这个 C。</h2>
+    <p>所有复杂的和声，都从三个音同时响起开始。第一章会带你听清楚它们。</p>
+    <a class="btn btn--primary" href="chapter-01-chords.html">开始阅读第一章 <span aria-hidden="true">→</span></a>
+  </section>
+
+</main>
+
+<footer class="home-footer">
+  <div class="home-footer__inner">
+    <div>
+      <div class="home-footer__brand">和声笔记 · Harmony Notes</div>
+      <p>一份可以边读边听的基础和声学笔记，配交互实验、自测与间隔复习。</p>
+    </div>
+    <p class="home-footer__meta">纯 HTML / CSS / JavaScript · Web Audio 合成 · 无需联网</p>
+  </div>
+</footer>
+
+<script src="assets/js/theory.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById('heroDemo');
+  if (!btn || !window.HT) return;
+  var playing = null;
+  btn.addEventListener('click', function () {
+    if (playing) { playing.stop(); playing = null; btn.textContent = '听一遍 Ⅰ–Ⅴ–Ⅵ–Ⅳ'; return; }
+    var chords = [
+      HT.degreeChord('C', 'major', 1),
+      HT.degreeChord('C', 'major', 5),
+      HT.degreeChord('C', 'major', 6),
+      HT.degreeChord('C', 'major', 4)
+    ];
+    btn.textContent = '停止播放';
+    playing = HT.playSequence(chords, {
+      bpm: 92, beats: 2, mode: 'block',
+      onend: function () {
+        playing = null;
+        btn.textContent = '听一遍 Ⅰ–Ⅴ–Ⅵ–Ⅳ';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

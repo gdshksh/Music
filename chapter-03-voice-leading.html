@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>声部进行 · 第三章 | 和声笔记</title>
+<meta name="description" content="第三章：四个声部如何平稳移动——SATB 音域、共同音与级进原则、平行五八度的禁则、转位与数字低音，以及给旋律配和声的步骤。">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<button class="nav-toggle" id="navToggle" aria-label="打开目录" aria-expanded="false" aria-controls="rail">
+  <span></span><span></span><span></span>
+</button>
+<div class="rail-mask" id="railMask" hidden></div>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <a class="brand" href="index.html" title="返回课程主页">
+      <span class="brand__kicker">Harmony · Chapter 03</span>
+      <span class="brand__name">和声笔记<em>声部篇</em></span>
+      <span class="brand__meta">12 节 · 约 32 分钟 · 可对比试听</span>
+    </a>
+
+    <nav class="toc" aria-label="章节目录">
+      <ol>
+        <li><a href="#story"><span class="toc__num">00</span><span>四个人一起走路</span></a></li>
+        <li><a href="#ranges"><span class="toc__num">01</span><span>四个声部与音域</span></a></li>
+        <li><a href="#rules"><span class="toc__num">02</span><span>三条基本规则</span></a></li>
+        <li><a href="#forbidden"><span class="toc__num">03</span><span>平行五八度与禁则</span></a></li>
+        <li><a href="#connections"><span class="toc__num">04</span><span>和弦连接的实操</span></a></li>
+        <li><a href="#inversions"><span class="toc__num">05</span><span>转位与数字低音</span></a></li>
+        <li><a href="#melody"><span class="toc__num">06</span><span>给旋律配和声</span></a></li>
+        <li><a href="#pitfalls"><span class="toc__num">07</span><span>五个常见误区</span></a></li>
+        <li><a href="#listening"><span class="toc__num">08</span><span>怎样听内声部</span></a></li>
+        <li><a href="#lab"><span class="toc__num">09</span><span>动手实验室</span></a></li>
+        <li><a href="#quiz"><span class="toc__num">10</span><span>自测：你掌握了吗</span></a></li>
+        <li><a href="#glossary"><span class="toc__num">11</span><span>术语表与速查</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="rail__note">
+      <p>「好的声部进行，是让每个音都走最少的路。」</p>
+      <span>—— 以四部合唱（SATB）为参照，规则同样适用于键盘编配</span>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main id="main">
+      <span id="top"></span>
+
+      <section class="chapter-masthead">
+        <a class="backlink" href="index.html">← 返回课程主页</a>
+        <p class="chapter-masthead__kicker reveal">Chapter 03 · Voice Leading</p>
+        <h1 class="reveal" style="--d:60ms">声部进行</h1>
+        <p class="chapter-masthead__lead reveal" style="--d:120ms">
+          两个和弦单独听都对，连起来却可能很别扭。差别不在和弦本身，
+          而在每个音从上一个位置走到下一个位置的方式。
+        </p>
+      </section>
+
+      <!-- ============================================================
+           00 · 序章
+           ============================================================ -->
+      <section class="chapter" id="story">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">00</span>
+          <p class="chapter__kicker">Prologue</p>
+          <h2>四个人一起走路</h2>
+          <p class="chapter__lead">
+            把和弦拆成四条独立的旋律线，问题就变得非常具体：
+            谁保持不动，谁走一步，谁可以跳一下。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            四部和声常被比作四个人并排走路。如果一个人突然横跨到另一个人前面，
+            队伍就乱了；如果两个人始终踩着同样的步伐（比如永远保持五度距离），
+            听上去会像一条空心的平行轨道，缺少独立声部的质感。
+          </p>
+          <p>
+            古典和声总结出一套非常朴素的偏好：<b>能不动就不动，能走一步就不跳</b>。
+            这既让每个声部容易唱，也让和声的音响更连贯。下面先听一个反例和一个正例。
+          </p>
+        </div>
+
+        <div class="case reveal">
+          <div class="case__board">
+            <div class="case__row"><span class="case__player">女高音</span><span class="case__score">G → B</span></div>
+            <div class="case__row"><span class="case__player">女低音</span><span class="case__score">D → G</span></div>
+            <div class="case__row"><span class="case__player">男高音</span><span class="case__score">G → D</span></div>
+            <div class="case__row"><span class="case__player">男低音</span><span class="case__score">C → G</span></div>
+            <div class="case__pot">每个声部都向上跳五度 → 平行五度</div>
+          </div>
+          <div class="case__reasoning">
+            <h3>为什么「全都向上跳」反而不好</h3>
+            <p>
+              四个声部同时向上跳同样的音程，会让和弦之间的独立性消失，
+              尤其是男低音与男高音之间始终保持纯五度，形成经典的<b>平行五度</b>。
+            </p>
+            <div class="control-row">
+              <button class="play-btn" type="button" data-demo="bad-parallel">听反例</button>
+              <button class="play-btn" type="button" data-demo="good-smooth">听正例</button>
+            </div>
+            <p class="case__result">
+              正例里，共同音 G 保持不动，其余声部只走一步。
+              音响立刻从「两条平行轨道」变成「四个人各走各的」。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           01 · 声部与音域
+           ============================================================ -->
+      <section class="chapter" id="ranges">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">01</span>
+          <p class="chapter__kicker">SATB</p>
+          <h2>四个声部与音域</h2>
+          <p class="chapter__lead">
+            四部和声的四个声部各有舒适音域。写超了，不是难听，就是根本唱不出来。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>声部</th><th>缩写</th><th>常用音域</th><th>角色</th><th>注意事项</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>女高音</td><td class="sym">S</td><td class="mono">C4 – A5</td><td class="dim">旋律主线</td><td class="dim">通常承载旋律，避免长时间停留在极端高音</td></tr>
+              <tr><td>女低音</td><td class="sym">A</td><td class="mono">G3 – D5</td><td class="dim">内声部填充</td><td class="dim">与高音距离不要超过八度</td></tr>
+              <tr><td>男高音</td><td class="sym">T</td><td class="mono">C3 – A4</td><td class="dim">内声部支撑</td><td class="dim">与女低音避免声部交叉</td></tr>
+              <tr><td>男低音</td><td class="sym">B</td><td class="mono">E2 – E4</td><td class="dim">和声根基</td><td class="dim">决定转位，尽量少做大幅度跳进</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout reveal">
+          <span class="callout__tag">排列间距</span>
+          <p>
+            上方三个声部（S、A、T）相邻两声部之间尽量不超过一个八度，
+            这样音响才紧密；男低音与男高音之间可以放宽到十二度甚至更多，
+            因为低音需要拉开，才能托住整个和弦。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           02 · 三条规则
+           ============================================================ -->
+      <section class="chapter" id="rules">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">02</span>
+          <p class="chapter__kicker">Three Rules</p>
+          <h2>三条基本规则</h2>
+          <p class="chapter__lead">
+            绝大多数「好听」的连接，都可以归结为三个动作：保持、级进、反向。
+          </p>
+        </header>
+
+        <ol class="steps-list reveal">
+          <li>
+            <span class="steps-list__tag">规则一 · 保持共同音</span>
+            两个和弦共有的音，尽量留在同一个声部不动。例如 C → Am 共有 C 与 E，
+            让它们保持，只剩 G → A 一步。
+          </li>
+          <li>
+            <span class="steps-list__tag">规则二 · 其余声部级进</span>
+            没有共同音的声部，优先移动到最近的音，而不是跳进。
+            大二度、小二度都好；能不动就不动。
+          </li>
+          <li>
+            <span class="steps-list__tag">规则三 · 外声部反向</span>
+            低音与高音最好朝相反方向移动。一个上行、一个下行，
+            能自然避免两条外声部同时撞进五度或八度。
+          </li>
+        </ol>
+
+        <div class="control-row reveal">
+          <span class="value-badge">三个动作的听感</span>
+          <button class="play-btn" type="button" data-demo="common">共同音保持</button>
+          <button class="play-btn" type="button" data-demo="step">级进移动</button>
+          <button class="play-btn" type="button" data-demo="contrary">外声部反向</button>
+        </div>
+
+        <div class="prose reveal">
+          <p>
+            这三条不是法律，而是省力原则。它们让每个声部听起来都像一条可以独立歌唱的线，
+            而不是被和弦「推着走」的碎片。
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           03 · 禁则
+           ============================================================ -->
+      <section class="chapter" id="forbidden">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">03</span>
+          <p class="chapter__kicker">Forbidden Motions</p>
+          <h2>平行五八度与禁则</h2>
+          <p class="chapter__lead">
+            有些连接在古典和声里被明确禁止，不是因为「不协和」，
+            而是因为它们会让两个声部失去独立性。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>禁则</th><th>定义</th><th>为什么</th><th>常见例外</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>平行五度</b></td>
+                <td class="dim">两个声部同向移动，且前后都是纯五度</td>
+                <td class="dim">纯五度太「空」，平行进行会让两条声部粘成一条</td>
+                <td class="dim">德彪西以后的印象派、流行编配中常被有意使用</td>
+              </tr>
+              <tr>
+                <td><b>平行八度</b></td>
+                <td class="dim">两个声部同向移动，且前后都是八度（或同度）</td>
+                <td class="dim">八度会让两个声部听起来变成同一条线</td>
+                <td class="dim">齐奏强化、八度叠加等织体效果</td>
+              </tr>
+              <tr>
+                <td><b>隐伏五八度</b></td>
+                <td class="dim">外声部同向进入纯五度或八度，且高音是跳进</td>
+                <td class="dim">外声部同时「瞄准」空音程，听感突兀</td>
+                <td class="dim">高音级进进入时通常允许</td>
+              </tr>
+              <tr>
+                <td><b>声部交叉</b></td>
+                <td class="dim">较低声部跑到较高声部上方</td>
+                <td class="dim">破坏四个声部的层次，难以演唱</td>
+                <td class="dim">键盘织体中可短暂出现，合唱中避免</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--warn reveal">
+          <span class="callout__tag">最容易被忽略的一条</span>
+          <p>
+            平行五八度检查的是<b>任意两个声部</b>，不只是外声部。
+            内声部之间、男低音与女低音之间，同样可能出现平行五度。
+            分析时最好把四个声部两两配对检查一遍。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           04 · 连接实操
+           ============================================================ -->
+      <section class="chapter" id="connections">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">04</span>
+          <p class="chapter__kicker">In Practice</p>
+          <h2>和弦连接的实操</h2>
+          <p class="chapter__lead">
+            把三条规则套进最常见的几个进行，会发现每个连接都有固定的「动作脚本」。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>进行</th><th>共同音</th><th>关键动作</th><th>试听</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="sym">Ⅰ → Ⅳ</td><td>C</td>
+                <td class="dim">C 保持；E → F；G → A；低音 C → F</td>
+                <td><button class="play-btn" type="button" data-prog="C:maj,F:maj" data-bpm="76">听</button></td>
+              </tr>
+              <tr>
+                <td class="sym">Ⅰ → Ⅴ</td><td>G</td>
+                <td class="dim">G 保持；E → D；C → B；低音 C → G</td>
+                <td><button class="play-btn" type="button" data-prog="C:maj,G:maj" data-bpm="76">听</button></td>
+              </tr>
+              <tr>
+                <td class="sym">Ⅴ → Ⅰ</td><td>G</td>
+                <td class="dim">导音 B → C；D → C 或 E；G 保持；低音 G → C</td>
+                <td><button class="play-btn" type="button" data-prog="G:maj,C:maj" data-bpm="76">听</button></td>
+              </tr>
+              <tr>
+                <td class="sym">Ⅴ → Ⅵ</td><td>E</td>
+                <td class="dim">B → C；G → A；D → E；低音 G → A（阻碍终止）</td>
+                <td><button class="play-btn" type="button" data-prog="G:maj,A:min" data-bpm="76">听</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose reveal">
+          <p>
+            注意 <b>Ⅴ → Ⅰ</b>：导音 B 几乎总是向上解决到 C，这是调性音乐里最顽固的倾向之一。
+            如果 B 向下跳到 G，听者会觉得「没落地」。同样，属七和弦的七音（F）
+            通常向下解决到 E，形成两个方向相反的外声部。
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           05 · 转位
+           ============================================================ -->
+      <section class="chapter" id="inversions">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">05</span>
+          <p class="chapter__kicker">Inversions</p>
+          <h2>转位与数字低音</h2>
+          <p class="chapter__lead">
+            数字低音（figured bass）是巴洛克时期的「和弦快捷键」：
+            低音下方写数字，演奏者据此补全上方声部。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            三和弦的第一转位记作 <b>6</b>，因为低音上方是六度与三度；
+            第二转位记作 <b>6/4</b>。七和弦的转位则用 6/5、4/3、4/2 表示。
+            转位不只是「换个低音」，它会改变和弦的稳定度与使用场景。
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>和弦</th><th>低音</th><th>数字低音</th><th>典型用法</th><th>试听</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="sym">C</td><td>C</td><td class="mono">5 / 3</td><td class="dim">原位，稳定，适合终止</td><td><button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">C</button></td></tr>
+              <tr><td class="sym">C/E</td><td>E</td><td class="mono">6</td><td class="dim">第一转位，常用于经过或弱拍</td><td><button class="chord-chip" type="button" data-chord="C:maj" data-inv="1" data-mode="block">C/E</button></td></tr>
+              <tr><td class="sym">C/G</td><td>G</td><td class="mono">6 / 4</td><td class="dim">第二转位，常作为终止四六或经过</td><td><button class="chord-chip" type="button" data-chord="C:maj" data-inv="2" data-mode="block">C/G</button></td></tr>
+              <tr><td class="sym">G/B</td><td>B</td><td class="mono">6</td><td class="dim">属和弦第一转位，低音级进到 C</td><td><button class="chord-chip" type="button" data-chord="G:maj" data-inv="1" data-mode="block">G/B</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">终止四六和弦</span>
+          <p>
+            在终止前用 <b>Ⅰ6/4 → Ⅴ → Ⅰ</b>，低音形成 G–G–C 的进行。
+            这里的 Ⅰ6/4 并不承担主功能，而被视为属功能的「装饰前导」，
+            它让属和弦的到来更有仪式感。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           06 · 旋律配和声
+           ============================================================ -->
+      <section class="chapter" id="melody">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">06</span>
+          <p class="chapter__kicker">Harmonization</p>
+          <h2>给旋律配和声</h2>
+          <p class="chapter__lead">
+            配和声不是给每个音贴一个和弦，而是先看句法，再决定和声的呼吸。
+          </p>
+        </header>
+
+        <ol class="steps-list reveal">
+          <li>
+            <span class="steps-list__tag">第一步 · 定调与句法</span>
+            找出旋律的调中心与句尾落音，标出乐句的呼吸点。通常一个小节一到两个和弦。
+          </li>
+          <li>
+            <span class="steps-list__tag">第二步 · 强拍音优先</span>
+            先给每小节的强拍旋律音配和弦，弱拍经过音可以共用同一个和弦。
+          </li>
+          <li>
+            <span class="steps-list__tag">第三步 · 用 Ⅰ / Ⅳ / Ⅴ 搭骨架</span>
+            先用主、下属、属把句子撑起来，再考虑 Ⅵ、Ⅱ 或七和弦做色彩替换。
+          </li>
+          <li>
+            <span class="steps-list__tag">第四步 · 检查声部</span>
+            写出四声部后，逐对检查平行五八度、导音解决与声部音域。
+          </li>
+          <li>
+            <span class="steps-list__tag">第五步 · 调整节奏</span>
+            和声节奏太快会碎，太慢会拖。副歌前可以加密，终止处可以放慢。
+          </li>
+        </ol>
+
+        <aside class="callout reveal">
+          <span class="callout__tag">一个实用起点</span>
+          <p>
+            初学者可以从「一小节一个和弦」开始，只用 Ⅰ、Ⅳ、Ⅴ 三种功能。
+            等句子能平稳地走完，再逐步加入 Ⅵ、Ⅱ 和转位。先把骨架搭正，再谈颜色。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ============================================================
+           07 · 误区
+           ============================================================ -->
+      <section class="chapter" id="pitfalls">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">07</span>
+          <p class="chapter__kicker">Pitfalls</p>
+          <h2>五个常见误区</h2>
+          <p class="chapter__lead">声部进行是最容易「看起来对、听起来错」的部分。</p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead><tr><th style="width:38%">常见说法</th><th>更准确的理解</th></tr></thead>
+            <tbody>
+              <tr><td><b>「平行五度只检查外声部」</b></td><td class="dim">任意两个声部都可能形成平行五八度，内声部同样要检查。</td></tr>
+              <tr><td><b>「共同音必须保持」</b></td><td class="dim">通常保持最自然，但也可以让共同音换到另一个声部，取决于旋律走向。</td></tr>
+              <tr><td><b>「四个声部必须四个不同音」</b></td><td class="dim">三和弦只有三个音，必须重复一个音，通常重复根音，其次五音。</td></tr>
+              <tr><td><b>「声部交叉只是视觉问题」</b></td><td class="dim">交叉会破坏声部层次，让听者难以追踪每一条线，合唱中也难以演唱。</td></tr>
+              <tr><td><b>「转位只是把低音换掉」</b></td><td class="dim">转位还改变稳定度、重复音选择与功能强度，6/4 和弦尤其需要上下文。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           08 · 听内声部
+           ============================================================ -->
+      <section class="chapter" id="listening">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">08</span>
+          <p class="chapter__kicker">Listening</p>
+          <h2>怎样听内声部</h2>
+          <p class="chapter__lead">
+            大多数人先听到旋律与低音，内声部需要主动「分配注意力」。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p>
+            听四部和声时，可以先抓住<b>外声部</b>：最低音决定和声根基，
+            最高音通常是旋律。两者稳定之后，再把注意力放到中间，
+            寻找那个「一直保持不动」或「只走半步」的声部——它往往就是共同音。
+          </p>
+          <p>
+            练习时可以使用下面的和弦块，先听整体，再尝试哼出中间某一个音。
+            如果一次抓不住四个音，就先抓两个：低音 + 最高音，然后低音 + 次高音。
+          </p>
+        </div>
+
+        <div class="control-row reveal">
+          <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">C</button>
+          <button class="chord-chip" type="button" data-chord="A:min" data-mode="block">Am</button>
+          <button class="chord-chip" type="button" data-chord="F:maj" data-mode="block">F</button>
+          <button class="chord-chip" type="button" data-chord="G:maj" data-mode="block">G</button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           09 · 实验室
+           ============================================================ -->
+      <section class="chapter" id="lab">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">09</span>
+          <p class="chapter__kicker">Laboratory</p>
+          <h2>动手实验室</h2>
+          <p class="chapter__lead">
+            先听三条原则，再做一次转位听辨，最后在「连接对照台」里比较平稳与生硬。
+          </p>
+        </header>
+
+        <!-- 实验 01 -->
+        <div class="lab reveal">
+          <header class="lab__head">
+            <div>
+              <h3>实验 01 · 三条原则的听感</h3>
+              <p>同一组和弦，用不同的声部动作连接</p>
+            </div>
+            <span class="lab__tag">Listen</span>
+          </header>
+          <div class="lab__body">
+            <div class="lab-panel">
+              <p class="lab-panel__title">选择一种声部动作</p>
+              <div class="control-row">
+                <button class="play-btn" type="button" data-demo="common">共同音保持 · C → Am</button>
+                <button class="play-btn" type="button" data-demo="step">级进移动 · C → F</button>
+                <button class="play-btn" type="button" data-demo="contrary">外声部反向</button>
+              </div>
+              <p class="ear-feedback" id="demoFeedback">选一个动作，注意哪个音没有动。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实验 02 -->
+        <div class="lab reveal">
+          <header class="lab__head">
+            <div>
+              <h3>实验 02 · 转位听辨</h3>
+              <p>随机播放 C 大三和弦的原位或转位，判断低音位置</p>
+            </div>
+            <span class="lab__tag">Ear Training</span>
+          </header>
+          <div class="lab__body">
+            <div class="lab-panel">
+              <div class="control-row control-row--between">
+                <button class="play-btn" id="invPlay" type="button">播放和弦</button>
+                <span class="value-badge" id="invScore">0 / 0</span>
+              </div>
+              <div class="ear-options" id="invOptions">
+                <button type="button" data-inv="0">原位 · C 在低音</button>
+                <button type="button" data-inv="1">第一转位 · E 在低音</button>
+                <button type="button" data-inv="2">第二转位 · G 在低音</button>
+              </div>
+              <p class="ear-feedback" id="invFeedback">点击「播放和弦」，先听最低音。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实验 03 -->
+        <div class="lab reveal" id="vlLab">
+          <header class="lab__head">
+            <div>
+              <h3>实验 03 · 连接对照台</h3>
+              <p>同一对和弦，比较平稳连接与生硬连接</p>
+            </div>
+            <span class="lab__tag">Compare</span>
+          </header>
+          <div class="lab__body">
+            <div class="lab-panel">
+              <p class="lab-panel__title">选择和弦进行</p>
+              <div class="control-row">
+                <label>进行
+                  <select id="vlPair" aria-label="选择和弦进行">
+                    <option value="I-V">Ⅰ → Ⅴ</option>
+                    <option value="I-IV">Ⅰ → Ⅳ</option>
+                    <option value="V-I">Ⅴ → Ⅰ</option>
+                  </select>
+                </label>
+              </div>
+              <div class="control-row">
+                <button class="play-btn" id="vlGood" type="button">平稳连接</button>
+                <button class="play-btn" id="vlBad" type="button">生硬连接</button>
+              </div>
+              <p class="ear-feedback" id="vlFeedback">建议先听「生硬连接」，再听「平稳连接」。</p>
+              <div class="piano-legend">
+                <span>判断依据：是否有平行五度、平行八度或声部大跳</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           10 · 自测
+           ============================================================ -->
+      <section class="chapter" id="quiz">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">10</span>
+          <p class="chapter__kicker">Quiz</p>
+          <h2>自测：你掌握了吗</h2>
+          <p class="chapter__lead">五道题，覆盖规则、禁则与转位。</p>
+        </header>
+
+        <div class="quiz reveal">
+          <div class="quiz-item" data-answer="1">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q1</span><span>什么是平行五度？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">两个和弦都含纯五度</button>
+              <button class="quiz-option" type="button" data-key="B">两个声部同向移动，前后都形成纯五度</button>
+              <button class="quiz-option" type="button" data-key="C">低音连续跳五度</button>
+              <button class="quiz-option" type="button" data-key="D">旋律中出现五度跳进</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>平行五度强调两个声部「同向」且「前后都是纯五度」，关键是声部之间的相对运动。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="0">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q2</span><span>在大调 Ⅴ → Ⅰ 的连接中，导音通常怎样解决？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">向上半音解决到主音</button>
+              <button class="quiz-option" type="button" data-key="B">向下跳到五音</button>
+              <button class="quiz-option" type="button" data-key="C">保持不动</button>
+              <button class="quiz-option" type="button" data-key="D">向上跳四度</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>导音距主音只有半音，天然向上解决，例如 C 大调中 B → C。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="2">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q3</span><span>两个和弦共有某个音时，最自然的处理是？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">让共同音跳八度</button>
+              <button class="quiz-option" type="button" data-key="B">把共同音删掉</button>
+              <button class="quiz-option" type="button" data-key="C">在同一个声部保持不动</button>
+              <button class="quiz-option" type="button" data-key="D">让四个声部都移动</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>保持共同音能减少运动、增强连贯性，是声部进行最优先的动作。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="1">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q4</span><span>数字低音「6」通常表示？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">原位三和弦</button>
+              <button class="quiz-option" type="button" data-key="B">第一转位三和弦</button>
+              <button class="quiz-option" type="button" data-key="C">第二转位三和弦</button>
+              <button class="quiz-option" type="button" data-key="D">属七和弦</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>第一转位低音上方是六度与三度，简写为 6；第二转位则是 6/4。</p>
+          </div>
+
+          <div class="quiz-item" data-answer="3">
+            <p class="quiz-item__q"><span class="quiz-item__num">Q5</span><span>下列哪种情况属于隐伏五度？</span></p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-key="A">内声部级进进入三度</button>
+              <button class="quiz-option" type="button" data-key="B">低音保持不动</button>
+              <button class="quiz-option" type="button" data-key="C">两个声部反向进行</button>
+              <button class="quiz-option" type="button" data-key="D">外声部同向进入纯五度，且高音跳进</button>
+            </div>
+            <p class="quiz-explain"><b>解析：</b>隐伏（direct）五八度指外声部同向进入纯五度或八度，并且高音是跳进，听感会突然「空」出来。</p>
+          </div>
+
+          <div class="quiz-score">
+            <span>得分 <b data-quiz-score>0</b> / <b data-quiz-total>5</b></span>
+            <span data-quiz-state>点选选项查看解析</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           11 · 术语
+           ============================================================ -->
+      <section class="chapter" id="glossary">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">11</span>
+          <p class="chapter__kicker">Glossary</p>
+          <h2>术语表与速查</h2>
+        </header>
+
+        <div class="glossary reveal">
+          <dl class="gloss-grid">
+            <div class="gloss-item"><dt>声部进行 <span>Voice Leading</span></dt><dd>各个声部从一个和弦移动到下一个和弦的方式，关注横向线条而非纵向音块。</dd></div>
+            <div class="gloss-item"><dt>SATB <span>Four Voices</span></dt><dd>女高音、女低音、男高音、男低音四个声部的缩写，是四部和声的标准配置。</dd></div>
+            <div class="gloss-item"><dt>共同音 <span>Common Tone</span></dt><dd>前后两个和弦共有的音，通常在同一声部保持不动。</dd></div>
+            <div class="gloss-item"><dt>级进 <span>Stepwise Motion</span></dt><dd>声部移动到相邻音级，距离为大二度或小二度。</dd></div>
+            <div class="gloss-item"><dt>跳进 <span>Leap</span></dt><dd>声部移动超过二度，跳进后通常建议反向级进平衡。</dd></div>
+            <div class="gloss-item"><dt>反向进行 <span>Contrary Motion</span></dt><dd>两个声部朝相反方向移动，常用于外声部以增强独立性。</dd></div>
+            <div class="gloss-item"><dt>平行五度 <span>Parallel Fifths</span></dt><dd>两个声部同向移动且前后都形成纯五度，古典和声中禁用。</dd></div>
+            <div class="gloss-item"><dt>隐伏五八度 <span>Direct Fifth / Octave</span></dt><dd>外声部同向进入纯五度或八度，且高音为跳进，需谨慎处理。</dd></div>
+            <div class="gloss-item"><dt>声部交叉 <span>Voice Crossing</span></dt><dd>较低声部移动到较高声部上方，破坏声部层次。</dd></div>
+            <div class="gloss-item"><dt>数字低音 <span>Figured Bass</span></dt><dd>用数字标记低音上方的音程，指示和弦转位与内容。</dd></div>
+            <div class="gloss-item"><dt>终止四六 <span>Cadential 6/4</span></dt><dd>终止前出现的 Ⅰ6/4，功能上属于属的装饰前导。</dd></div>
+            <div class="gloss-item"><dt>和声节奏 <span>Harmonic Rhythm</span></dt><dd>和弦更替的速度；太快显碎，太慢显拖，需要与句法配合。</dd></div>
+          </dl>
+        </div>
+
+        <div class="control-row reveal">
+          <button class="play-btn" type="button" data-prog="C:maj,F:maj,G:dom7,C:maj" data-bpm="78">再听一次 Ⅰ–Ⅳ–Ⅴ⁷–Ⅰ</button>
+          <a class="btn btn--ghost btn--sm" href="review.html">去复习页巩固 →</a>
+        </div>
+      </section>
+
+      <nav class="chapter-nav reveal" aria-label="章节导航">
+        <a href="chapter-02-functions.html">
+          <small>← 上一章</small>
+          <b>调内和弦与功能</b>
+        </a>
+        <a href="chapter-04-progressions.html">
+          <small>下一章 →</small>
+          <b>进行、风格与转调</b>
+        </a>
+      </nav>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <div>
+            <div class="site-footer__brand">和声笔记 · Harmony Notes</div>
+            <p>第三章 · 声部进行　|　示例以四部合唱音域为参照</p>
+          </div>
+          <p class="site-footer__meta">下一章：把规则写成一首歌</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/theory.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/glossary.js"></script>
+<script src="assets/js/chapter-03.js"></script>
+</body>
+</html>
