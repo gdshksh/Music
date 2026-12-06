@@ -4790,3 +4790,75 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
   border-color: #b8434a;
   color: #fff;
 }
+
+/* ==========================================================================
+   Ear 听音题
+   ========================================================================== */
+
+/* 题型标签 — 紫/洋红 */
+.rev-type--ear {
+  background: rgba(102, 80, 142, .12);
+  color: #66508e;
+}
+
+/* 听音播放栏 */
+.rev-ear-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: var(--sp-3) var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: linear-gradient(180deg, rgba(102,80,142,.04), rgba(102,80,142,.01));
+  border: 1px dashed rgba(102,80,142,.3);
+  border-radius: 6px;
+}
+.rev-ear-play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--violet);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: var(--sans);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .18s ease;
+  letter-spacing: 0.02em;
+}
+.rev-ear-play:hover:not(:disabled) {
+  background: #5a457e;
+  transform: translateY(-1px);
+}
+.rev-ear-play:disabled {
+  background: var(--violet);
+  opacity: .7;
+  cursor: default;
+}
+.rev-ear-play.is-playing::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0 rgba(255,255,255,.6);
+  animation: earPulse 1s ease-in-out infinite;
+}
+@keyframes earPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,.6); }
+  70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+.rev-ear-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--sans);
+}
+
+@media (max-width: 640px) {
+  .rev-ear-bar { flex-wrap: wrap; }
+  .rev-ear-hint { width: 100%; margin-top: 2px; }
+}

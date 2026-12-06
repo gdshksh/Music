@@ -1,9 +1,9 @@
 ﻿<html lang="zh-CN" data-i18n-title="page.title.review"><head></head><body class="home has-tabbar">﻿
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>练习中心 · 900+ 和声练习题 | 和声笔记</title>
-<meta name="description" content="九章分类 900+ 道和声练习题，逐题训练，自动批改，错题本，收藏夹。">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207">
+<title>练习中心 · 1000+ 和声练习题 | 和声笔记</title>
+<meta name="description" content="九章分类 1000+ 道和声练习题，逐题训练，自动批改，错题本，收藏夹。">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207b">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 
@@ -43,14 +43,14 @@
 
   <section class="chapter-masthead">
     <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
-    <p class="chapter-masthead__kicker reveal" data-i18n="review.kicker">Practice Center · 900+ Exercises</p>
+    <p class="chapter-masthead__kicker reveal" data-i18n="review.kicker">Practice Center · 1000+ Exercises</p>
     <h1 class="reveal" style="--d:60ms" data-i18n="review.title">练习中心</h1>
     <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="review.sub">逐题训练 · 自动批改 · 错题本 · 收藏夹。从九章题库中按章节或随机抽取。</p>
   </section>
 
   <!-- 统计面板 -->
   <section class="rev-stats reveal">
-    <div class="rev-stat"><b id="rs-total">900</b><span data-i18n="review.stat.total.label">总题数</span></div>
+    <div class="rev-stat"><b id="rs-total">1000</b><span data-i18n="review.stat.total.label">总题数</span></div>
     <div class="rev-stat"><b id="rs-done">0</b><span data-i18n="review.stat.done.label">已做</span></div>
     <div class="rev-stat rev-stat--right"><b id="rs-right">0</b><span data-i18n="review.stat.right.label">做对</span></div>
     <div class="rev-stat rev-stat--wrong"><b id="rs-wrong">0</b><span data-i18n="review.stat.wrong.label">做错</span></div>
@@ -76,7 +76,7 @@
           <label class="rev-source__opt">
             <input type="radio" name="revSource" value="all">
             <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4.5"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="10" r="0.7" fill="currentColor"/></svg>
-            <span data-i18n="review.src.all">全题库（900 题）</span>
+            <span data-i18n="review.src.all">🎯 全题库（1000 题：900 理论 + 100 听音）</span>
           </label>
         </div>
       </div>
@@ -84,6 +84,7 @@
       <!-- 章节 select + 随机复选框 -->
       <div class="rev-config-row">
         <select class="rev-chapter-select" id="revChapterSelect" aria-label="选择章节">
+          <option value="0">Ch00 · 听音训练（100 题）</option>
           <option value="1" data-i18n="review.chap.01">Ch01 · 基本和弦</option>
           <option value="2" data-i18n="review.chap.02">Ch02 · 功能体系</option>
           <option value="3" data-i18n="review.chap.03">Ch03 · 声部写作</option>
@@ -173,14 +174,15 @@
   <div class="site-footer__inner">
     <div>
       <div class="site-footer__brand" data-i18n="footer.brand">和声笔记 · Harmony Notes</div>
-      <p data-i18n="footer.review.desc">练习中心 · 900+ 道练习题　|　分 9 章，每题自动批改</p>
+      <p data-i18n="footer.review.desc">练习中心 · 1000+ 道练习题　|　分 9 章，每题自动批改</p>
     </div>
     <p class="site-footer__meta"><a href="index.html" data-i18n="footer.home.meta">返回课程主页</a></p>
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=20261207"></script>
-<script src="assets/js/review.js?v=20261207"></script>
+<script src="assets/js/i18n.js?v=20261207b"></script>
+<script src="assets/js/theory.js?v=20261207b"></script>
+<script src="assets/js/review.js?v=20261207b"></script>
 
 <div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
 <aside class="drawer" aria-label="全部章节">
@@ -268,6 +270,6 @@
   if(m) m.addEventListener('click', close);
 })();
 </script>
-<script src="assets/js/device-switch.js?v=20261207" defer=""></script>
+<script src="assets/js/device-switch.js?v=20261207b" defer=""></script>
 
-<script src="assets/js/i18n-body.js?v=20261207"></script></body></html>
+<script src="assets/js/i18n-body.js?v=20261207b"></script></body></html>

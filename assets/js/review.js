@@ -14,6 +14,7 @@
 
   /* ---------- 题库动态加载 ---------- */
   var QUESTION_FILES = {
+    0: 'assets/js/questions/ear.js',
     1: 'assets/js/questions/ch01.js',
     2: 'assets/js/questions/ch02.js',
     3: 'assets/js/questions/ch03.js',
@@ -25,6 +26,7 @@
     9: 'assets/js/questions/ch09.js'
   };
   var WINDOW_KEYS = {
+    0: 'QUESTIONS_EAR',
     1: 'QUESTIONS_01', 2: 'QUESTIONS_02', 3: 'QUESTIONS_03',
     4: 'QUESTIONS_04', 5: 'QUESTIONS_05', 6: 'QUESTIONS_06',
     7: 'QUESTIONS_07', 8: 'QUESTIONS_08', 9: 'QUESTIONS_09'
@@ -48,7 +50,7 @@
 
   function getAllChapters() {
     var promises = [];
-    for (var i = 1; i <= 9; i++) promises.push(loadChapter(i));
+    for (var i = 0; i <= 9; i++) promises.push(loadChapter(i));
     return Promise.all(promises).then(function (results) {
       var all = [];
       for (var i = 0; i < results.length; i++) all = all.concat(results[i] || []);
@@ -89,7 +91,8 @@
     var labels = {
       choice: lang === 'en' ? 'Choice' : '选择',
       fill: lang === 'en' ? 'Fill-in' : '填空',
-      analysis: lang === 'en' ? 'Analysis' : '分析'
+      analysis: lang === 'en' ? 'Analysis' : '分析',
+      ear: lang === 'en' ? 'Ear' : '听音'
     };
     return labels[type] || type;
   }
@@ -233,7 +236,7 @@
     var q = state.questions[state.currentIdx];
     if (!q) return;
 
-    var typeClass = { choice: 'rev-type--choice', fill: 'rev-type--fill', analysis: 'rev-type--analysis' };
+    var typeClass = { choice: 'rev-type--choice', fill: 'rev-type--fill', analysis: 'rev-type--analysis', ear: 'rev-type--ear' };
     var doneInfo = state.done[q.id];
     var saved = state.saved.indexOf(q.id) !== -1;
     var placeholderText = lang === 'en' ? 'Type your answer...' : '输入你的答案...';
@@ -256,7 +259,21 @@
     html += '  </div>';
     html += '  <div class="rev-stem">' + esc(getText(q, 'stem')) + '</div>';
 
-    if (q.type === 'choice') {
+    // 听音题：播放按钮 + 选项
+    if (q.type === 'ear') {
+      var playLabel = lang === 'en' ? '▶ Play audio' : '▶ 播放';
+      var replayLabel = lang === 'en' ? '↻ Replay' : '↻ 重播';
+      html += '  <div class="rev-ear-bar">';
+      html += '    <button class="rev-ear-play" data-action="play">' + playLabel + '</button>';
+      html += '    <span class="rev-ear-hint">' + (lang === 'en' ? '(Click to hear the interval)' : '(建议戴耳机)') + '</span>';
+      html += '  </div>';
+      html += '  <div class="rev-options">';
+      var earOptions = (lang === 'en' && q.en && q.en.options) ? q.en.options : q.options;
+      earOptions.forEach(function (opt, i) {
+        html += '    <button class="rev-option" data-letter="' + String.fromCharCode(65 + i) + '">' + esc(opt) + '</button>';
+      });
+      html += '  </div>';
+    } else if (q.type === 'choice') {
       html += '  <div class="rev-options">';
       var options = (lang === 'en' && q.en && q.en.options) ? q.en.options : q.options;
       options.forEach(function (opt, i) {
@@ -285,7 +302,7 @@
     if (doneInfo) {
       var card = container.querySelector('.rev-question');
       card.classList.add('is-done');
-      if (q.type === 'choice') {
+      if (q.type === 'choice' || q.type === 'ear') {
         card.querySelectorAll('.rev-option').forEach(function (btn) {
           var letter = btn.getAttribute('data-letter');
           btn.disabled = true;
@@ -348,7 +365,7 @@
   /* ---------- 从 DOM 收集答案 ---------- */
   function collectAnswer(card) {
     var type = card.getAttribute('data-type');
-    if (type === 'choice') {
+    if (type === 'choice' || type === 'ear') {
       var sel = card.querySelector('.rev-option.is-selected');
       return sel ? sel.getAttribute('data-letter') : '';
     }
@@ -359,7 +376,7 @@
   /* ---------- 检查答案 ---------- */
   function checkAnswer(q, userAns) {
     if (!userAns) return false;
-    if (q.type === 'choice') {
+    if (q.type === 'choice' || q.type === 'ear') {
       return userAns.toUpperCase() === String(q.answer).toUpperCase();
     }
     if (q.type === 'fill') {
@@ -438,6 +455,40 @@
   /* ---------- 绑定卡片事件 ---------- */
   function bindCardEvents(card) {
     if (!card) return;
+
+    // 听音题播放按钮
+    var playBtn = card.querySelector('.rev-ear-play');
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        if (window.HT && HT.unlock) HT.unlock();
+        var qid = card.getAttribute('data-qid');
+        var q = findQ(qid);
+        if (!q || !q.audio || !window.HT) return;
+        playBtn.classList.add('is-playing');
+        playBtn.disabled = true;
+        try {
+          if (q.audio.kind === 'interval') {
+            HT.playInterval(q.audio.interval, {
+              root: q.audio.root,
+              octave: q.audio.octave || 4,
+              mode: q.audio.mode || 'block',
+              duration: q.audio.duration || 1.2
+            });
+          } else if (q.audio.kind === 'chord') {
+            HT.playChord(q.audio.spec, {
+              mode: q.audio.mode || 'block',
+              duration: q.audio.duration || 1.8
+            });
+          }
+        } catch (e) { console.warn('Ear play error:', e); }
+        var dur = (q.audio.duration || 1.5) * 1000 + 200;
+        setTimeout(function () {
+          playBtn.classList.remove('is-playing');
+          playBtn.disabled = false;
+        }, dur);
+      });
+    }
+
     card.querySelectorAll('.rev-option').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
