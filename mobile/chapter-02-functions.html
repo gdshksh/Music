@@ -14,8 +14,86 @@
 
 <a class="m-skip" href="#main">跳到正文</a>
 
+<!-- 抽屉遮罩 -->
+<div class="m-drawer-mask" id="drawerMask" hidden></div>
+
+<!-- 抽屉侧边栏 -->
+<aside class="m-drawer" id="drawer" aria-label="章节目录">
+  <div class="m-drawer__brand">
+    <p class="m-drawer__kicker">Harmony · Chapter 02</p>
+    <h2 class="m-drawer__name">和声笔记<em>功能篇</em></h2>
+    <div class="m-drawer__meta">12 节 · 全程可听</div>
+  </div>
+  <button class="m-drawer__close" id="drawerClose" type="button" aria-label="关闭目录">×</button>
+
+  <div class="m-drawer__scroll">
+    <p class="m-drawer__toc-title">本章目录</p>
+    <nav class="m-drawer__toc" aria-label="章节目录">
+      <a href="#story"><span class="m-drawer__toc-num">00</span>为什么最后一个像「家」</a>
+      <a href="#scale"><span class="m-drawer__toc-num">01</span>大调音阶与七个级数</a>
+      <a href="#diatonic"><span class="m-drawer__toc-num">02</span>顺阶三和弦一览</a>
+      <a href="#functions"><span class="m-drawer__toc-num">03</span>功能圈：T → S → D → T</a>
+      <a href="#cadences"><span class="m-drawer__toc-num">04</span>四种终止式</a>
+      <a href="#minor"><span class="m-drawer__toc-num">05</span>小调：三种音阶</a>
+      <a href="#secondary"><span class="m-drawer__toc-num">06</span>副属和弦</a>
+      <a href="#mixture"><span class="m-drawer__toc-num">07</span>借用和弦</a>
+      <a href="#lab"><span class="m-drawer__toc-num">08</span>功能实验室</a>
+      <a href="#quiz"><span class="m-drawer__toc-num">09</span>自测</a>
+    </nav>
+
+    <div class="m-drawer__divider"></div>
+
+    <p class="m-drawer__toc-title">全部章节</p>
+    <nav class="m-drawer__nav" aria-label="章节导航">
+      <a href="chapter-01-chords.html">
+        <span class="m-drawer__nav-num">01</span>
+        <span class="m-drawer__nav-body"><b>和弦的字母表</b><small>音程 · 三和弦 · 七和弦</small></span>
+      </a>
+      <a class="is-current" href="chapter-02-functions.html">
+        <span class="m-drawer__nav-num">02</span>
+        <span class="m-drawer__nav-body"><b>调内和弦与功能</b><small>功能圈 · 终止式 · 副属</small></span>
+      </a>
+      <a href="chapter-03-voice-leading.html">
+        <span class="m-drawer__nav-num">03</span>
+        <span class="m-drawer__nav-body"><b>声部进行</b><small>SATB · 连接规则 · 禁则</small></span>
+      </a>
+      <a href="chapter-04-progressions.html">
+        <span class="m-drawer__nav-num">04</span>
+        <span class="m-drawer__nav-body"><b>进行、风格与转调</b><small>常用进行 · 布鲁斯 · 转调</small></span>
+      </a>
+      <a href="chapter-05-modes.html">
+        <span class="m-drawer__nav-num">05</span>
+        <span class="m-drawer__nav-body"><b>调式与音阶</b><small>大小调 · 教会调式</small></span>
+      </a>
+    </nav>
+
+    <div class="m-drawer__divider"></div>
+
+    <nav class="m-drawer__nav" aria-label="快捷跳转">
+      <a href="index.html">
+        <span class="m-drawer__nav-num">·</span>
+        <span class="m-drawer__nav-body"><b>返回课程主页</b><small>首页 · 统计 · 全部章节</small></span>
+      </a>
+      <a href="review.html">
+        <span class="m-drawer__nav-num">·</span>
+        <span class="m-drawer__nav-body"><b>间隔复习卡</b><small>艾宾浩斯 · 今日待复习</small></span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="m-drawer__footer">
+    <a class="m-drawer__footer--ghost" href="../chapter-02-functions.html">桌面版</a>
+    <a class="m-drawer__footer--primary" href="chapter-03-voice-leading.html">下一章 →</a>
+  </div>
+</aside>
+
+<!-- 汉堡按钮 -->
+<button class="m-burger" id="burgerBtn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+
 <header class="m-topnav">
-  <a class="m-topnav__back" href="index.html">‹</a>
+  <div style="width:40px"></div>
   <div class="m-topnav__title">第二章 · 功能篇</div>
   <a class="m-topnav__cta" href="../chapter-02-functions.html">桌面</a>
 </header>
@@ -33,23 +111,6 @@
         级数、功能，以及该去哪里。
       </p>
     </section>
-
-    <nav class="m-toc" id="toc">
-      <button class="m-toc__toggle" type="button">本章目录</button>
-      <div class="m-toc__body">
-        <ol class="m-toc__list">
-          <li><a href="#story"><span class="m-toc__num">00</span>为什么最后一个像家</a></li>
-          <li><a href="#scale"><span class="m-toc__num">01</span>大调音阶与七个级数</a></li>
-          <li><a href="#diatonic"><span class="m-toc__num">02</span>顺阶三和弦一览</a></li>
-          <li><a href="#functions"><span class="m-toc__num">03</span>功能圈：T → S → D → T</a></li>
-          <li><a href="#cadences"><span class="m-toc__num">04</span>四种终止式</a></li>
-          <li><a href="#minor"><span class="m-toc__num">05</span>小调：三种音阶</a></li>
-          <li><a href="#secondary"><span class="m-toc__num">06</span>副属和弦</a></li>
-          <li><a href="#mixture"><span class="m-toc__num">07</span>借用和弦</a></li>
-          <li><a href="#lab"><span class="m-toc__num">08</span>功能实验室</a></li>
-        </ol>
-      </div>
-    </nav>
 
     <!-- 00 序 -->
     <section class="m-section" id="story">
@@ -303,9 +364,40 @@
 
 <script>
 (function () {
-  var toc = document.getElementById('toc');
-  var btn = toc.querySelector('.m-toc__toggle');
-  btn.addEventListener('click', function () { toc.classList.toggle('is-open'); });
+  // 抽屉菜单开关
+  var burger = document.getElementById('burgerBtn');
+  var drawer = document.getElementById('drawer');
+  var mask = document.getElementById('drawerMask');
+  var closeBtn = document.getElementById('drawerClose');
+
+  function openDrawer() {
+    burger.classList.add('is-open');
+    drawer.classList.add('is-open');
+    mask.hidden = false;
+    requestAnimationFrame(function () { mask.classList.add('is-open'); });
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    burger.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    mask.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    setTimeout(function () { mask.hidden = true; }, 320);
+  }
+
+  burger.addEventListener('click', function () {
+    if (drawer.classList.contains('is-open')) closeDrawer(); else openDrawer();
+  });
+  mask.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+  drawer.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', closeDrawer);
+  });
 
   var bar = document.getElementById('progressBar');
   window.addEventListener('scroll', function () {

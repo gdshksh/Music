@@ -12,15 +12,68 @@
 
 <a class="m-skip" href="#main">跳到正文</a>
 
+<!-- 抽屉遮罩 -->
+<div class="m-drawer-mask" id="drawerMask" hidden></div>
+
+<!-- 抽屉侧边栏 -->
+<aside class="m-drawer" id="drawer" aria-label="章节目录">
+  <div class="m-drawer__brand">
+    <p class="m-drawer__kicker">Harmony Notes · Mobile</p>
+    <h2 class="m-drawer__name" data-i18n="drawer-brand-home">和声笔记<em>手机版</em></h2>
+    <div class="m-drawer__meta" data-i18n="drawer-brand-home-k">5 章主线 · 全程可听</div>
+  </div>
+  <button class="m-drawer__close" id="drawerClose" type="button" aria-label="关闭目录">×</button>
+
+  <div class="m-drawer__scroll">
+    <p class="m-drawer__toc-title" data-i18n="drawer-nav-title">全部章节</p>
+    <nav class="m-drawer__nav" aria-label="章节导航">
+      <a href="chapter-01-chords.html">
+        <span class="m-drawer__nav-num">01</span>
+        <span class="m-drawer__nav-body"><b data-i18n="ch-1-title">和弦的字母表</b><small data-i18n="ch-1-sub">音程 · 三和弦 · 七和弦</small></span>
+      </a>
+      <a href="chapter-02-functions.html">
+        <span class="m-drawer__nav-num">02</span>
+        <span class="m-drawer__nav-body"><b data-i18n="ch-2-title">调内和弦与功能</b><small data-i18n="ch-2-sub">功能圈 · 终止式 · 副属</small></span>
+      </a>
+      <a href="chapter-03-voice-leading.html">
+        <span class="m-drawer__nav-num">03</span>
+        <span class="m-drawer__nav-body"><b data-i18n="ch-3-title">声部进行</b><small data-i18n="ch-3-sub">SATB · 连接规则 · 禁则</small></span>
+      </a>
+      <a href="chapter-04-progressions.html">
+        <span class="m-drawer__nav-num">04</span>
+        <span class="m-drawer__nav-body"><b data-i18n="ch-4-title">进行、风格与转调</b><small data-i18n="ch-4-sub">常用进行 · 布鲁斯 · 转调</small></span>
+      </a>
+      <a href="chapter-05-modes.html">
+        <span class="m-drawer__nav-num">05</span>
+        <span class="m-drawer__nav-body"><b data-i18n="ch-5-title">调式与音阶</b><small data-i18n="ch-5-sub">大小调 · 教会调式</small></span>
+      </a>
+    </nav>
+
+    <div class="m-drawer__divider"></div>
+
+    <nav class="m-drawer__nav" aria-label="快捷跳转">
+      <a href="review.html">
+        <span class="m-drawer__nav-num">·</span>
+        <span class="m-drawer__nav-body"><b data-i18n="drawer-quick-review">间隔复习卡</b><small data-i18n="drawer-quick-review-sub">艾宾浩斯 · 今日待复习</small></span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="m-drawer__footer">
+    <a class="m-drawer__footer--ghost" href="../index.html">桌面版</a>
+    <a class="m-drawer__footer--primary" href="chapter-01-chords.html">开始学习 →</a>
+  </div>
+</aside>
+
+<!-- 汉堡按钮 -->
+<button class="m-burger" id="burgerBtn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+
 <!-- 顶部导航 -->
 <header class="m-topnav">
-  <div class="m-topnav__brand">
-    <span class="m-topnav__mark" aria-hidden="true">♭</span>
-    <span class="m-topnav__word">
-      <b>和声笔记</b>
-      <small>Harmony Notes</small>
-    </span>
-  </div>
+  <div style="width:40px"></div>
+  <div class="m-topnav__title">和声笔记 · 手机版</div>
   <a class="m-topnav__cta" href="../index.html">桌面版</a>
 </header>
 
@@ -29,23 +82,23 @@
 
     <!-- Hero -->
     <section class="m-hero m-reveal" style="--d:0ms">
-      <p class="m-hero__eyebrow">Harmony Notes · Mobile</p>
+      <p class="m-hero__eyebrow" data-i18n="hero-eyebrow">Harmony Notes · Mobile</p>
       <h1>听见和弦<br>的<em>逻辑</em></h1>
-      <p class="m-hero__lead">
+      <p class="m-hero__lead" data-i18n="hero-lead">
         三个音同时响起，就开始讲故事。从最基础的三和弦出发，
         把「为什么好听」拆成可以点着听的规则。
       </p>
       <div class="m-hero__btns">
-        <a class="m-btn m-btn--primary" href="chapter-01-chords.html">开始学习 →</a>
-        <button class="m-btn m-btn--ghost" id="heroDemo" type="button">听一遍 Ⅰ–Ⅴ–Ⅵ–Ⅳ</button>
+        <a class="m-btn m-btn--primary" href="chapter-01-chords.html" data-i18n="hero-start">开始学习 →</a>
+        <button class="m-btn m-btn--ghost" id="heroDemo" type="button" data-i18n="hero-demo">听一遍 Ⅰ–Ⅴ–Ⅵ–Ⅳ</button>
       </div>
     </section>
 
     <!-- 统计 -->
     <dl class="m-stats m-reveal" style="--d:120ms">
-      <div class="m-stats__item"><dt class="m-stats__dt">5</dt><dd class="m-stats__dd">章主线</dd></div>
-      <div class="m-stats__item"><dt class="m-stats__dt">40+</dt><dd class="m-stats__dd">可点和弦</dd></div>
-      <div class="m-stats__item"><dt class="m-stats__dt">12</dt><dd class="m-stats__dd">交互实验</dd></div>
+      <div class="m-stats__item"><dt class="m-stats__dt">5</dt><dd class="m-stats__dd" data-i18n="stats-chapters">章主线</dd></div>
+      <div class="m-stats__item"><dt class="m-stats__dt">40+</dt><dd class="m-stats__dd" data-i18n="stats-chords">可点和弦</dd></div>
+      <div class="m-stats__item"><dt class="m-stats__dt">12</dt><dd class="m-stats__dd" data-i18n="stats-labs">交互实验</dd></div>
     </dl>
 
     <!-- 和弦试听条 -->
@@ -181,8 +234,44 @@
 </nav>
 
 <script src="assets/js/theory.js"></script>
+<script src="assets/js/i18n.js"></script>
 <script>
 (function () {
+  // 抽屉菜单开关
+  var burger = document.getElementById('burgerBtn');
+  var drawer = document.getElementById('drawer');
+  var mask = document.getElementById('drawerMask');
+  var closeBtn = document.getElementById('drawerClose');
+
+  function openDrawer() {
+    burger.classList.add('is-open');
+    drawer.classList.add('is-open');
+    mask.hidden = false;
+    requestAnimationFrame(function () { mask.classList.add('is-open'); });
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    burger.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    mask.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    setTimeout(function () { mask.hidden = true; }, 320);
+  }
+
+  burger.addEventListener('click', function () {
+    if (drawer.classList.contains('is-open')) closeDrawer(); else openDrawer();
+  });
+  mask.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+  drawer.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', closeDrawer);
+  });
+
   // 和弦试听
   document.querySelectorAll('.m-chord-card').forEach(function (btn) {
     btn.addEventListener('click', function () {

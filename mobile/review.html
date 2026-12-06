@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3a56a8">
+<title>复习卡 · 和声笔记 手机版</title>
+<meta name="description" content="艾宾浩斯间隔复习：每天打开，每天回顾，让和弦真正留在脑子里。">
+<link rel="stylesheet" href="assets/css/mobile.css">
+<script src="../assets/js/theory.js"></script>
+</head>
+<body>
+
+<a class="m-skip" href="#main">跳到正文</a>
+
+<!-- 抽屉遮罩 -->
+<div class="m-drawer-mask" id="drawerMask" hidden></div>
+
+<!-- 抽屉侧边栏 -->
+<aside class="m-drawer" id="drawer" aria-label="章节目录">
+  <div class="m-drawer__brand">
+    <p class="m-drawer__kicker">Harmony Notes · Review</p>
+    <h2 class="m-drawer__name">和声笔记<em>复习卡</em></h2>
+    <div class="m-drawer__meta">艾宾浩斯间隔复习</div>
+  </div>
+  <button class="m-drawer__close" id="drawerClose" type="button" aria-label="关闭目录">×</button>
+
+  <div class="m-drawer__scroll">
+    <p class="m-drawer__toc-title">全部章节</p>
+    <nav class="m-drawer__nav" aria-label="章节导航">
+      <a href="chapter-01-chords.html">
+        <span class="m-drawer__nav-num">01</span>
+        <span class="m-drawer__nav-body"><b>和弦的字母表</b><small>音程 · 三和弦 · 七和弦</small></span>
+      </a>
+      <a href="chapter-02-functions.html">
+        <span class="m-drawer__nav-num">02</span>
+        <span class="m-drawer__nav-body"><b>调内和弦与功能</b><small>功能圈 · 终止式 · 副属</small></span>
+      </a>
+      <a href="chapter-03-voice-leading.html">
+        <span class="m-drawer__nav-num">03</span>
+        <span class="m-drawer__nav-body"><b>声部进行</b><small>SATB · 连接规则 · 禁则</small></span>
+      </a>
+      <a href="chapter-04-progressions.html">
+        <span class="m-drawer__nav-num">04</span>
+        <span class="m-drawer__nav-body"><b>进行、风格与转调</b><small>常用进行 · 布鲁斯 · 转调</small></span>
+      </a>
+      <a href="chapter-05-modes.html">
+        <span class="m-drawer__nav-num">05</span>
+        <span class="m-drawer__nav-body"><b>调式与音阶</b><small>大小调 · 教会调式</small></span>
+      </a>
+    </nav>
+
+    <div class="m-drawer__divider"></div>
+
+    <nav class="m-drawer__nav" aria-label="快捷跳转">
+      <a href="index.html">
+        <span class="m-drawer__nav-num">·</span>
+        <span class="m-drawer__nav-body"><b>返回课程主页</b><small>首页 · 统计 · 全部章节</small></span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="m-drawer__footer">
+    <a class="m-drawer__footer--ghost" href="../review.html">桌面版</a>
+    <a class="m-drawer__footer--primary" href="index.html">返回首页 →</a>
+  </div>
+</aside>
+
+<!-- 汉堡按钮 -->
+<button class="m-burger" id="burgerBtn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="drawer">
+  <span></span><span></span><span></span>
+</button>
+
+<header class="m-topnav">
+  <div style="width:40px"></div>
+  <div class="m-topnav__title">间隔复习</div>
+  <a class="m-topnav__cta" href="../review.html">桌面</a>
+</header>
+
+<div class="m-shell">
+  <main class="m-main" id="main">
+
+    <section class="m-review-head">
+      <p class="m-chapter-head__kicker" style="color:#a4b8e0">Spaced Repetition</p>
+      <h1>今天复习</h1>
+      <p>按艾宾浩斯遗忘曲线安排，每天几分钟，把和弦留住。</p>
+    </section>
+
+    <!-- 统计 -->
+    <div class="m-review-stats">
+      <div class="m-review-stat">
+        <div class="m-review-stat__num" id="statDue">5</div>
+        <div class="m-review-stat__label">今日待复习</div>
+      </div>
+      <div class="m-review-stat">
+        <div class="m-review-stat__num" id="statMastered">23</div>
+        <div class="m-review-stat__label">已掌握</div>
+      </div>
+      <div class="m-review-stat">
+        <div class="m-review-stat__num" id="statStreak">7</div>
+        <div class="m-review-stat__label">连续天数</div>
+      </div>
+    </div>
+
+    <!-- 闪卡区域 -->
+    <div class="m-flashcard-area" id="flashcardArea">
+      <div class="m-flashcard" id="flashcard" role="button" tabindex="0" aria-label="点击翻面">
+        <div class="m-flashcard__face m-flashcard__face--front">
+          <div class="m-flashcard__q" id="cardQ">加载中...</div>
+          <div class="m-flashcard__hint">点击卡片翻面查看答案</div>
+        </div>
+        <div class="m-flashcard__face m-flashcard__face--back">
+          <div class="m-flashcard__a" id="cardA"></div>
+          <button class="m-chord-btn__play" id="cardPlay" type="button" style="position:relative;width:auto;height:auto;font-size:13px;margin-top:16px;padding:8px 16px;background:var(--cobalt);color:#fff;border-radius:20px">▶ 试听这个和弦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 评分按钮 -->
+    <div class="m-review-btns">
+      <button class="m-review-btn m-review-btn--hard" id="btnHard" type="button">困难</button>
+      <button class="m-review-btn m-review-btn--good" id="btnGood" type="button">一般</button>
+      <button class="m-review-btn m-review-btn--easy" id="btnEasy" type="button">简单</button>
+    </div>
+
+    <!-- 进度 -->
+    <div class="m-timeline">
+      <h3>复习间隔</h3>
+      <ul class="m-timeline__list">
+        <li><span class="m-timeline__day">第 1 天</span><span>刚学完立刻复习一次</span></li>
+        <li><span class="m-timeline__day">第 2 天</span><span>昨天学的，今天再过一遍</span></li>
+        <li><span class="m-timeline__day">第 4 天</span><span>隔两天再看</span></li>
+        <li><span class="m-timeline__day">第 7 天</span><span>一周后复查</span></li>
+        <li><span class="m-timeline__day">第 15 天</span><span>两周后，基本记住了</span></li>
+      </ul>
+    </div>
+
+    <!-- 听辨练习入口 -->
+    <section class="m-review-cta" style="background:linear-gradient(140deg,#8d2b33 0%,#6d1d24 100%);margin-top:24px">
+      <h3>听辨练习</h3>
+      <p>不看谱子，只凭耳朵听出和弦的种类。每天 5 题，训练真·听力。</p>
+      <button class="m-btn m-btn--primary m-btn--block" id="startEarTrain" type="button">开始听辨练习 →</button>
+    </section>
+
+    <div class="m-footer">
+      复习数据保存在本地浏览器 · 换浏览器请重新来过
+    </div>
+
+  </main>
+</div>
+
+<!-- 底部 Tab -->
+<nav class="m-tabbar">
+  <a class="m-tabbar__item" href="index.html">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+    <span>首页</span>
+  </a>
+  <a class="m-tabbar__item" href="chapter-01-chords.html">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+    <span>章节</span>
+  </a>
+  <a class="m-tabbar__item is-active" href="review.html">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.5L4 17.5V4z"/><path d="M8 9h8M8 12h5"/></svg>
+    <span>复习</span>
+  </a>
+</nav>
+
+<script>
+(function () {
+  // 抽屉菜单开关
+  var burger = document.getElementById('burgerBtn');
+  var drawer = document.getElementById('drawer');
+  var mask = document.getElementById('drawerMask');
+  var closeBtn = document.getElementById('drawerClose');
+
+  function openDrawer() {
+    burger.classList.add('is-open');
+    drawer.classList.add('is-open');
+    mask.hidden = false;
+    requestAnimationFrame(function () { mask.classList.add('is-open'); });
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    burger.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    mask.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    setTimeout(function () { mask.hidden = true; }, 320);
+  }
+
+  burger.addEventListener('click', function () {
+    if (drawer.classList.contains('is-open')) closeDrawer(); else openDrawer();
+  });
+  mask.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+  drawer.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', closeDrawer);
+  });
+
+  // 复习卡片数据（示例）
+  var cards = [
+    { q: "Cmaj7 的四个音是？", a: "C · E · G · B", chord: "C:maj7" },
+    { q: "大三和弦 = 大三度 + ？", a: "小三度", chord: null },
+    { q: "G7 最想回到哪个和弦？", a: "C（主和弦）", chord: null },
+    { q: "小调里把第七音升半音叫什么？", a: "和声小调", chord: null },
+    { q: "Ⅰ–Ⅴ–Ⅵ–Ⅳ 里的 Ⅵ 是？", a: "下中音和弦", chord: null },
+    { q: "C 大调音阶的第 5 音是？", a: "G（属音）", chord: null },
+    { q: "增三和弦的音程结构？", a: "大三度 + 大三度", chord: null },
+    { q: "sus4 里的 4 是哪个音？", a: "根音上方纯四度", chord: null },
+    { q: "属七和弦有几个半音在根音和七音之间？", a: "10 个（小七度）", chord: null },
+    { q: "功能圈的基本走向？", a: "T → S → D → T", chord: null },
+  ];
+
+  var currentIdx = 0;
+  var card = document.getElementById('flashcard');
+  var qEl = document.getElementById('cardQ');
+  var aEl = document.getElementById('cardA');
+  var playBtn = document.getElementById('cardPlay');
+
+  function showCard() {
+    if (currentIdx >= cards.length) {
+      qEl.textContent = "🎉 今天复习完了！";
+      aEl.textContent = "明天继续加油";
+      playBtn.style.display = 'none';
+      return;
+    }
+    var c = cards[currentIdx];
+    qEl.textContent = c.q;
+    aEl.textContent = c.a;
+    playBtn.style.display = c.chord ? '' : 'none';
+    card.classList.remove('is-flipped');
+  }
+
+  card.addEventListener('click', function () {
+    card.classList.toggle('is-flipped');
+  });
+
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      card.classList.toggle('is-flipped');
+    }
+  });
+
+  playBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!window.HT) return;
+    var parts = cards[currentIdx].chord.split(':');
+    HT.playChord(parts[0], parts[1], { mode: 'block' });
+  });
+
+  function rate(quality) {
+    currentIdx++;
+    showCard();
+  }
+
+  document.getElementById('btnHard').addEventListener('click', function () { rate('hard'); });
+  document.getElementById('btnGood').addEventListener('click', function () { rate('good'); });
+  document.getElementById('btnEasy').addEventListener('click', function () { rate('easy'); });
+
+  // 听辨练习
+  var earBtn = document.getElementById('startEarTrain');
+  earBtn.addEventListener('click', function () {
+    if (!window.HT) return;
+    var types = [
+      { quality: 'maj', label: '大三' },
+      { quality: 'min', label: '小三' },
+      { quality: 'dom7', label: '属七' },
+      { quality: 'maj7', label: '大七' },
+      { quality: 'min7', label: '小七' }
+    ];
+    var pick = types[Math.floor(Math.random() * types.length)];
+    var roots = ['C', 'D', 'E', 'F', 'G', 'A'];
+    var root = roots[Math.floor(Math.random() * roots.length)];
+    HT.playChord(root, pick.quality, { mode: 'block' });
+    alert('请听刚播放的和弦，然后判断它是哪种类型。\n\n正确答案：' + pick.label + '\n（实际测试中会有选项按钮）');
+  });
+
+  // 键盘快捷键
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === '1') rate('hard');
+    if (e.key === '2') rate('good');
+    if (e.key === '3') rate('easy');
+    if (e.key === ' ' || e.key === 'Enter') card.classList.toggle('is-flipped');
+  });
+
+  showCard();
+})();
+</script>
+</body>
+</html>
