@@ -61,22 +61,51 @@
     btn.id = 'hnDeviceToggle';
     btn.className = 'hn-device-toggle';
     btn.setAttribute('role', 'button');
-    btn.setAttribute('aria-label', '切换设备模式');
 
     var target = toggleTarget();
-    var label, iconSvg;
+    var icon, label, ariaLabel;
+
+    // PC 图标：显示器 + 底座
+    var svgPC = '<svg class="hn-dt-ico" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="2.5" y="2" width="17" height="11.5" rx="1.2"/>' +
+      '<path d="M8 15.5 L 14 15.5"/>' +
+      '<path d="M10 13.5 L 10 15.5 M 12 13.5 L 12 15.5"/>' +
+      '<rect x="3.8" y="3.5" width="14.4" height="8.4" rx="0.6"/>' +
+      '<path d="M5.5 5.5 L 10 5.5"/>' +
+      '</svg>';
+
+    // Mobile 图标：圆角手机 + 屏内小圆点
+    var svgMobile = '<svg class="hn-dt-ico" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="1.5" y="1.5" width="11" height="19" rx="2"/>' +
+      '<rect x="2.8" y="3.5" width="8.4" height="15" rx="0.8"/>' +
+      '<circle cx="7" cy="18.5" r="0.5" fill="currentColor"/>' +
+      '</svg>';
+
+    // Auto 图标：显示器 + 手机 并排（表示自动选择最佳）
+    var svgAuto = '<svg class="hn-dt-ico" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="2" y="2" width="14" height="10" rx="1"/>' +
+      '<path d="M6.5 14 L 11.5 14"/>' +
+      '<rect x="18" y="4" width="7" height="12" rx="1.2"/>' +
+      '<path d="M20.2 5.8 L 22.8 5.8"/>' +
+      '<path d="M21.5 13.5 L 21.5 13.5"/>' +
+      '</svg>';
+
     if (target === 'pc') {
-      label = '🖥️ 桌面';
-      btn.setAttribute('aria-label', '强制桌面版');
+      icon = svgPC;
+      label = '桌面';
+      ariaLabel = '切换到桌面版';
     } else if (target === 'mobile') {
-      label = '📱 手机';
-      btn.setAttribute('aria-label', '强制手机版');
+      icon = svgMobile;
+      label = '手机';
+      ariaLabel = '切换到手机版';
     } else {
-      label = '🖥️ 自动';
-      btn.setAttribute('aria-label', '自动检测');
+      icon = svgAuto;
+      label = '自动';
+      ariaLabel = '自动检测';
     }
 
-    btn.innerHTML = label;
+    btn.setAttribute('aria-label', ariaLabel);
+    btn.innerHTML = icon + '<span class="hn-dt-label">' + label + '</span>';
 
     btn.addEventListener('click', function (e) {
       e.preventDefault();
@@ -87,18 +116,14 @@
       var forced = html.getAttribute('data-force-device');
 
       if (forced === 'mobile') {
-        // 手机强制 → 切桌面强制
         localStorage.setItem(STORAGE_KEY, 'pc');
       } else if (forced === 'pc') {
-        // 桌面强制 → 切回自动
         localStorage.removeItem(STORAGE_KEY);
       } else {
-        // 自动模式
         localStorage.setItem(STORAGE_KEY, cur === 'mobile' ? 'pc' : 'mobile');
       }
 
       applyDeviceClass();
-      // 更新按钮文字
       var newBtn = buildToggle();
       btn.replaceWith(newBtn);
     });

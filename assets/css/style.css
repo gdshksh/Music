@@ -3258,6 +3258,34 @@ table.spec .mono { color: #6c6b71; }
   .hn-device-toggle { padding: 6px 10px; font-size: 12px; }
 }
 
+/* --- SVG 图标 + 文字 label --- */
+.hn-device-toggle {
+  font-family: var(--sans);
+  letter-spacing: 0.04em;
+}
+.hn-dt-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+.hn-dt-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+/* home-nav 反色时图标也要对 */
+.home-nav .hn-dt-ico,
+.m-topnav .hn-dt-ico {
+  color: currentColor;
+}
+/* hover 过渡动画 */
+.hn-device-toggle .hn-dt-ico {
+  transition: transform .2s ease;
+}
+.hn-device-toggle:hover .hn-dt-ico {
+  transform: scale(1.08);
+}
+
 /* ==========================================================================
    强制设备模式：绕过真实 viewport，用 data-force-device 属性切布局
    把 @media (max-width: 1180px) / 900px / 640px 的规则复制一份
