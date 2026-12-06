@@ -1,0 +1,556 @@
+<html lang="zh-CN" data-i18n-title="page.title.lab"><head></head><body class="home has-tabbar">﻿﻿
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互实验中心 | 和声笔记</title>
+<meta name="description" content="8 个可操作的和声实验：音程听辨、和弦构造、四部和声写作、副属构建、罗马数字分析、功能圈可视化、减七等音重解、终止式识别。">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+
+<a class="skip" href="#main" data-i18n="skip.main">跳到正文</a>
+
+<header class="home-nav">
+  <div class="home-nav__inner">
+    <a class="home-nav__brand" href="index.html" aria-label="和声笔记课程主页" data-i18n-aria="aria.brand.home">
+      <span class="home-nav__mark" aria-hidden="true">♭</span>
+      <span class="home-nav__word">
+        <b data-i18n="nav.brand.cn">和声笔记</b>
+        <small data-i18n="nav.brand.en">Harmony Notes</small>
+      </span>
+    </a>
+    <nav class="home-nav__links" aria-label="主导航">
+      <a href="index.html#map" data-i18n="nav.map">课程地图</a>
+      <a href="chapter-01-basic.html">Ch01</a>
+      <a href="chapter-02-functions.html">Ch02</a>
+      <a href="chapter-03-voice-leading.html">Ch03</a>
+      <a href="chapter-04-harmonization.html">Ch04</a>
+      <a href="chapter-05-secondary-dominants.html">Ch05</a>
+      <a href="chapter-06-altered.html">Ch06</a>
+      <a href="chapter-07-modes-borrowing.html">Ch07</a>
+      <a href="chapter-08-nonchord-tones.html">Ch08</a>
+      <a href="chapter-09-advanced-modulation.html">Ch09</a>
+      <a href="lab.html">交互实验</a>
+      <a href="review.html">练习中心</a>
+    </nav>
+    <button class="drawer-toggle" id="drawerToggle" aria-label="打开章节导航" data-i18n-aria="aria.open.drawer">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="btn btn--primary home-nav__cta" href="review.html"><span data-i18n="nav.cta.review">去做题</span> <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main class="home-main" id="main">
+
+  <section class="chapter-masthead">
+    <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
+    <p class="chapter-masthead__kicker reveal" data-i18n="lab.eyebrow">Interactive Laboratory</p>
+    <h1 class="reveal" style="--d:60ms" data-i18n="lab.title">交互实验中心</h1>
+    <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="lab.p.2">
+      八个小实验，把九章里的规则变成可以亲手操作的东西。
+      点一下、拖一下、听一下——和声就"活"过来了。
+    </p>
+  </section>
+
+  <!-- 实验 01 音程听辨 -->
+  <section class="chapter" id="interval">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">01</span>
+      <p class="chapter__kicker" data-i18n="lab.ch0.kicker">Interval Ear Trainer</p>
+      <h2 data-i18n="lab.ch0.title">音程听辨器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.4">
+        听一个随机音程，选它的名称和性质。训练你的耳朵，让音程不再是纸上的数字。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.5">
+        这个实验会随机播放八度内 14 种音程中的一种，
+        你需要从选项中选出正确的音程名称。建议每天做 5-10 分钟，
+        比起一次听二十个，短而频繁的效果好得多。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-interval">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.ch0.head.h3">实验 01 · 音程听辨器</h3>
+          <p data-i18n="lab.ch0.head.p">按钮组 + 随机播放 + 选答案 + 计分</p>
+        </div>
+        <span class="lab__tag" data-i18n="lab.ch0.tag">Interactive · 听力</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <button class="play-btn" type="button" data-i18n="lab.ch0.btn">▶ 随机播放音程</button>
+            <span class="value-badge" data-i18n="lab.ch0.score">得分：0 / 0</span>
+          </div>
+          <div class="ear-options">
+            <button type="button">小二</button>
+            <button type="button">大二</button>
+            <button type="button">小三</button>
+            <button type="button">大三</button>
+            <button type="button">纯四</button>
+            <button type="button">增四 / 减五</button>
+            <button type="button">纯五</button>
+            <button type="button">小六</button>
+            <button type="button">大六</button>
+            <button type="button">小七</button>
+            <button type="button">大七</button>
+            <button type="button">纯八</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-01-basic.html#intervals-measure" data-i18n="lab.back.ch1.int">← 回第一章「音程的度量」</a>
+    </div>
+  </section>
+
+  <!-- 实验 02 和弦构造器 -->
+  <section class="chapter" id="triad">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">02</span>
+      <p class="chapter__kicker" data-i18n="lab.ch1.kicker">Chord Builder</p>
+      <h2 data-i18n="lab.ch1.title">和弦构造器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.8">
+        点击钢琴键，亲手拼出 Cmaj7 / Am / G7 等常见和弦，
+        看看每个音在键盘上的位置。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.9">
+        这个实验让你从"音程构造"的角度理解和弦：
+        先选根音，再一个个叠三度，最后点"试听"。
+        你会发现每个和弦都只是几个音程的叠加。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-triad">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.ch1.head.h3">实验 02 · 和弦构造器</h3>
+          <p data-i18n="lab.ch1.head.p">钢琴点击 + 和弦显示 + 整和弦 / 分解试听</p>
+        </div>
+        <span class="lab__tag" data-i18n="lab.ch1.tag">Interactive · 构造</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <label data-i18n="lab.ch1.root">根音</label><select aria-label="选择根音"></select>
+            <div class="seg" role="group" aria-label="选择和弦性质">
+              <button type="button">Maj</button>
+              <button type="button">min</button>
+              <button type="button">dim</button>
+              <button type="button">aug</button>
+              <button type="button">7</button>
+              <button type="button">maj7</button>
+            </div>
+          </div>
+          <div class="piano" aria-label="钢琴键盘占位"></div>
+          <div class="control-row">
+            <button class="play-btn" type="button" data-i18n="lab.ch1.block">整和弦</button>
+            <button class="play-btn" type="button" data-i18n="lab.ch1.arp">分解和弦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-01-basic.html#triads" data-i18n="lab.back.ch1.triad">← 回第一章「四种三和弦」</a>
+    </div>
+  </section>
+
+  <!-- 实验 03 四部和声写作器 -->
+  <section class="chapter" id="satb-writer">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">03</span>
+      <p class="chapter__kicker" data-i18n="lab.ch2.kicker">SATB Writer</p>
+      <h2 data-i18n="lab.ch2.title">四部和声写作器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.12">
+        输入 SATB 四个声部，自动检查是否有平行五八度、
+        声部交叉、四部同向等常见禁则。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.13">
+        写和声时最容易犯的错误就是"看一个声部不看另外三个"。
+        这个实验让你先输入四个声部，再自动帮你扫一遍禁则，
+        哪些地方需要改一目了然。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-satb">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.ch2.head.h3">实验 03 · 四部和声写作器</h3>
+          <p data-i18n="lab.ch2.head.p">输入 SATB → 自动检查禁则 → 建议修正</p>
+        </div>
+        <span class="lab__tag" data-i18n="lab.ch2.tag">Interactive · 检查</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <button class="play-btn" type="button" data-i18n="lab.ch2.btn">▶ 播放四部和声</button>
+            <span class="value-badge" data-i18n="lab.ch2.score">检查 0 / 0 个规则</span>
+          </div>
+          <p class="ear-feedback" data-i18n="lab.ch2.hint">输入 SATB 四个声部的音名，点击检查。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-03-voice-leading.html#satb-rules" data-i18n="lab.back.ch3.satb">← 回第三章「四部和声规范」</a>
+    </div>
+  </section>
+
+  <!-- 实验 04 副属构建器 -->
+  <section class="chapter" id="secondary-dom-builder">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">04</span>
+      <p class="chapter__kicker" data-i18n="lab.ch3.kicker">Secondary Dominant Builder</p>
+      <h2 data-i18n="lab.ch3.title">副属和弦构建器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.17">
+        选 V/xx → 自动生成临时主的 V 和弦，听它如何"拉扯"到临时主。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.18">
+        副属和弦的构建其实就是一个机械过程：
+        找到临时主的根音，它的上方五度就是 V/xx 的根音。
+        选不同的临时主，听听 V/ii 和 V/vi 的紧张感有什么不同。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-secondary">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.ch3.head.h3">实验 04 · 副属和弦构建器</h3>
+          <p data-i18n="lab.ch3.head.p">选临时主 → 生成 V/xx → 听解决</p>
+        </div>
+        <span class="lab__tag" data-i18n="lab.ch3.tag">Interactive · 离调</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <label data-i18n="lab.ch3.label">临时主</label> <select aria-label="选择临时主">
+              <option value="ii">ii (上中音)</option>
+              <option value="iii">iii (中音)</option>
+              <option value="IV">IV (下属)</option>
+              <option value="V">V (属) / 重属</option>
+              <option value="vi">vi (下中音)</option>
+            </select>
+            <button class="play-btn" type="button">▶ V/xx → 临时主</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-05-secondary-dominants.html#secondary-dom" data-i18n="lab.back.ch5.sec">← 回第五章「副属和弦完整体系」</a>
+    </div>
+  </section>
+
+  <!-- 实验 05 罗马数字分析器 -->
+  <section class="chapter" id="rn-analyzer">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">05</span>
+      <p class="chapter__kicker" data-i18n="lab.ch4.kicker">RN Analyzer</p>
+      <h2 data-i18n="lab.ch4.title">罗马数字分析器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.21">
+        输入和弦音 → 自动标记功能类型和罗马数字。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.22">
+        分析一个和弦在某个调里的功能，需要两步：
+        先确定和弦的根音和性质，再看根音是调里的第几级。
+        这个实验把它自动化，让你专注于功能本身。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-rn">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.ch4.head.h3">实验 05 · 罗马数字分析器</h3>
+          <p data-i18n="lab.ch4.head.p">输入和弦音 → 标记功能 → 罗马数字</p>
+        </div>
+        <span class="lab__tag" data-i18n="lab.ch4.tag">Interactive · 分析</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <label data-i18n="lab.ch4.key.label">调性</label> <select aria-label="选择调性"></select>
+            <label data-i18n="lab.ch4.chord.label">和弦音</label> <input type="text" data-i18n-ph="lab.ch4.chord.ph">
+            <button class="play-btn" type="button" data-i18n="lab.ch4.btn">分析</button>
+          </div>
+          <p class="ear-feedback" data-i18n="lab.ch4.result">分析结果将显示在这里。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-02-functions.html#triad-functions">← 回第二章「正三和弦的功能」</a>
+    </div>
+  </section>
+
+  <!-- 实验 06 和声功能圈 -->
+  <section class="chapter" id="function-circle">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">06</span>
+      <p class="chapter__kicker" data-i18n="lab.p.25">Function Circle</p>
+      <h2 data-i18n="lab.h2.和声功能圈可视化">和声功能圈可视化</h2>
+      <p class="chapter__lead" data-i18n="lab.p.26">
+        拖拽 T / S / D 三个节点，验证 T-S-D-T 循环为什么是"家"。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.27">
+        功能圈是 T（主）、S（下属）、D（属）三个功能构成的三角。
+        T 是中心，S 和 D 都指向 T。你可以试着打断这个循环，
+        听听 V-V 或者 S-S 听起来有多么"不对"。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-circle">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.h3.实验-06-和声功能圈可视化">实验 06 · 和声功能圈可视化</h3>
+          <p data-i18n="lab.p.28">拖拽功能节点 → 验证循环 → 听每个连接</p>
+        </div>
+        <span class="lab__tag">Visual · 功能</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <svg viewBox="0 0 300 300" role="img" aria-label="T-S-D-T 功能圈示意图">
+            <circle cx="150" cy="150" r="120" fill="none" stroke="#d8b062" stroke-width="1" stroke-dasharray="4 4"></circle>
+            <circle cx="150" cy="50" r="20" fill="#8d2b33"></circle>
+            <text x="150" y="55" text-anchor="middle" fill="#fff" font-size="14">T</text>
+            <circle cx="50" cy="230" r="20" fill="#4a6b7a"></circle>
+            <text x="50" y="235" text-anchor="middle" fill="#fff" font-size="14">S</text>
+            <circle cx="250" cy="230" r="20" fill="#a08540"></circle>
+            <text x="250" y="235" text-anchor="middle" fill="#fff" font-size="14">D</text>
+            <path d="M140 70 L65 215" stroke="#d8b062" stroke-width="1.5" fill="none" marker-end="url(#arrow)"></path>
+            <path d="M65 230 L235 230" stroke="#d8b062" stroke-width="1.5" fill="none" marker-end="url(#arrow)"></path>
+            <path d="M240 215 L160 70" stroke="#d8b062" stroke-width="1.5" fill="none" marker-end="url(#arrow)"></path>
+          </svg>
+          <p class="ear-feedback" data-i18n="lab.p.29">T → S → D → T 是最稳定的循环。试试打断它？</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-02-functions.html#triad-functions" data-i18n="lab.back.ch2.func">← 回第二章</a>
+    </div>
+  </section>
+
+  <!-- 实验 07 减七等音重解 -->
+  <section class="chapter" id="dim7-reinterpret">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">07</span>
+      <p class="chapter__kicker" data-i18n="lab.p.30">Dim7 Reinterpretation</p>
+      <h2 data-i18n="lab.h2.减七等音重解演示器">减七等音重解演示器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.31">
+        一个减七和弦等音重排成 4 种不同根音，分别指向 4 个调性。
+        这个动画展示它们是怎么变的。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.32">
+        减七和弦的四个音等距（小三度 × 3），
+        所以任何一个音都能被当作根音。
+        同一个 Bdim7 可以"变成" Ddim7、Fdim7 或 A♭dim7——
+        每种重排指向不同调的 vii°₇。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-dim7">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.h3.实验-07-减七等音重解演示器">实验 07 · 减七等音重解演示器</h3>
+          <p data-i18n="lab.p.33">动画展示 4 种根音重排 → 听各自解决</p>
+        </div>
+        <span class="lab__tag">Visual · 转调</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <button class="play-btn" type="button">▶ 播放 Bdim7</button>
+            <button class="play-btn" type="button">↻ 切换等音拼写</button>
+          </div>
+          <p class="ear-feedback" data-i18n="lab.p.34">选择一种根音重排：Bdim7 / Ddim7 / Fdim7 / A♭dim7</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-09-advanced-modulation.html#dim7-enharmonic" data-i18n="lab.back.ch9.dim7">← 回第九章「减七等音重解」</a>
+    </div>
+  </section>
+
+  <!-- 实验 08 终止式识别器 -->
+  <section class="chapter" id="cadence-recog">
+    <header class="chapter__head reveal">
+      <span class="chapter__num">08</span>
+      <p class="chapter__kicker" data-i18n="lab.p.35">Cadence Recognizer</p>
+      <h2 data-i18n="lab.h2.终止式识别器">终止式识别器</h2>
+      <p class="chapter__lead" data-i18n="lab.p.36">
+        随机播放 4 种终止式中的一种，选你听到的类型。
+      </p>
+    </header>
+
+    <div class="prose reveal">
+      <p data-i18n="lab.p.37">
+        完满正格（PAC）、不完满正格（IAC）、半终止（HC）、变格终止——
+        这四种"句读"方式各有各的听觉标志。
+        听得多了，一段音乐的"逗号"和"句号"就会变得明显。
+      </p>
+    </div>
+
+    <div class="lab reveal" id="lab-cadence">
+      <header class="lab__head">
+        <div>
+          <h3 data-i18n="lab.h3.实验-08-终止式识别器">实验 08 · 终止式识别器</h3>
+          <p data-i18n="lab.p.38">随机播放 → 选 PAC / IAC / HC / 变格</p>
+        </div>
+        <span class="lab__tag">Interactive · 听力</span>
+      </header>
+      <div class="lab__body">
+        <div class="lab-panel">
+          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <div class="control-row">
+            <button class="play-btn" type="button">▶ 播放终止式</button>
+            <span class="value-badge">得分：0 / 0</span>
+          </div>
+          <div class="ear-options">
+            <button type="button">完满正格 PAC</button>
+            <button type="button">不完满正格 IAC</button>
+            <button type="button">半终止 HC</button>
+            <button type="button">变格终止</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-row reveal">
+      <a class="btn btn--ghost" href="chapter-02-functions.html#cadences">← 回第二章「终止式」</a>
+    </div>
+  </section>
+
+  <!-- 底部 CTA -->
+  <section class="home-cta reveal">
+    <p class="home-cta__kicker" data-i18n="lab.p.39">Practice Makes Perfect</p>
+    <h2 data-i18n="lab.h2.想检验一下">想检验一下？</h2>
+    <p data-i18n="lab.p.40">练习中心有 52 道分章练习题，每题都配完整答案和解析。</p>
+    <a class="btn btn--primary" href="review.html">📝 打开练习中心 <span aria-hidden="true">→</span></a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="site-footer__brand">和声笔记 · Harmony Notes</div>
+      <p>交互实验中心 · 8 个可操作实验</p>
+    </div>
+    <p class="site-footer__meta"><a href="index.html">返回课程主页</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/theory.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/device-switch.js" defer=""></script>
+
+<div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
+<aside class="drawer" aria-label="全部章节">
+  <div class="drawer__head">
+    <h3>和声笔记</h3>
+    <p>九章主线 · 全程可听</p>
+  </div>
+  <nav class="drawer__nav">
+    <a href="index.html"><span class="dn-ico">🏠</span>课程主页</a>
+    <div class="drawer__divider"></div>
+    <a href="chapter-01-basic.html"><span class="dn-num">01</span>基本和弦</a>
+    <a href="chapter-02-functions.html"><span class="dn-num">02</span>功能体系</a>
+    <a href="chapter-03-voice-leading.html"><span class="dn-num">03</span>声部写作</a>
+    <a href="chapter-04-harmonization.html"><span class="dn-num">04</span>配和声方法论</a>
+    <a href="chapter-05-secondary-dominants.html"><span class="dn-num">05</span>离调与半音体系</a>
+    <a href="chapter-06-altered.html"><span class="dn-num">06</span>变和弦</a>
+    <a href="chapter-07-modes-borrowing.html"><span class="dn-num">07</span>调式与借用</a>
+    <a href="chapter-08-nonchord-tones.html"><span class="dn-num">08</span>和弦外音</a>
+    <a href="chapter-09-advanced-modulation.html"><span class="dn-num">09</span>转调进阶</a>
+    <div class="drawer__divider"></div>
+    <a href="lab.html" class="is-current"><span class="dn-ico">🎹</span>交互实验</a>
+    <a href="review.html"><span class="dn-ico">✍️</span>练习中心</a>
+  </nav>
+</aside>
+
+<nav class="hn-tabbar" role="navigation" aria-label="底部导航">
+  <a class="hn-tabbar__item" href="index.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11.5 12 4l9 7.5"></path>
+      <path d="M5 10.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9.5"></path>
+    </svg><span data-i18n="tab.home">首页</span>
+  </a>
+  <a class="hn-tabbar__item" href="chapter-01-basic.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h10a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"></path>
+      <path d="M17 17h3a1 1 0 0 1 1 1v2"></path>
+      <path d="M7 8h7M7 12h5"></path>
+    </svg><span data-i18n="tab.course">课程</span>
+  </a>
+  <a class="hn-tabbar__item is-active" href="lab.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3v18"></path>
+      <path d="M6 9c3-2 4.5-1 4.5 2s1.5 4 4.5 2V7c-3 2-4.5 1-4.5-2S8 2 6 3"></path>
+      <circle cx="18" cy="15" r="1.5"></circle>
+    </svg><span data-i18n="tab.lab">交互</span>
+  </a>
+  <a class="hn-tabbar__item" href="review.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"></path>
+      <path d="M5 9h14"></path>
+      <path d="M9 13h6"></path>
+    </svg><span data-i18n="tab.review">练习</span>
+  </a>
+</nav>
+
+<script>
+/* 抽屉开关（首页/lab/review） */
+(function(){
+  var t = document.getElementById('drawerToggle');
+  var m = document.getElementById('drawerMask');
+  var d = document.querySelector('.drawer');
+  function open(){ if(d){d.classList.add('is-open');} if(m){m.classList.add('is-open');} }
+  function close(){ if(d){d.classList.remove('is-open');} if(m){m.classList.remove('is-open');} }
+  if(t) t.addEventListener('click', function(){ (d && d.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+/* rail 抽屉开关（章节页） */
+(function(){
+  var t = document.getElementById('navToggle');
+  var m = document.getElementById('railMask');
+  var r = document.getElementById('rail');
+  function open(){ if(r){r.classList.add('is-open');} if(m){m.removeAttribute('hidden'); setTimeout(function(){if(m)m.classList.add('is-open');},10);} }
+  function close(){ if(r){r.classList.remove('is-open');} if(m){m.classList.remove('is-open'); setTimeout(function(){if(m)m.setAttribute('hidden','');},280);} }
+  if(t) t.addEventListener('click', function(){ (r && r.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+</script>
+<script src="assets/js/i18n.js"></script>`r`n
+<script src="assets/js/i18n-body.js"></script></body></html>

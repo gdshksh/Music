@@ -1,375 +1,563 @@
 /* ==========================================================================
-   艾宾浩斯复习卡 —— 复习调度、卡片渲染、听辨
+   练习中心 —— 逐题模式答题引擎 v2.0
    ========================================================================== */
-
 (function () {
   'use strict';
-  var HT = window.HT;
 
-  function $(id) { return document.getElementById(id); }
+  /* ---------- 常量：localStorage key ---------- */
+  var LS = {
+    done: 'hn-rev-done',
+    wrong: 'hn-rev-wrong',
+    saved: 'hn-rev-saved',
+    correct: 'hn-rev-correct'
+  };
 
-  var DAY = 24 * 60 * 60 * 1000;
-  var INTERVALS = [1, 2, 4, 7, 15];
-  var STORAGE_KEY = 'harmonyReview.v1';
+  /* ---------- 辅助：读写 localStorage ---------- */
+  function getJSON(k, d) { try { var s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch(e) { return d; } }
+  function setJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
 
-  /* ------------------------------------------------------------------
-     卡片内容
-     ------------------------------------------------------------------ */
-  var CARDS = [
-    {
-      id: 'c1', tag: '和弦', q: 'C–E–G 构成什么和弦？', hint: '先听低音，再判断三度的大小。',
-      a: 'C 大三和弦（C）。根音 C，大三度 E，纯五度 G。', chord: 'C:maj'
-    },
-    {
-      id: 'c2', tag: '和弦', q: '小三和弦的结构是什么？', hint: '从根音开始，先叠哪一个三度？',
-      a: '小三度 + 大三度：根音、小三度、纯五度。例如 Cm = C–E♭–G。', chord: 'C:min'
-    },
-    {
-      id: 'c3', tag: '和弦', q: 'Cmaj7 与 C7 的区别是什么？', hint: '关键在七度的大小。',
-      a: 'Cmaj7 的七度是大七度 B；C7 的七度是小七度 B♭。前者温暖，后者有强烈解决倾向。', chord: 'C:maj7'
-    },
-    {
-      id: 'c4', tag: '和弦', q: 'C/E 表示什么？', hint: '斜杠右边是低音。',
-      a: 'C 大三和弦的第一转位，E 在低音。和弦身份仍是 C，不是 E 和弦。', chord: 'C:maj', inv: 1
-    },
-    {
-      id: 'c5', tag: '和弦', q: 'sus4 和弦把三音换成了什么？', hint: '挂留意味着三音被替代。',
-      a: '把三音替换成纯四度，因此没有大三度或小三度，听感悬而未决，常解决回原位。', chord: 'C:sus4'
-    },
-    {
-      id: 'c6', tag: '和弦', q: 'Cadd9 与 C9 的差别是什么？', hint: '「add」意味着只加音，不改变和弦类型。',
-      a: 'C9 是属七和弦的延伸，包含小七度 B♭；Cadd9 只加九度 D，不含七度。', chord: 'C:add9'
-    },
-    {
-      id: 'c7', tag: '音程', q: 'C 到 G 是什么音程？', hint: '数半音：C 到 G 是 7 个半音。',
-      a: '纯五度。它是三和弦的骨架音程之一，听感稳固、中空。', chord: 'C:maj'
-    },
-    {
-      id: 'c8', tag: '音程', q: 'C 到 E 是什么音程？', hint: '4 个半音。',
-      a: '大三度。它决定了 C 大三和弦的明亮性质；若变成 E♭，就是小三度。', chord: 'C:maj'
-    },
-    {
-      id: 'c9', tag: '功能', q: 'C 大调的 Ⅴ 级三和弦是什么？', hint: '第五个音是 G。',
-      a: 'G 大三和弦（G–B–D）。它属于属功能，强烈指向主和弦 C。', chord: 'G:maj'
-    },
-    {
-      id: 'c10', tag: '功能', q: 'A 自然小调的 Ⅴ 级是什么和弦？', hint: '自然小调的第七音没有升高。',
-      a: 'Em 小三和弦。只有和声小调把 G 升为 G♯，Ⅴ 级才变成 E 大三和弦。', chord: 'E:min'
-    },
-    {
-      id: 'c11', tag: '终止式', q: 'Ⅴ → Ⅵ 属于哪种终止式？', hint: '属没有回到主，而是走向下中音。',
-      a: '阻碍终止。它延迟了回家的期待，常用来制造意外或延长段落。', prog: 'G:dom7,A:min'
-    },
-    {
-      id: 'c12', tag: '功能', q: '在 C 大调里，A⁷ 的常见功能标记是什么？', hint: 'A⁷ 是哪个和弦的属七？',
-      a: 'V/Ⅱ。A⁷ 是 Dm 的属七和弦，而 Dm 是 C 大调的 Ⅱ 级。', chord: 'A:dom7'
-    },
-    {
-      id: 'c13', tag: '功能', q: 'C 大调中的 B♭ 大三和弦来自哪里？', hint: '它不在 C 大调音阶里。',
-      a: '来自同主音 C 小调的借用和弦，记作 ♭Ⅶ。它带来突然变暗、变宽的色彩。', chord: 'Bb:maj'
-    },
-    {
-      id: 'c14', tag: '声部', q: '什么是平行五度？', hint: '注意「同向」和「前后都是纯五度」。',
-      a: '两个声部同向移动，并且前后都形成纯五度。它会让两个声部失去独立性，古典和声中禁用。'
-    },
-    {
-      id: 'c15', tag: '声部', q: '大调 Ⅴ → Ⅰ 中，导音通常怎样解决？', hint: '导音距主音只有半音。',
-      a: '导音向上半音解决到主音，例如 C 大调中 B → C。低音则通常 G → C。', prog: 'G:maj,C:maj'
-    },
-    {
-      id: 'c16', tag: '声部', q: '数字低音「6」表示什么？', hint: '看低音上方的音程。',
-      a: '三和弦的第一转位。低音上方是六度与三度；第二转位则写作 6/4。', chord: 'C:maj', inv: 1
-    },
-    {
-      id: 'c17', tag: '声部', q: '什么是隐伏五度？', hint: '发生在外声部，且高音是跳进。',
-      a: '外声部同向进入纯五度或八度，并且高音是跳进。听感会突然变空，需要谨慎处理。'
-    },
-    {
-      id: 'c18', tag: '进行', q: 'C 大调的 Ⅰ–Ⅴ–Ⅵ–Ⅳ 对应哪组和弦？', hint: '按级数逐个替换。',
-      a: 'C – G – Am – F。这是最常见的流行进行之一，可以首尾循环。', prog: 'C:maj,G:maj,A:min,F:maj'
-    },
-    {
-      id: 'c19', tag: '进行', q: 'C 大调的 Ⅱ–Ⅴ–Ⅰ 用七和弦怎么写？', hint: 'Ⅱ 是小七，Ⅴ 是属七，Ⅰ 是大七。',
-      a: 'Dm⁷ – G⁷ – Cmaj⁷。低音按五度下行，引导音只走半步。', prog: 'D:min7,G:dom7,C:maj7'
-    },
-    {
-      id: 'c20', tag: '进行', q: '标准十二小节布鲁斯中，第 9 小节通常是？', hint: '最后四小节是 Ⅴ⁷–Ⅳ⁷–Ⅰ⁷–Ⅴ⁷。',
-      a: 'Ⅴ⁷，在 C 布鲁斯里是 G⁷。它开启最后四小节的转折。', chord: 'G:dom7'
-    },
-    {
-      id: 'c21', tag: '转调', q: '从 C 大调转到 G 大调，哪个和弦可以作共同和弦？', hint: '它在两个调里分别是什么级数？',
-      a: 'Am。它在 C 大调是 Ⅵ 级，在 G 大调是 Ⅱ 级，可以平滑地连接两个调。', chord: 'A:min'
-    },
-    {
-      id: 'c22', tag: '进行', q: '「和声节奏」指的是什么？', hint: '与旋律节奏区分开。',
-      a: '和弦更替的速度与拍点位置：多久换一次、在哪些拍上换。它直接影响风格与呼吸。'
-    },
-    {
-      id: 'c23', tag: '和弦', q: 'G/B 表示什么？', hint: '斜杠右边是低音。',
-      a: 'G 大三和弦的第一转位，B 在低音。常见于 Ⅴ → Ⅰ 的连接，让低音 B 级进到 C。', chord: 'G:maj', inv: 1
-    },
-    {
-      id: 'c24', tag: '功能', q: '在 C 大调里，D⁷ 的功能标记是什么？', hint: '它解决到 G。',
-      a: 'V/Ⅴ。D⁷ 是 G 的属七和弦，而 G 是 C 大调的 Ⅴ 级；它常用来临时强化属和弦。', prog: 'D:dom7,G:maj,C:maj'
-    }
-  ];
-
-  /* ------------------------------------------------------------------
-     本地进度
-     ------------------------------------------------------------------ */
-  function dateStr(d) {
-    var y = d.getFullYear();
-    var m = ('0' + (d.getMonth() + 1)).slice(-2);
-    var day = ('0' + d.getDate()).slice(-2);
-    return y + '-' + m + '-' + day;
+  /* ---------- 双语支持 ---------- */
+  function getCurrentLang() {
+    if (window.HN_GetLang) return window.HN_GetLang();
+    var saved = localStorage.getItem('hn.lang');
+    if (saved === 'en' || saved === 'zh') return saved;
+    return 'zh';
   }
 
-  var today = dateStr(new Date());
+  // 从题目中获取指定字段的当前语言版本
+  function getText(q, field) {
+    var lang = getCurrentLang();
+    if (lang === 'en' && q.en && q.en[field] != null) return q.en[field];
+    return q[field];
+  }
 
-  function loadState() {
-    var fallback = { cards: {}, streak: 0, lastDate: null, todayDate: today, todayCount: 0 };
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return fallback;
-      var parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== 'object') return fallback;
-      if (!parsed.cards) parsed.cards = {};
-      if (parsed.todayDate !== today) {
-        parsed.todayDate = today;
-        parsed.todayCount = 0;
+  function getTypeLabel(type) {
+    var lang = getCurrentLang();
+    var labels = {
+      choice: lang === 'en' ? 'Choice' : '选择',
+      fill: lang === 'en' ? 'Fill-in' : '填空',
+      analysis: lang === 'en' ? 'Analysis' : '分析'
+    };
+    return labels[type] || type;
+  }
+
+  /* ---------- 加载全部题目 ---------- */
+  function loadAllQuestions() {
+    var all = [];
+    for (var i = 1; i <= 9; i++) {
+      var key = 'QUESTIONS_' + String(i).padStart(2,'0');
+      var arr = window[key];
+      if (Array.isArray(arr)) all = all.concat(arr);
+    }
+    return all;
+  }
+
+  /* ---------- 状态 ---------- */
+  var state = {
+    all: [],             // 全部题目
+    filtered: [],        // 当前过滤后的题目列表
+    questionIdx: 0,      // 当前在 filtered 中的 index
+    mode: 'chapter',     // chapter | wrong | saved | random
+    chapterFilter: 0,    // 0 = 全部, 1-9 = 对应章节
+    done: {},            // { qid: {ans, correct} }
+    wrong: [],           // [qid, ...]
+    saved: [],           // [qid, ...]
+    correct: []          // [qid, ...]
+  };
+
+  /* ---------- 统计 ---------- */
+  function calcStats() {
+    var total = state.all.length;
+    var done = Object.keys(state.done).length;
+    var right = state.correct.length;
+    var wrong = state.wrong.length;
+    var saved = state.saved.length;
+    return { total:total, done:done, right:right, wrong:wrong, saved:saved };
+  }
+
+  /* ---------- 过滤 ---------- */
+  function applyFilter() {
+    var f = state.all.slice();
+    if (state.mode === 'wrong') {
+      f = f.filter(function(q){ return state.wrong.indexOf(q.id) !== -1; });
+    } else if (state.mode === 'saved') {
+      f = f.filter(function(q){ return state.saved.indexOf(q.id) !== -1; });
+    } else if (state.mode === 'chapter') {
+      if (state.chapterFilter > 0) {
+        f = f.filter(function(q){ return q.chapter === state.chapterFilter; });
       }
-      return parsed;
-    } catch (e) {
-      return fallback;
+    } else if (state.mode === 'random') {
+      // random 模式也按 chapter 过滤（如果选了章节）
+      if (state.chapterFilter > 0) {
+        f = f.filter(function(q){ return q.chapter === state.chapterFilter; });
+      }
+      // 随机打乱
+      for (var i = f.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = f[i]; f[i] = f[j]; f[j] = t;
+      }
     }
+    return f;
   }
 
-  var state = loadState();
-
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  function cardState(id) {
-    if (!state.cards[id]) state.cards[id] = { box: 0, due: 0, seen: 0, good: 0 };
-    return state.cards[id];
-  }
-
-  function dueCount() {
-    var now = Date.now();
-    return CARDS.filter(function (c) {
-      var s = state.cards[c.id];
-      return !s || s.due <= now;
-    }).length;
-  }
-
-  function masteredCount() {
-    return CARDS.filter(function (c) {
-      var s = state.cards[c.id];
-      return s && s.box >= 4;
-    }).length;
-  }
-
+  /* ---------- 更新 UI ---------- */
   function updateStats() {
-    var due = $('statDue');
-    var mastered = $('statMastered');
-    var streak = $('statStreak');
-    var todayEl = $('statToday');
-    if (due) due.textContent = String(dueCount());
-    if (mastered) mastered.textContent = String(masteredCount());
-    if (streak) streak.textContent = String(state.streak || 0);
-    if (todayEl) todayEl.textContent = String(state.todayCount || 0);
+    var s = calcStats();
+    var ids = ['total','done','right','wrong','saved'];
+    ids.forEach(function(k) {
+      var el = document.getElementById('rs-' + k);
+      if (el) el.textContent = s[k];
+    });
+    var rcw = document.getElementById('rc-wrong');
+    var rcs = document.getElementById('rc-saved');
+    if (rcw) rcw.textContent = s.wrong;
+    if (rcs) rcs.textContent = s.saved;
   }
 
-  /* ------------------------------------------------------------------
-     今日队列
-     ------------------------------------------------------------------ */
-  var queue = [];
-  var index = 0;
-  var practiceMode = false;
-
-  var flashArea = $('flashArea');
-  var flashcard = $('flashcard');
-  var cardTag = $('cardTag');
-  var cardQ = $('cardQ');
-  var cardHint = $('cardHint');
-  var showBtn = $('showAnswer');
-  var answerBox = $('cardAnswer');
-  var answerContent = $('answerContent');
-  var cardProgress = $('cardProgress');
-  var emptyState = $('emptyState');
-  var emptyText = $('emptyText');
-  var practiceBtn = $('practiceBtn');
-  var queueCount = $('queueCount');
-
-  function buildQueue(all) {
-    var now = Date.now();
-    var list = CARDS.filter(function (c) {
-      if (all) return true;
-      var s = state.cards[c.id];
-      return !s || s.due <= now;
-    });
-    list.sort(function (a, b) {
-      var sa = state.cards[a.id] || { due: 0 };
-      var sb = state.cards[b.id] || { due: 0 };
-      return sa.due - sb.due;
-    });
-    return list;
+  function updatePager() {
+    var info = document.getElementById('revPageInfo');
+    var bar = document.getElementById('revProgressFill');
+    var prev = document.getElementById('revPrev');
+    var next = document.getElementById('revNext');
+    var total = state.filtered.length;
+    var cur = state.questionIdx + 1;
+    if (info) info.textContent = (total === 0 ? '0/0' : cur + ' / ' + total);
+    if (bar) bar.style.width = (total === 0 ? '0%' : (cur/total*100).toFixed(1) + '%');
+    if (prev) prev.disabled = (state.questionIdx <= 0 || total === 0);
+    if (next) next.disabled = (state.questionIdx >= total - 1 || total === 0);
   }
 
-  function render() {
-    updateStats();
-    if (queueCount) queueCount.textContent = Math.max(0, queue.length - index) + ' 张';
-    if (index >= queue.length) {
-      if (flashArea) flashArea.hidden = true;
-      if (emptyState) emptyState.hidden = false;
-      if (emptyText) {
-        emptyText.textContent = practiceMode && queue.length
-          ? '这一轮练习完成了。休息一下，明天再按计划复习。'
-          : '今天的卡片已经复习完了。明天再来，让记忆在快忘记的时候被重新唤醒。';
-      }
+  function updateTabs() {
+    document.querySelectorAll('.rev-tab').forEach(function(btn) {
+      var m = btn.getAttribute('data-mode');
+      btn.classList.toggle('is-active', m === state.mode);
+    });
+    document.querySelectorAll('.rev-chap-tab').forEach(function(btn) {
+      var c = parseInt(btn.getAttribute('data-chapter'), 10);
+      btn.classList.toggle('is-active', c === state.chapterFilter);
+    });
+  }
+
+  /* ---------- 渲染单题 ---------- */
+  function renderQuestion() {
+    var container = document.getElementById('revSingle');
+    if (!container) return;
+    var total = state.filtered.length;
+    var lang = getCurrentLang();
+    if (total === 0) {
+      container.innerHTML = '<p class="rev-empty">' + (lang === 'en' ? 'No questions in current mode' : '当前模式下暂无题目') + '</p>';
+      updatePager();
       return;
     }
+    var q = state.filtered[state.questionIdx];
+    if (!q) return;
 
-    var card = queue[index];
-    if (flashArea) flashArea.hidden = false;
-    if (emptyState) emptyState.hidden = true;
-    if (cardTag) cardTag.textContent = card.tag;
-    if (cardQ) cardQ.textContent = card.q;
-    if (cardHint) cardHint.textContent = card.hint || '';
-    if (answerBox) answerBox.classList.remove('is-show');
-    if (showBtn) showBtn.style.display = '';
+    var typeClass = { choice:'rev-type--choice', fill:'rev-type--fill', analysis:'rev-type--analysis' };
+    var doneInfo = state.done[q.id];
+    var saved = state.saved.indexOf(q.id) !== -1;
+    var placeholderText = lang === 'en' ? 'Type your answer...' : '输入你的答案...';
+    var analysisPlaceholder = lang === 'en' ? 'Write your key points analysis...' : '写下你的要点分析...';
+    var submitText = lang === 'en' ? 'Submit' : '提交答案';
+    var revealText = lang === 'en' ? 'Show answer' : '直接看答案';
+    var savedText = lang === 'en' ? '★ Saved' : '⭐ 已收藏';
+    var unsavedText = lang === 'en' ? '☆ Save' : '☆ 收藏';
 
-    var html = '<p>' + card.a + '</p>';
-    var controls = '';
-    if (card.chord) {
-      controls += '<button class="chord-chip" type="button" data-chord="' + card.chord + '"' +
-        (card.inv ? ' data-inv="' + card.inv + '"' : '') + ' data-mode="block">试听和弦</button>';
+    var html = '';
+    html += '<div class="rev-question rev-card is-active" data-qid="'+esc(q.id)+'" data-type="'+q.type+'">';
+    html += '  <div class="rev-card-head">';
+    html += '    <span class="rev-type '+typeClass[q.type]+'">'+getTypeLabel(q.type)+'</span>';
+    html += '    <span class="rev-id">'+esc(q.id)+'</span>';
+    if (saved) {
+      html += '    <button class="rev-save" data-saved="true" aria-pressed="true">'+savedText+'</button>';
+    } else {
+      html += '    <button class="rev-save" data-saved="false" aria-pressed="false">'+unsavedText+'</button>';
     }
-    if (card.prog) {
-      controls += '<button class="play-btn" type="button" data-prog="' + card.prog + '" data-bpm="88">试听进行</button>';
+    html += '  </div>';
+    html += '  <div class="rev-stem">'+esc(getText(q, 'stem'))+'</div>';
+
+    if (q.type === 'choice') {
+      html += '  <div class="rev-options">';
+      var options = (lang === 'en' && q.en && q.en.options) ? q.en.options : q.options;
+      options.forEach(function(opt, i) {
+        html += '    <button class="rev-option" data-letter="'+String.fromCharCode(65+i)+'">'+esc(opt)+'</button>';
+      });
+      html += '  </div>';
+    } else if (q.type === 'fill') {
+      html += '  <div class="rev-input"><input type="text" placeholder="'+placeholderText+'"></div>';
+    } else if (q.type === 'analysis') {
+      html += '  <div class="rev-input"><textarea rows="4" placeholder="'+analysisPlaceholder+'"></textarea></div>';
     }
-    if (controls) html += '<div class="control-row">' + controls + '</div>';
-    if (answerContent) answerContent.innerHTML = html;
-    if (cardProgress) cardProgress.style.width = (queue.length ? (index / queue.length) * 100 : 0) + '%';
-  }
 
-  function startSession(all) {
-    practiceMode = !!all;
-    queue = buildQueue(practiceMode);
-    index = 0;
-    render();
-  }
+    html += '  <div class="rev-actions">';
+    html += '    <button class="rev-submit">'+submitText+'</button>';
+    html += '    <button class="rev-reveal">'+revealText+'</button>';
+    html += '  </div>';
+    html += '  <div class="rev-answer hidden">';
+    html += '    <div class="rev-result"></div>';
+    html += '    <div class="rev-explain"></div>';
+    html += '  </div>';
+    html += '</div>';
 
-  if (showBtn) {
-    showBtn.addEventListener('click', function () {
-      if (answerBox) answerBox.classList.add('is-show');
-      showBtn.style.display = 'none';
-      if (cardProgress) cardProgress.style.width = (queue.length ? ((index + 1) / queue.length) * 100 : 0) + '%';
-    });
-  }
+    container.innerHTML = html;
 
-  document.querySelectorAll('[data-grade]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (index >= queue.length) return;
-      if (window.HT && HT.stopAll) HT.stopAll();
-      var card = queue[index];
-      var s = cardState(card.id);
-      var grade = btn.getAttribute('data-grade');
-      s.seen = (s.seen || 0) + 1;
-
-      if (grade === 'good') {
-        var days = INTERVALS[Math.min(s.box, INTERVALS.length - 1)];
-        s.due = Date.now() + days * DAY;
-        s.box = Math.min(4, s.box + 1);
-        s.good = (s.good || 0) + 1;
-      } else if (grade === 'fuzzy') {
-        s.box = Math.max(0, s.box - 1);
-        s.due = Date.now() + DAY;
+    // 如果之前做过，恢复状态
+    if (doneInfo) {
+      var card = container.querySelector('.rev-question');
+      card.classList.add('is-done');
+      if (q.type === 'choice') {
+        card.querySelectorAll('.rev-option').forEach(function(btn) {
+          var letter = btn.getAttribute('data-letter');
+          btn.disabled = true;
+          if (letter === q.answer.toUpperCase()) btn.classList.add('is-correct');
+          if (letter === doneInfo.ans && !doneInfo.correct) btn.classList.add('is-wrong');
+          if (letter === doneInfo.ans) btn.classList.add('is-selected');
+        });
       } else {
-        s.box = 0;
-        s.due = Date.now() + DAY;
+        var inp = card.querySelector('input, textarea');
+        if (inp) inp.value = doneInfo.ans;
       }
+      showAnswer(card, doneInfo.correct, false);
+    }
 
-      /* 连续天数与今日计数 */
-      var nowDate = new Date();
-      var t = dateStr(nowDate);
-      if (state.todayDate !== t) {
-        state.todayDate = t;
-        state.todayCount = 0;
-      }
-      if (state.lastDate !== t) {
-        var y = new Date(nowDate.getTime() - DAY);
-        state.streak = state.lastDate === dateStr(y) ? (state.streak || 0) + 1 : 1;
-        state.lastDate = t;
-      }
-      state.todayCount = (state.todayCount || 0) + 1;
-
-      saveState();
-      index++;
-      render();
-    });
-  });
-
-  if (practiceBtn) {
-    practiceBtn.addEventListener('click', function () { startSession(true); });
+    // 绑定卡片内事件
+    bindCardEvents(container.querySelector('.rev-question'));
+    updatePager();
   }
 
-  startSession(false);
+  /* ---------- 显示答案 ---------- */
+  function showAnswer(card, correct, forceReveal) {
+    var qid = card.getAttribute('data-qid');
+    var q = findQ(qid);
+    if (!q) return;
+    var ansBox = card.querySelector('.rev-answer');
+    var resultEl = card.querySelector('.rev-result');
+    var explainEl = card.querySelector('.rev-explain');
+    ansBox.classList.remove('hidden');
+    var lang = getCurrentLang();
 
-  /* ------------------------------------------------------------------
-     听辨练习
-     ------------------------------------------------------------------ */
-  var earPlay = $('earPlay');
-  var earOptions = $('earOptions');
-  var earScoreEl = $('earScore');
-  var earFeedback = $('earFeedback');
-  var ear = { answer: null, chord: null, answered: false, score: 0, total: 0 };
-  var ROOTS = ['C', 'D', 'Eb', 'F', 'G', 'A'];
-  var QUALITIES = ['maj', 'min', 'dim', 'aug', 'dom7', 'maj7'];
+    var right = correct || false;
+    if (forceReveal) right = null;
 
-  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    var html = '';
+    if (right === true) {
+      resultEl.className = 'rev-result rev-result--right';
+      html += lang === 'en' ? '✓ Correct!' : '✓ 回答正确！';
+    } else if (right === false) {
+      resultEl.className = 'rev-result rev-result--wrong';
+      var refAns = (lang === 'en' && q.type === 'fill' && q.en && q.en.answer) ? q.en.answer : q.answer;
+      html += (lang === 'en' ? '✗ Incorrect. Reference answer: ' : '✗ 回答错误。参考答案：') + esc(refAns);
+    } else {
+      resultEl.className = 'rev-result';
+      var refAns2 = (lang === 'en' && q.type === 'fill' && q.en && q.en.answer) ? q.en.answer : q.answer;
+      html += (lang === 'en' ? 'Reference answer: ' : '参考答案：') + esc(refAns2);
+    }
+    resultEl.innerHTML = html;
 
-  if (earPlay) {
-    earPlay.addEventListener('click', function () {
-      if (!HT) return;
-      var root = pick(ROOTS);
-      var quality = pick(QUALITIES);
-      ear.answer = quality;
-      ear.chord = HT.buildChord(root, quality, 3);
-      ear.answered = false;
-      if (earOptions) {
-        earOptions.querySelectorAll('button').forEach(function (b) {
-          b.classList.remove('is-correct', 'is-wrong');
+    var pts = '';
+    if (q.points && Array.isArray(q.points)) {
+      pts = '<ul>' + q.points.map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('') + '</ul>';
+    }
+    explainEl.innerHTML = '<p>' + esc(getText(q, 'explain')) + '</p>' + pts;
+
+    if (q.source) {
+      var sourceLabel = lang === 'en' ? 'Source' : '来源';
+      explainEl.innerHTML += '<p class="rev-source">'+sourceLabel+'：'+esc(q.source)+'</p>';
+    }
+  }
+
+  /* ---------- 从 DOM 收集答案 ---------- */
+  function collectAnswer(card) {
+    var type = card.getAttribute('data-type');
+    if (type === 'choice') {
+      var sel = card.querySelector('.rev-option.is-selected');
+      return sel ? sel.getAttribute('data-letter') : '';
+    }
+    var inp = card.querySelector('input, textarea');
+    return inp ? inp.value.trim() : '';
+  }
+
+  /* ---------- 检查答案 ---------- */
+  function checkAnswer(q, userAns) {
+    if (!userAns) return false;
+    if (q.type === 'choice') {
+      return userAns.toUpperCase() === String(q.answer).toUpperCase();
+    }
+    if (q.type === 'fill') {
+      var expected = String(q.answer);
+      var parts = expected.split('|').map(function(s){ return s.trim().toLowerCase(); });
+      var userLower = userAns.trim().toLowerCase();
+      for (var i = 0; i < parts.length; i++) {
+        if (userLower === parts[i]) return true;
+        // 容错：去掉空格
+        if (userLower.replace(/\s/g,'') === parts[i].replace(/\s/g,'')) return true;
+      }
+      return false;
+    }
+    if (q.type === 'analysis') {
+      if (q.answer && Array.isArray(q.answer)) {
+        var user = userAns.toLowerCase();
+        var hits = 0;
+        q.answer.forEach(function(p) { if (user.indexOf(String(p).toLowerCase()) !== -1) hits++; });
+        return hits >= Math.ceil(q.answer.length / 2);
+      }
+      if (q.answer) {
+        return userAns.toLowerCase().indexOf(String(q.answer).toLowerCase()) !== -1;
+      }
+      return false;
+    }
+    return false;
+  }
+
+  /* ---------- 查找题目 ---------- */
+  function findQ(qid) {
+    for (var i = 0; i < state.all.length; i++) {
+      if (state.all[i].id === qid) return state.all[i];
+    }
+    return null;
+  }
+
+  /* ---------- 提交答案 ---------- */
+  function submitAnswer(ans) {
+    var q = state.filtered[state.questionIdx];
+    if (!q) return;
+    var correct = checkAnswer(q, ans);
+
+    // 保存 done
+    state.done[q.id] = { ans: ans, correct: correct };
+    setJSON(LS.done, state.done);
+
+    if (correct) {
+      // 从 wrong 移除
+      var wi = state.wrong.indexOf(q.id);
+      if (wi !== -1) { state.wrong.splice(wi, 1); setJSON(LS.wrong, state.wrong); }
+      // 加入 correct
+      if (state.correct.indexOf(q.id) === -1) {
+        state.correct.push(q.id);
+        setJSON(LS.correct, state.correct);
+      }
+    } else {
+      // 加入 wrong
+      if (state.wrong.indexOf(q.id) === -1) {
+        state.wrong.push(q.id);
+        setJSON(LS.wrong, state.wrong);
+      }
+    }
+    updateStats();
+    // 重新渲染当前题（更新状态）
+    renderQuestion();
+  }
+
+  /* ---------- 收藏 ---------- */
+  function toggleSave(qid) {
+    var i = state.saved.indexOf(qid);
+    if (i === -1) {
+      state.saved.push(qid);
+    } else {
+      state.saved.splice(i, 1);
+    }
+    setJSON(LS.saved, state.saved);
+    updateStats();
+    renderQuestion();
+  }
+
+  /* ---------- 绑定卡片事件 ---------- */
+  function bindCardEvents(card) {
+    // 选项点击
+    card.querySelectorAll('.rev-option').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (btn.disabled) return;
+        card.querySelectorAll('.rev-option').forEach(function(b){ b.classList.remove('is-selected'); });
+        btn.classList.add('is-selected');
+      });
+    });
+    // 收藏
+    var saveBtn = card.querySelector('.rev-save');
+    if (saveBtn) saveBtn.addEventListener('click', function() {
+      var qid = card.getAttribute('data-qid');
+      toggleSave(qid);
+    });
+    // 提交
+    var submitBtn = card.querySelector('.rev-submit');
+    if (submitBtn) submitBtn.addEventListener('click', function() {
+      var ans = collectAnswer(card);
+      submitAnswer(ans);
+    });
+    // 看答案
+    var revealBtn = card.querySelector('.rev-reveal');
+    if (revealBtn) revealBtn.addEventListener('click', function() {
+      showAnswer(card, null, true);
+    });
+    // 回车提交
+    var inp = card.querySelector('input, textarea');
+    if (inp) {
+      inp.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && inp.tagName === 'INPUT') {
+          e.preventDefault();
+          submitBtn.click();
+        }
+      });
+    }
+  }
+
+  /* ---------- 暴露全局接口 ---------- */
+  window.HN_Review = {
+    init: function () {
+      // 加载全部题目
+      state.all = loadAllQuestions();
+      // 加载 localStorage
+      state.done = getJSON(LS.done, {});
+      state.wrong = getJSON(LS.wrong, []);
+      state.saved = getJSON(LS.saved, []);
+      state.correct = getJSON(LS.correct, []);
+
+      // 绑定 tab 点击
+      document.querySelectorAll('.rev-tab').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var m = btn.getAttribute('data-mode');
+          var ch = parseInt(btn.getAttribute('data-chapter') || '0', 10);
+          HN_Review.setMode(m, ch);
+        });
+      });
+      // 绑定 chapter tab 点击
+      document.querySelectorAll('.rev-chap-tab').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var ch = parseInt(btn.getAttribute('data-chapter'), 10);
+          HN_Review.setMode('chapter', ch);
+        });
+      });
+      // 翻页栏按钮
+      var prevBtn = document.getElementById('revPrev');
+      var nextBtn = document.getElementById('revNext');
+      var randBtn = document.getElementById('revRandom');
+      if (prevBtn) prevBtn.addEventListener('click', function(){ HN_Review.prev(); });
+      if (nextBtn) nextBtn.addEventListener('click', function(){ HN_Review.next(); });
+      if (randBtn) randBtn.addEventListener('click', function(){ HN_Review.random(); });
+
+      // 清空错题本
+      var clearBtn = document.getElementById('revClear');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+          if (confirm('确认清空错题本？此操作不可恢复。')) {
+            state.wrong = [];
+            setJSON(LS.wrong, []);
+            updateStats();
+            renderQuestion();
+          }
         });
       }
-      if (earFeedback) earFeedback.textContent = '和弦已播放，请选择性质。';
-      HT.unlock();
-      HT.playChord(root + ':' + quality + '@3', { mode: 'block', duration: 2.1 });
-      earPlay.textContent = '再听一次';
-      window.setTimeout(function () { earPlay.textContent = '播放和弦'; }, 1500);
-    });
+
+      // 键盘快捷键
+      document.addEventListener('keydown', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowLeft') HN_Review.prev();
+        else if (e.key === 'ArrowRight') HN_Review.next();
+        else if (e.key === 'r' || e.key === 'R') HN_Review.random();
+      });
+
+      // 语言切换事件监听（i18n.js 会触发 hn:langchange）
+      document.addEventListener('hn:langchange', function(e) {
+        renderQuestion();
+      });
+
+      // 初始渲染
+      HN_Review.setMode('chapter', 0);
+      updateStats();
+    },
+
+    loadAllQuestions: function() { return loadAllQuestions(); },
+
+    setMode: function(mode, chapter) {
+      state.mode = mode || 'chapter';
+      state.chapterFilter = typeof chapter === 'number' ? chapter : (chapter ? parseInt(chapter,10) : 0);
+      state.filtered = applyFilter();
+      state.questionIdx = 0;
+      updateTabs();
+      renderQuestion();
+    },
+
+    go: function(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= state.filtered.length) idx = state.filtered.length - 1;
+      state.questionIdx = idx;
+      renderQuestion();
+    },
+
+    next: function() { HN_Review.go(state.questionIdx + 1); },
+    prev: function() { HN_Review.go(state.questionIdx - 1); },
+
+    random: function() {
+      if (state.filtered.length === 0) return;
+      var idx = Math.floor(Math.random() * state.filtered.length);
+      state.questionIdx = idx;
+      renderQuestion();
+    },
+
+    submit: function(qid, userAns) {
+      submitAnswer(userAns);
+    },
+
+    toggleSave: function(qid) { toggleSave(qid); },
+
+    reveal: function() {
+      var card = document.querySelector('.rev-question');
+      if (card) showAnswer(card, null, true);
+    },
+
+    clearWrong: function() {
+      state.wrong = [];
+      setJSON(LS.wrong, []);
+      updateStats();
+      renderQuestion();
+    },
+
+    stats: function() { return calcStats(); },
+
+    getState: function() {
+      return {
+        mode: state.mode,
+        chapterFilter: state.chapterFilter,
+        questionIdx: state.questionIdx,
+        filteredLength: state.filtered.length
+      };
+    },
+
+    render: renderQuestion,
+    renderStats: updateStats
+  };
+
+  // DOM Ready 后自动初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ HN_Review.init(); });
+  } else {
+    HN_Review.init();
   }
 
-  if (earOptions) {
-    earOptions.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-q]');
-      if (!btn || !ear.answer || ear.answered) return;
-      ear.answered = true;
-      ear.total++;
-      var right = btn.getAttribute('data-q') === ear.answer;
-      if (right) {
-        ear.score++;
-        btn.classList.add('is-correct');
-        if (earFeedback) earFeedback.textContent = '正确：' + ear.chord.symbol + '，' + ear.chord.qualityLabel + '。';
-      } else {
-        btn.classList.add('is-wrong');
-        var correct = earOptions.querySelector('button[data-q="' + ear.answer + '"]');
-        if (correct) correct.classList.add('is-correct');
-        if (earFeedback) earFeedback.textContent = '这次是 ' + ear.chord.symbol + '，' + ear.chord.qualityLabel + '。';
+  // 双语完整性验证（在题库加载后可手动调用 HN_VerifyBilingual()）
+  window.HN_VerifyBilingual = function() {
+    var missing = [];
+    for (var c = 1; c <= 9; c++) {
+      var varName = 'QUESTIONS_' + String(c).padStart(2, '0');
+      var arr = window[varName];
+      if (!arr) {
+        missing.push(varName + ' not found');
+        continue;
       }
-      if (earScoreEl) earScoreEl.textContent = ear.score + ' / ' + ear.total;
-    });
-  }
+      arr.forEach(function(q) {
+        if (!q.en) {
+          missing.push(q.id + ': no en object');
+        } else {
+          if (!q.en.stem) missing.push(q.id + ': missing en.stem');
+          if (q.type === 'choice' && (!q.en.options || q.en.options.length !== q.options.length))
+            missing.push(q.id + ': missing en.options');
+          if (!q.en.explain) missing.push(q.id + ': missing en.explain');
+        }
+      });
+    }
+    console.log('=== Bilingual Verification ===');
+    console.log(missing.length === 0 ? '✓ ALL PASS ✓' : missing.length + ' items need fixing');
+    if (missing.length > 0) console.table(missing.slice(0, 30));
+    return missing.length === 0;
+  };
 
 })();

@@ -1,28 +1,31 @@
-﻿<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" data-i18n-title="page.title.ch04prog"><head></head><body class="has-tabbar">﻿
+
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>进行、风格与转调 · 第四章 | 和声笔记</title>
 <meta name="description" content="第四章：把和声规则写成进行——常用流行与爵士进行、十二小节布鲁斯、和声节奏与织体、共同和弦与副属转调，以及键盘编配。">
 <link rel="stylesheet" href="assets/css/style.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-</head>
-<body>
-<a class="skip" href="#main">跳到正文</a>
+
+
+
+
+
+<a class="skip" href="#main" data-i18n="skip.main">跳到正文</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-<button class="nav-toggle" id="navToggle" aria-label="打开目录" aria-expanded="false" aria-controls="rail">
+<button class="nav-toggle" id="navToggle" aria-label="打开目录" data-i18n-aria="aria.open.nav" aria-expanded="false" aria-controls="rail">
   <span></span><span></span><span></span>
 </button>
-<div class="rail-mask" id="railMask" hidden></div>
+<div class="rail-mask" id="railMask" hidden=""></div>
 
 <div class="shell">
   <aside class="rail" id="rail">
-    <a class="brand" href="index.html" title="返回课程主页">
-      <span class="brand__kicker">Harmony · Chapter 04</span>
-      <span class="brand__name">和声笔记<em>进行篇</em></span>
-      <span class="brand__meta">12 节 · 约 30 分钟 · 可播放整段</span>
+    <a class="brand" href="index.html" title="返回课程主页" data-i18n-aria="rail.back.title">
+      <span class="brand__kicker" data-i18n="rail.ch04prog.kicker">Harmony · Chapter 04</span>
+      <span class="brand__name">和声笔记<em data-i18n="rail.ch04prog.name.em">进行篇</em></span>
+      <span class="brand__meta" data-i18n="rail.ch04.meta">12 节 · 约 30 分钟 · 可播放整段</span>
     </a>
 
     <nav class="toc" aria-label="章节目录">
@@ -43,8 +46,8 @@
     </nav>
 
     <div class="rail__note">
-      <p>「进行不是公式，而是被无数次聆听验证过的路径。」</p>
-      <span>—— 本章示例涵盖流行、布鲁斯、爵士与转调</span>
+      <p> data-i18n="rail.note01" 「进行不是公式，而是被无数次聆听验证过的路径。」</p>
+      <span> data-i18n="rail.note01sub" —— 本章示例涵盖流行、布鲁斯、爵士与转调</span>
     </div>
   </aside>
 
@@ -53,10 +56,10 @@
       <span id="top"></span>
 
       <section class="chapter-masthead">
-        <a class="backlink" href="index.html">← 返回课程主页</a>
-        <p class="chapter-masthead__kicker reveal">Chapter 04 · Progressions</p>
-        <h1 class="reveal" style="--d:60ms">进行、风格与转调</h1>
-        <p class="chapter-masthead__lead reveal" style="--d:120ms">
+        <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
+        <p class="chapter-masthead__kicker reveal" data-i18n="mast.ch04prog.kicker">Chapter 04 · Progressions</p>
+        <h1 class=" data-i18n=" mast.ch04prog.title"="" reveal"="" style="--d:60ms" data-i18n="ch04.title">进行、风格与转调</h1>
+        <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="ch04.p.18">
           当和弦、功能与声部进行都准备好，剩下的就是时间：
           先放哪个、后放哪个、停留多久、什么时候换一个调。
         </p>
@@ -68,16 +71,16 @@
       <section class="chapter" id="story">
         <header class="chapter__head reveal">
           <span class="chapter__num">00</span>
-          <p class="chapter__kicker">Prologue</p>
-          <h2>四个和弦写一首歌</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.19">Prologue</p>
+          <h2 data-i18n="ch04.h2.四个和弦写一首歌">四个和弦写一首歌</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.20">
             Ⅰ–Ⅴ–Ⅵ–Ⅳ 这条进行支撑了无数首歌。它不神秘，
             只是把「离开—加压—转折—回家」四个动作排成了一条顺畅的路。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n-html="ch04.p.21">
             以 C 大调为例，Ⅰ–Ⅴ–Ⅵ–Ⅳ 就是 <b>C – G – Am – F</b>。
             先停在主和弦，抬到属，再落到关系小调，最后用下属把空间打开，
             等待下一次回到主。每一步都符合功能圈的走向，也都有共同音可以保持。
@@ -93,15 +96,15 @@
             <div class="case__pot">四个和弦，一条可以循环的路</div>
           </div>
           <div class="case__reasoning">
-            <h3>听它的「叙事曲线」</h3>
-            <p>
+            <h3 data-i18n="ch04.h3.听它的-叙事曲线">听它的「叙事曲线」</h3>
+            <p data-i18n="ch04.p.22">
               这不是四个孤立的好听和弦，而是一条有起伏的路径：
               稳定 → 紧张 → 柔和转折 → 开阔，然后循环。
             </p>
             <div class="control-row">
               <button class="play-btn" type="button" data-prog="C:maj,G:maj,A:min,F:maj,C:maj" data-bpm="92">播放 Ⅰ–Ⅴ–Ⅵ–Ⅳ–Ⅰ</button>
             </div>
-            <p class="case__result">
+            <p class="case__result" data-i18n="ch04.p.23">
               本章会把这些路径拆开：先用六条常用进行建立词汇，
               再看布鲁斯与爵士如何改写它们，最后学习如何换一个调。
             </p>
@@ -115,9 +118,9 @@
       <section class="chapter" id="progressions">
         <header class="chapter__head reveal">
           <span class="chapter__num">01</span>
-          <p class="chapter__kicker">Common Progressions</p>
-          <h2>六条常用进行</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.24">Common Progressions</p>
+          <h2 data-i18n="ch04.h2.六条常用进行">六条常用进行</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.25">
             这些进行之所以常见，是因为它们在功能、低音线条与记忆度之间取得了平衡。
           </p>
         </header>
@@ -140,7 +143,7 @@
 
         <aside class="callout callout--tip reveal">
           <span class="callout__tag">怎么记，而不是背</span>
-          <p>
+          <p data-i18n="ch04.p.26">
             记住每条进行的「功能路线」比记住和弦名更有用：
             Ⅰ–Ⅴ–Ⅵ–Ⅳ 是「主—属—主—下属」，
             Ⅱ–Ⅴ–Ⅰ 是「下属—属—主」。换调时，功能路线不变，只换具体和弦。
@@ -154,16 +157,16 @@
       <section class="chapter" id="blues">
         <header class="chapter__head reveal">
           <span class="chapter__num">02</span>
-          <p class="chapter__kicker">Blues</p>
-          <h2>十二小节布鲁斯</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.27">Blues</p>
+          <h2 data-i18n="ch04.h2.十二小节布鲁斯">十二小节布鲁斯</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.28">
             十二个小节，三个和弦，一套被无数人重复又改写的模板。
             布鲁斯是理解和声「时间结构」的最好入口。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n="ch04.p.29">
             最基本的十二小节布鲁斯只用 Ⅰ、Ⅳ、Ⅴ 三个属七和弦。
             以 C 为例：前四小节停在 C⁷，第五、六小节去 F⁷，
             第七、八小节回到 C⁷，最后四小节用 G⁷ – F⁷ – C⁷ – G⁷ 形成转折（turnaround）。
@@ -189,7 +192,7 @@
 
         <aside class="callout callout--history reveal">
           <span class="callout__tag">Quick Change · 快速变化</span>
-          <p>
+          <p data-i18n="ch04.p.30">
             很多爵士布鲁斯会在第 2 小节就提前走到 Ⅳ⁷，这叫 quick change。
             它让前四小节不再单调地停在主和弦，而是更早建立「主—下属」的对话。
           </p>
@@ -202,16 +205,16 @@
       <section class="chapter" id="jazz">
         <header class="chapter__head reveal">
           <span class="chapter__num">03</span>
-          <p class="chapter__kicker">Jazz Colors</p>
-          <h2>七和弦与 Ⅱ–Ⅴ–Ⅰ</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.31">Jazz Colors</p>
+          <h2 data-i18n="ch04.h2.七和弦与">七和弦与 Ⅱ–Ⅴ–Ⅰ</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.32">
             在爵士里，三和弦几乎都升级成七和弦。
             Ⅱ–Ⅴ–Ⅰ 是其中最短、也最完整的一句话。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n-html="ch04.p.33">
             C 大调的 Ⅱ–Ⅴ–Ⅰ 是 <b>Dm⁷ – G⁷ – Cmaj⁷</b>。
             低音按五度下行：D → G → C。更关键的是<b>引导音</b>：
             Dm⁷ 的 C 下行到 G⁷ 的 B，G⁷ 的 F 下行到 Cmaj⁷ 的 E。
@@ -242,7 +245,7 @@
 
         <aside class="callout reveal">
           <span class="callout__tag">三音与七音</span>
-          <p>
+          <p data-i18n="ch04.p.34">
             在七和弦里，三音决定大小性质，七音决定张力，五音反而最不重要。
             键盘编配时常常省略五音，只保留「三音 + 七音」这对引导音，
             再用低音交代根音。
@@ -256,15 +259,15 @@
       <section class="chapter" id="rhythm">
         <header class="chapter__head reveal">
           <span class="chapter__num">04</span>
-          <p class="chapter__kicker">Rhythm &amp; Texture</p>
-          <h2>和声节奏与织体</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.35">Rhythm &amp; Texture</p>
+          <h2 data-i18n="ch04.h2.和声节奏与织体">和声节奏与织体</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.36">
             同一组和弦，换一个更替速度或演奏方式，风格就会完全不同。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n-html="ch04.p.37">
             <b>和声节奏</b>指和弦多久换一次。一小节一个和弦显得宽广，
             一拍一个则更紧张、更有推动力。<b>织体</b>则是和弦的呈现方式：
             柱式、分解、琶音、持续音层，各有不同的表情。
@@ -297,15 +300,15 @@
       <section class="chapter" id="modulation">
         <header class="chapter__head reveal">
           <span class="chapter__num">05</span>
-          <p class="chapter__kicker">Modulation</p>
-          <h2>转调：换一个中心</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.38">Modulation</p>
+          <h2 data-i18n="ch04.h2.转调-换一个中心">转调：换一个中心</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.39">
             转调不是突然换一堆和弦，而是让听者的「家」悄悄搬到另一个音上。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n-html="ch04.p.40">
             最平滑的转调方式是找一个<b>共同和弦</b>：它同时属于旧调与新调。
             例如 C 大调的 Am 是 Ⅵ 级，而在 G 大调里它是 Ⅱ 级。
             经过 Am 之后，再用新调的属和弦 D⁷ 强化 G，听者就自然进入了新调。
@@ -328,7 +331,7 @@
 
         <aside class="callout callout--warn reveal">
           <span class="callout__tag">转调与副属的分界</span>
-          <p>
+          <p data-i18n-html="ch04.p.41">
             如果新调的属和弦只出现一次，随后又回到旧调，那更像<b>副属和弦</b>；
             如果新调的属—主关系被反复确认，并出现新调的终止式，
             才构成真正的<b>转调</b>。判断标准是「新中心站稳了没有」。
@@ -342,15 +345,15 @@
       <section class="chapter" id="voicing">
         <header class="chapter__head reveal">
           <span class="chapter__num">06</span>
-          <p class="chapter__kicker">Voicing</p>
-          <h2>编配与声部排列</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.42">Voicing</p>
+          <h2 data-i18n="ch04.h2.编配与声部排列">编配与声部排列</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.43">
             和弦名只说明「有哪些音」，编配决定「这些音放在哪里、由谁唱」。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n-html="ch04.p.44">
             键盘上常用的三种排列：
             <b>密集排列</b>把和弦音挤在一个八度内，音响紧实；
             <b>开放排列</b>把音拉开，空间感更强；
@@ -381,7 +384,7 @@
 
         <aside class="callout callout--tip reveal">
           <span class="callout__tag">低音决定听感</span>
-          <p>
+          <p data-i18n="ch04.p.45">
             同一个 Cmaj7，低音换成 E 或 B，稳定度立刻不同。
             编配时先决定低音线，再安排上方声部；低音走顺了，上方往往怎么写都不会太差。
           </p>
@@ -394,9 +397,9 @@
       <section class="chapter" id="pitfalls">
         <header class="chapter__head reveal">
           <span class="chapter__num">07</span>
-          <p class="chapter__kicker">Pitfalls</p>
-          <h2>五个常见误区</h2>
-          <p class="chapter__lead">到了「写进行」的阶段，最容易把手段当目的。</p>
+          <p class="chapter__kicker" data-i18n="ch04.p.46">Pitfalls</p>
+          <h2 data-i18n="ch04.h2.五个常见误区">五个常见误区</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.47">到了「写进行」的阶段，最容易把手段当目的。</p>
         </header>
 
         <div class="table-wrap reveal">
@@ -419,22 +422,22 @@
       <section class="chapter" id="listening">
         <header class="chapter__head reveal">
           <span class="chapter__num">08</span>
-          <p class="chapter__kicker">Listening</p>
-          <h2>从进行听出风格</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.48">Listening</p>
+          <h2 data-i18n="ch04.h2.从进行听出风格">从进行听出风格</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.49">
             风格不是靠音色判断的。先听低音怎么走、和弦多久换一次，答案往往已经出现。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
+          <p data-i18n-html="ch04.p.50">
             <b>流行</b>常用 Ⅰ–Ⅴ–Ⅵ–Ⅳ，和声节奏稳定，一小节一到两个和弦；
             <b>50 年代</b>偏爱 Ⅰ–Ⅵ–Ⅳ–Ⅴ，低音常做 Doo-wop 式的三连音；
             <b>爵士</b>用 Ⅱ–Ⅴ–Ⅰ 与大量七和弦，和弦更替快，低音按五度下行；
             <b>布鲁斯</b>则用十二小节与属七和弦，句法固定，靠即兴与节奏变化取胜；
             <b>摇滚</b>常借用 ♭Ⅶ、♭Ⅲ，低音强调根音与五度。
           </p>
-          <p>
+          <p data-i18n="ch04.p.51">
             下次听歌时，先数「几拍换一个和弦」，再听「低音往哪个方向走」。
             这两条信息，比音色更能说明它属于哪种和声语言。
           </p>
@@ -455,9 +458,9 @@
       <section class="chapter" id="lab">
         <header class="chapter__head reveal">
           <span class="chapter__num">09</span>
-          <p class="chapter__kicker">Laboratory</p>
-          <h2>动手实验室</h2>
-          <p class="chapter__lead">
+          <p class="chapter__kicker" data-i18n="ch04.p.52">Laboratory</p>
+          <h2 data-i18n="ch04.h2.动手实验室">动手实验室</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.53">
             在工作坊里拼一条进行，再听十二小节布鲁斯与两次转调。
           </p>
         </header>
@@ -466,8 +469,8 @@
         <div class="lab reveal" id="workshop">
           <header class="lab__head">
             <div>
-              <h3>实验 01 · 进行工坊</h3>
-              <p>选集数、切换三 / 七和弦与织体，实时播放</p>
+              <h3 data-i18n="ch04.h3.实验-01-进行工坊">实验 01 · 进行工坊</h3>
+              <p data-i18n="ch04.p.54">选集数、切换三 / 七和弦与织体，实时播放</p>
             </div>
             <span class="lab__tag">Playable</span>
           </header>
@@ -513,8 +516,8 @@
         <div class="lab reveal">
           <header class="lab__head">
             <div>
-              <h3>实验 02 · 十二小节布鲁斯</h3>
-              <p>标准与快速变化两个版本，注意第 9–12 小节的转折</p>
+              <h3 data-i18n="ch04.h3.实验-02-十二小节布鲁斯">实验 02 · 十二小节布鲁斯</h3>
+              <p data-i18n="ch04.p.55">标准与快速变化两个版本，注意第 9–12 小节的转折</p>
             </div>
             <span class="lab__tag">Blues</span>
           </header>
@@ -534,8 +537,8 @@
         <div class="lab reveal">
           <header class="lab__head">
             <div>
-              <h3>实验 03 · 转调对照</h3>
-              <p>同样是 C 到 G，进入方式不同，听感也不同</p>
+              <h3 data-i18n="ch04.h3.实验-03-转调对照">实验 03 · 转调对照</h3>
+              <p data-i18n="ch04.p.56">同样是 C 到 G，进入方式不同，听感也不同</p>
             </div>
             <span class="lab__tag">Modulation</span>
           </header>
@@ -562,70 +565,70 @@
       <section class="chapter" id="quiz">
         <header class="chapter__head reveal">
           <span class="chapter__num">10</span>
-          <p class="chapter__kicker">Quiz</p>
-          <h2>自测：你掌握了吗</h2>
-          <p class="chapter__lead">五道题，覆盖常用进行、布鲁斯、Ⅱ–Ⅴ–Ⅰ 与转调。</p>
+          <p class="chapter__kicker" data-i18n="ch04.p.57">Quiz</p>
+          <h2 data-i18n="ch04.h2.自测-你掌握了吗">自测：你掌握了吗</h2>
+          <p class="chapter__lead" data-i18n="ch04.p.58">五道题，覆盖常用进行、布鲁斯、Ⅱ–Ⅴ–Ⅰ 与转调。</p>
         </header>
 
         <div class="quiz reveal">
           <div class="quiz-item" data-answer="1">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q1</span><span>C 大调的 Ⅰ–Ⅴ–Ⅵ–Ⅳ 对应哪组和弦？</span></p>
+            <p class="quiz-item__q" data-i18n="ch04.p.59"><span class="quiz-item__num">Q1</span><span>C 大调的 Ⅰ–Ⅴ–Ⅵ–Ⅳ 对应哪组和弦？</span></p>
             <div class="quiz-options">
               <button class="quiz-option" type="button" data-key="A">C – F – G – Am</button>
               <button class="quiz-option" type="button" data-key="B">C – G – Am – F</button>
               <button class="quiz-option" type="button" data-key="C">C – Am – F – G</button>
               <button class="quiz-option" type="button" data-key="D">C – Em – F – G</button>
             </div>
-            <p class="quiz-explain"><b>解析：</b>C 大调 Ⅰ=C，Ⅴ=G，Ⅵ=Am，Ⅳ=F，因此是 C–G–Am–F。</p>
+            <p class="quiz-explain" data-i18n-html="ch04.p.60"><b>解析：</b>C 大调 Ⅰ=C，Ⅴ=G，Ⅵ=Am，Ⅳ=F，因此是 C–G–Am–F。</p>
           </div>
 
           <div class="quiz-item" data-answer="2">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q2</span><span>C 大调的 Ⅱ–Ⅴ–Ⅰ 用七和弦写成是？</span></p>
+            <p class="quiz-item__q" data-i18n="ch04.p.61"><span class="quiz-item__num">Q2</span><span>C 大调的 Ⅱ–Ⅴ–Ⅰ 用七和弦写成是？</span></p>
             <div class="quiz-options">
               <button class="quiz-option" type="button" data-key="A">Dm – G – C</button>
               <button class="quiz-option" type="button" data-key="B">D⁷ – G⁷ – Cmaj⁷</button>
               <button class="quiz-option" type="button" data-key="C">Dm⁷ – G⁷ – Cmaj⁷</button>
               <button class="quiz-option" type="button" data-key="D">Dm⁷ – Gm⁷ – C⁷</button>
             </div>
-            <p class="quiz-explain"><b>解析：</b>Ⅱ 级是小七和弦 Dm⁷，Ⅴ 级是属七 G⁷，Ⅰ 级是大七 Cmaj⁷。</p>
+            <p class="quiz-explain" data-i18n-html="ch04.p.62"><b>解析：</b>Ⅱ 级是小七和弦 Dm⁷，Ⅴ 级是属七 G⁷，Ⅰ 级是大七 Cmaj⁷。</p>
           </div>
 
           <div class="quiz-item" data-answer="0">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q3</span><span>标准十二小节布鲁斯中，第 9 小节通常是？</span></p>
+            <p class="quiz-item__q" data-i18n="ch04.p.63"><span class="quiz-item__num">Q3</span><span>标准十二小节布鲁斯中，第 9 小节通常是？</span></p>
             <div class="quiz-options">
               <button class="quiz-option" type="button" data-key="A">Ⅴ⁷（G⁷）</button>
               <button class="quiz-option" type="button" data-key="B">Ⅰ⁷（C⁷）</button>
               <button class="quiz-option" type="button" data-key="C">Ⅳ⁷（F⁷）</button>
               <button class="quiz-option" type="button" data-key="D">Ⅵ（Am）</button>
             </div>
-            <p class="quiz-explain"><b>解析：</b>标准十二小节布鲁斯的最后四小节是 Ⅴ⁷–Ⅳ⁷–Ⅰ⁷–Ⅴ⁷，因此第 9 小节是 G⁷。</p>
+            <p class="quiz-explain" data-i18n-html="ch04.p.64"><b>解析：</b>标准十二小节布鲁斯的最后四小节是 Ⅴ⁷–Ⅳ⁷–Ⅰ⁷–Ⅴ⁷，因此第 9 小节是 G⁷。</p>
           </div>
 
           <div class="quiz-item" data-answer="3">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q4</span><span>从 C 大调转到 G 大调，Am 可以作为共同和弦，因为？</span></p>
+            <p class="quiz-item__q" data-i18n="ch04.p.65"><span class="quiz-item__num">Q4</span><span>从 C 大调转到 G 大调，Am 可以作为共同和弦，因为？</span></p>
             <div class="quiz-options">
               <button class="quiz-option" type="button" data-key="A">它是 G 大调的主和弦</button>
               <button class="quiz-option" type="button" data-key="B">它是 C 大调的属和弦</button>
               <button class="quiz-option" type="button" data-key="C">它包含 G 大调的导音</button>
               <button class="quiz-option" type="button" data-key="D">它是 C 的 Ⅵ 级，也是 G 的 Ⅱ 级</button>
             </div>
-            <p class="quiz-explain"><b>解析：</b>Am 在 C 大调是 Ⅵ 级，在 G 大调是 Ⅱ 级，因此可以平滑地承担两个调之间的过渡。</p>
+            <p class="quiz-explain" data-i18n-html="ch04.p.66"><b>解析：</b>Am 在 C 大调是 Ⅵ 级，在 G 大调是 Ⅱ 级，因此可以平滑地承担两个调之间的过渡。</p>
           </div>
 
           <div class="quiz-item" data-answer="1">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q5</span><span>「和声节奏」指的是？</span></p>
+            <p class="quiz-item__q" data-i18n="ch04.p.67"><span class="quiz-item__num">Q5</span><span>「和声节奏」指的是？</span></p>
             <div class="quiz-options">
               <button class="quiz-option" type="button" data-key="A">和弦内部的音符排列</button>
               <button class="quiz-option" type="button" data-key="B">和弦更替的速度与位置</button>
               <button class="quiz-option" type="button" data-key="C">低音跳进的幅度</button>
               <button class="quiz-option" type="button" data-key="D">旋律的节拍型</button>
             </div>
-            <p class="quiz-explain"><b>解析：</b>和声节奏描述和弦多长时间换一次、在哪些拍点换，与旋律节奏是两件事。</p>
+            <p class="quiz-explain" data-i18n-html="ch04.p.68"><b>解析：</b>和声节奏描述和弦多长时间换一次、在哪些拍点换，与旋律节奏是两件事。</p>
           </div>
 
           <div class="quiz-score">
-            <span>得分 <b data-quiz-score>0</b> / <b data-quiz-total>5</b></span>
-            <span data-quiz-state>点选选项查看解析</span>
+            <span>得分 <b data-quiz-score="">0</b> / <b data-quiz-total="">5</b></span>
+            <span data-quiz-state="">点选选项查看解析</span>
           </div>
         </div>
       </section>
@@ -636,8 +639,8 @@
       <section class="chapter" id="glossary">
         <header class="chapter__head reveal">
           <span class="chapter__num">11</span>
-          <p class="chapter__kicker">Glossary</p>
-          <h2>术语表与速查</h2>
+          <p class="chapter__kicker" data-i18n="ch04.p.69">Glossary</p>
+          <h2 data-i18n="ch04.h2.术语表与速查">术语表与速查</h2>
         </header>
 
         <div class="glossary reveal">
@@ -691,5 +694,8 @@
 <script src="assets/js/main.js"></script>
 <script src="assets/js/glossary.js"></script>
 <script src="assets/js/chapter-04.js"></script>
-</body>
-</html>
+  <script src="assets/js/device-switch.js" defer=""></script>
+
+<script src="assets/js/i18n.js"></script>
+
+<script src="assets/js/i18n-body.js"></script></body></html>

@@ -1,50 +1,44 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" data-i18n-title="page.title.ch02funcs"><head></head><body class="has-tabbar">﻿
+
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>调内和弦与功能 · 第二章 | 和声笔记</title>
-<meta name="description" content="第二章：把和弦放回调里——大调与小调的顺阶和弦、主下属属的功能循环、四种终止式，以及副属和弦和借用和弦的色彩。">
+<title>功能体系 · Chapter 02 | 和声笔记</title>
+<meta name="description" content="第二章：正三和弦的功能（T/S/D）、四种终止式、K₄⁶ 终止四六和弦、导七和弦与下属七和弦、阻碍终止 TSⅥ。">
 <link rel="stylesheet" href="assets/css/style.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-</head>
-<body>
-<a class="skip" href="#main">跳到正文</a>
+
+
+
+<a class="skip" href="#main" data-i18n="skip.main">跳到正文</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-<button class="nav-toggle" id="navToggle" aria-label="打开目录" aria-expanded="false" aria-controls="rail">
+<button class="nav-toggle" id="navToggle" aria-label="打开目录" data-i18n-aria="aria.open.nav" aria-expanded="false" aria-controls="rail">
   <span></span><span></span><span></span>
 </button>
-<div class="rail-mask" id="railMask" hidden></div>
+<div class="rail-mask" id="railMask" hidden=""></div>
 
 <div class="shell">
   <aside class="rail" id="rail">
-    <a class="brand" href="index.html" title="返回课程主页">
-      <span class="brand__kicker">Harmony · Chapter 02</span>
-      <span class="brand__name">和声笔记<em>功能篇</em></span>
-      <span class="brand__meta">12 节 · 约 30 分钟 · 可播放进行</span>
+    <a class="brand" href="index.html" title="返回课程主页" data-i18n-aria="rail.back.title">
+      <span class="brand__kicker" data-i18n="rail.ch02.kicker">Harmony · Chapter 02</span>
+      <span class="brand__name">和声笔记<em data-i18n="rail.ch02.name.em">功能体系</em></span>
+      <span class="brand__meta" data-i18n="rail.ch02.meta">5 节 · 约 20 分钟 · 全程可听</span>
     </a>
 
     <nav class="toc" aria-label="章节目录">
       <ol>
-        <li><a href="#story"><span class="toc__num">00</span><span>为什么最后一个和弦像「家」</span></a></li>
-        <li><a href="#scale"><span class="toc__num">01</span><span>大调音阶与七个级数</span></a></li>
-        <li><a href="#diatonic"><span class="toc__num">02</span><span>顺阶三和弦一览</span></a></li>
-        <li><a href="#functions"><span class="toc__num">03</span><span>功能圈：T → S → D → T</span></a></li>
-        <li><a href="#cadences"><span class="toc__num">04</span><span>四种终止式</span></a></li>
-        <li><a href="#minor"><span class="toc__num">05</span><span>小调：三种音阶，三种色彩</span></a></li>
-        <li><a href="#secondary"><span class="toc__num">06</span><span>副属和弦：临时借来的导音</span></a></li>
-        <li><a href="#mixture"><span class="toc__num">07</span><span>借用和弦与调式交替</span></a></li>
-        <li><a href="#pitfalls"><span class="toc__num">08</span><span>五个常见误区</span></a></li>
-        <li><a href="#lab"><span class="toc__num">09</span><span>动手实验室</span></a></li>
-        <li><a href="#quiz"><span class="toc__num">10</span><span>自测：你掌握了吗</span></a></li>
-        <li><a href="#glossary"><span class="toc__num">11</span><span>术语表与速查</span></a></li>
+        <li><a href="#triad-functions"><span class="toc__num">01</span><span>正三和弦的功能</span></a></li>
+        <li><a href="#cadences"><span class="toc__num">02</span><span>终止式</span></a></li>
+        <li><a href="#k46"><span class="toc__num">03</span><span>终止四六和弦 K₄⁶</span></a></li>
+        <li><a href="#leading-sub"><span class="toc__num">04</span><span>导七和弦与下属七和弦</span></a></li>
+        <li><a href="#deceptive"><span class="toc__num">05</span><span>阻碍终止 TSⅥ</span></a></li>
       </ol>
     </nav>
 
     <div class="rail__note">
-      <p>「一个和弦的意义，取决于它前后站着谁。」</p>
-      <span>—— 本章以 C 大调与 A 小调为主要参照</span>
+      <p> data-i18n="rail.note01" 「功能是和弦之间的引力，让你知道下一句该去哪。」</p>
+      <span> data-i18n="rail.note01sub" —— 主 T / 下属 S / 属 D 的三角关系，是整个调性和声的骨架</span>
     </div>
   </aside>
 
@@ -53,741 +47,237 @@
       <span id="top"></span>
 
       <section class="chapter-masthead">
-        <a class="backlink" href="index.html">← 返回课程主页</a>
-        <p class="chapter-masthead__kicker reveal">Chapter 02 · Functions</p>
-        <h1 class="reveal" style="--d:60ms">调内和弦与功能</h1>
-        <p class="chapter-masthead__lead reveal" style="--d:120ms">
-          和弦单独听只是颜色，放进调里才有方向。这一章把七个音级排成一张地图，
-          看主、下属、属三种功能如何把音乐推出去，再带回家。
+        <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
+        <p class="chapter-masthead__kicker reveal" data-i18n="mast.ch02.kicker">Chapter 02 · Functional Harmony</p>
+        <h1 class=" data-i18n=" mast.ch02.title"="" reveal"="" style="--d:60ms" data-i18n="ch02.title">功能体系</h1>
+        <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="ch02.p.2">
+          把和弦放回调里看，它们就不只是「C 大三」或「D 小三」——
+          它们各自有角色：主、下属、属，构成一个永远在循环的三角。
         </p>
       </section>
 
-      <!-- ============================================================
-           00 · 序章
-           ============================================================ -->
-      <section class="chapter" id="story">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">00</span>
-          <p class="chapter__kicker">Prologue</p>
-          <h2>为什么最后一个和弦像「家」</h2>
-          <p class="chapter__lead">
-            一首歌结束在 C 上，听者会松一口气；结束在 G 上，却像话没说完。
-            这种「回家」的感觉，来自和弦在调里的位置。
-          </p>
-        </header>
-
-        <div class="prose reveal">
-          <p>
-            听下面这条常见的流行进行：<b>C – G – Am – F – G – C</b>。
-            前四个和弦像在讲故事，第五个 G 把情绪抬起来，最后一个 C 落下，
-            句子结束。为什么偏偏是 C？
-          </p>
-          <p>
-            因为在 C 大调里，C 是<b>主和弦</b>，是整首曲子的重力中心。
-            G 是<b>属和弦</b>，它包含一个离 C 只有半音的音（B），
-            这个音天生想往上走到 C。于是 G → C 的每一步，都像被磁铁吸回去。
-          </p>
-        </div>
-
-        <div class="case reveal">
-          <div class="case__board">
-            <div class="case__row"><span class="case__player">Ⅰ</span><span class="case__score">C</span></div>
-            <div class="case__row"><span class="case__player">Ⅴ</span><span class="case__score">G</span></div>
-            <div class="case__row"><span class="case__player">Ⅵ</span><span class="case__score">Am</span></div>
-            <div class="case__row"><span class="case__player">Ⅳ</span><span class="case__score">F</span></div>
-            <div class="case__pot">Ⅴ → Ⅰ　属功能回到主功能</div>
-          </div>
-          <div class="case__reasoning">
-            <h3>把这条进行听一遍</h3>
-            <p>
-              注意第 5 个和弦 G 出现时，身体会微微「往前」；
-              最后一个 C 出现时，肩膀才放下来。这就是功能在起作用。
-            </p>
-            <div class="control-row">
-              <button class="play-btn" type="button" data-prog="C:maj,G:maj,A:min,F:maj,G:dom7,C:maj" data-bpm="90" data-beats="2">播放 Ⅰ–Ⅴ–Ⅵ–Ⅳ–Ⅴ–Ⅰ</button>
-            </div>
-            <p class="case__result">
-              本章要做的事：把「好听」拆成可命名的位置与关系，
-              然后学会在需要时<b>临时借来</b>别的和弦。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           01 · 音阶与级数
-           ============================================================ -->
-      <section class="chapter" id="scale">
+      <!-- 01 正三和弦的功能 -->
+      <section class="chapter" id="triad-functions">
         <header class="chapter__head reveal">
           <span class="chapter__num">01</span>
-          <p class="chapter__kicker">Scale Degrees</p>
-          <h2>大调音阶与七个级数</h2>
-          <p class="chapter__lead">
-            大调音阶的七个音，每一个都有一个名字和一个罗马数字。
-            级数让同一套和声规律可以搬到任何调上。
+          <p class="chapter__kicker" data-i18n="ch02.p.3">Major Triad Functions</p>
+          <h2 data-i18n="ch02.h2.正三和弦的功能">正三和弦的功能</h2>
+          <p class="chapter__lead" data-i18n="ch02.p.4">
+            每个调的三个正三和弦——I / IV / V——分别对应主（T）、下属（S）、属（D）三种角色，
+            它们构成调性和声的核心循环。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
-            C 大调音阶是 <b>C D E F G A B</b>，音程结构为
-            <b>全 – 全 – 半 – 全 – 全 – 全 – 半</b>。
-            从任一音级向上叠三度，就得到该级数的三和弦。
-            用罗马数字标记级数：大写表示大三和弦，小写表示小三和弦，
-            小写加「°」表示减三和弦。
+          <p data-i18n-html="ch02.p.5">
+            在 C 大调中，I = C 是<b>主和弦 T</b>，像家一样稳定；
+            IV = F 是<b>下属和弦 S</b>，代表离开家的探索；
+            V = G 是<b>属和弦 D</b>，代表必须回家的紧张。
+            三者之间的引力关系可以写成一个循环：
+            <b>T → S → D → T</b>。
           </p>
         </div>
 
         <div class="table-wrap reveal">
           <table class="spec">
             <thead>
-              <tr><th>级数</th><th>音名</th><th>名称</th><th>在 C 大调中的和弦</th><th>听觉角色</th></tr>
+              <tr><th>功能</th><th>级数</th><th>C 大调</th><th>引力方向</th></tr>
             </thead>
             <tbody>
-              <tr><td class="sym">Ⅰ</td><td>C</td><td>主音</td><td class="mono">C</td><td class="dim">稳定、归属</td></tr>
-              <tr><td class="sym">Ⅱ</td><td>D</td><td>上主音</td><td class="mono">Dm</td><td class="dim">准备，常接属</td></tr>
-              <tr><td class="sym">Ⅲ</td><td>E</td><td>中音</td><td class="mono">Em</td><td class="dim">柔和，主功能的替身</td></tr>
-              <tr><td class="sym">Ⅳ</td><td>F</td><td>下属音</td><td class="mono">F</td><td class="dim">展开、离开</td></tr>
-              <tr><td class="sym">Ⅴ</td><td>G</td><td>属音</td><td class="mono">G</td><td class="dim">紧张、推动</td></tr>
-              <tr><td class="sym">Ⅵ</td><td>A</td><td>下中音</td><td class="mono">Am</td><td class="dim">抒情、主功能的影子</td></tr>
-              <tr><td class="sym">Ⅶ</td><td>B</td><td>导音</td><td class="mono">Bdim</td><td class="dim">强烈倾向主音</td></tr>
+              <tr><td>主 T</td><td>I / vi</td><td class="mono">C / Am</td><td class="dim">终点，最稳定</td></tr>
+              <tr><td>下属 S</td><td>IV / ii</td><td class="mono">F / Dm</td><td class="dim">倾向 D（属）</td></tr>
+              <tr><td>属 D</td><td>V / vii°</td><td class="mono">G / Bdim</td><td class="dim">强烈倾向 T（主）</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="prose reveal" style="margin-top:28px">
-          <h3>这些名字是怎么来的</h3>
-          <p>
-            七个音级名不是随意的绰号，而是按它们与<b>主音</b>的位置关系命名的。
-            记住位置，比死记名称更有用：主音是家，属音在它上方五度，
-            下属音在属音下方五度，中音夹在主音与属音之间。
-          </p>
-        </div>
-
-        <div class="glossary reveal">
-          <dl class="gloss-grid">
-            <div class="gloss-item"><dt>主音 <span>Tonic · Ⅰ</span></dt><dd>调的中心与归宿。旋律停在这里最稳定，其他音级都以它为基准计量。</dd></div>
-            <div class="gloss-item"><dt>上主音 <span>Supertonic · Ⅱ</span></dt><dd>主音上方的大二度。它紧挨主音却不稳定，常作为属和弦前的准备。</dd></div>
-            <div class="gloss-item"><dt>中音 <span>Mediant · Ⅲ</span></dt><dd>夹在主音与属音中间。它与主音构成大三度还是小三度，决定大调或小调的色彩。</dd></div>
-            <div class="gloss-item"><dt>下属音 <span>Subdominant · Ⅳ</span></dt><dd>属音下方五度，也是主音上方纯四度。功能上负责展开、离开主，常接属音。</dd></div>
-            <div class="gloss-item"><dt>属音 <span>Dominant · Ⅴ</span></dt><dd>主音上方纯五度，最有力的推动者。它的三音往往就是导音，所以最想回到主音。</dd></div>
-            <div class="gloss-item"><dt>下中音 <span>Submediant · Ⅵ</span></dt><dd>主音下方小三度（相当于上方大六度）。听感柔和，常代替主音承担稳定功能。</dd></div>
-            <div class="gloss-item"><dt>导音 <span>Leading Tone · Ⅶ</span></dt><dd>主音下方小二度，像被牵引着一样解决到主音。自然小调的第七级距离主音较远，不算导音。</dd></div>
-          </dl>
-        </div>
-
-        <div class="lab-panel reveal">
-          <p class="lab-panel__title">点击音级试听 · C 大调</p>
-          <div class="scale-strip" id="majorScaleStrip"></div>
-          <div class="piano-legend">
-            <span>点击每个音，听它与主音的关系</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           02 · 顺阶三和弦
-           ============================================================ -->
-      <section class="chapter" id="diatonic">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">02</span>
-          <p class="chapter__kicker">Diatonic Chords</p>
-          <h2>顺阶三和弦一览</h2>
-          <p class="chapter__lead">
-            只用调内的音叠出来的和弦，叫顺阶和弦。
-            C 大调一共有七个，它们的性质呈固定模式。
-          </p>
-        </header>
-
-        <div class="prose reveal">
-          <p>
-            顺着音阶往上数三度、五度，得到的七个三和弦依次是：
-            <b>大三、小三、小三、大三、大三、小三、减三</b>。
-            这个「大 – 小 – 小 – 大 – 大 – 小 – 减」的模式，
-            是所有大调共有的骨架。
-          </p>
-        </div>
-
-        <div class="chord-grid reveal">
-          <button class="chord-card" type="button" data-chord="C:maj">
-            <span class="chord-card__sym">C</span><span class="chord-card__name">Ⅰ · 主</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="D:min">
-            <span class="chord-card__sym">Dm</span><span class="chord-card__name">Ⅱ · 上主</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="E:min">
-            <span class="chord-card__sym">Em</span><span class="chord-card__name">Ⅲ · 中音</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="F:maj">
-            <span class="chord-card__sym">F</span><span class="chord-card__name">Ⅳ · 下属</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="G:maj">
-            <span class="chord-card__sym">G</span><span class="chord-card__name">Ⅴ · 属</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="A:min">
-            <span class="chord-card__sym">Am</span><span class="chord-card__name">Ⅵ · 下中音</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="B:dim">
-            <span class="chord-card__sym">Bdim</span><span class="chord-card__name">Ⅶ · 导音</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-        </div>
-
         <aside class="callout callout--tip reveal">
-          <span class="callout__tag">换调不求人</span>
-          <p>
-            这套模式可以整体平移到任何大调。例如 G 大调的顺阶和弦是
-            <b>G – Am – Bm – C – D – Em – F♯dim</b>。
-            记住「模式」而不是死记和弦名，才能自由换调。
-          </p>
+          <span class="callout__tag">📌 例题 2-1</span>
+          <p data-i18n="ch02.p.6">在 C 大调中写出 T-S-D-T 的完整四部和声连接，并标注每个和弦的功能。</p>
         </aside>
+
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch02.p.7">
+            C: I (C-E-G, T) → IV (F-A-C, S) → V (G-B-D, D) → I (C-E-G, T)<br>
+            四部和声写作时注意：共同音保持在次中音部（Tenor），其他声部平稳级进。
+          </p>
+        </details>
       </section>
 
-      <!-- ============================================================
-           03 · 功能圈
-           ============================================================ -->
-      <section class="chapter" id="functions">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">03</span>
-          <p class="chapter__kicker">Harmonic Function</p>
-          <h2>功能圈：T → S → D → T</h2>
-          <p class="chapter__lead">
-            七个和弦可以归成三组功能：主（T）、下属（S）、属（D）。
-            和声的方向，基本就在这三者之间循环。
-          </p>
-        </header>
-
-        <div class="prose reveal">
-          <p>
-            <b>主功能 T</b> 包括 Ⅰ、Ⅵ、Ⅲ，代表稳定与归属；
-            <b>下属功能 S</b> 包括 Ⅳ、Ⅱ，负责展开与离开；
-            <b>属功能 D</b> 包括 Ⅴ、Ⅶ，制造紧张并指向主。
-            最典型的方向是 <b>T → S → D → T</b>：离开、加压、回家。
-          </p>
-        </div>
-
-        <div class="lab-panel reveal">
-          <p class="lab-panel__title">功能圈示意</p>
-          <svg viewBox="0 0 360 250" role="img" aria-label="主、下属、属三种功能的循环示意" style="width:100%;max-width:440px;display:block;margin:0 auto">
-            <defs>
-              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L6,3 L0,6 Z" fill="#8d2b33"/>
-              </marker>
-            </defs>
-            <circle cx="180" cy="128" r="88" fill="none" stroke="#d9ccb4" stroke-width="1" stroke-dasharray="4 5"/>
-            <line x1="180" y1="52" x2="102" y2="187" stroke="#8d2b33" stroke-width="1.4" marker-end="url(#arrowHead)"/>
-            <line x1="102" y1="187" x2="258" y2="187" stroke="#8d2b33" stroke-width="1.4" marker-end="url(#arrowHead)"/>
-            <line x1="258" y1="187" x2="180" y2="52" stroke="#8d2b33" stroke-width="1.4" marker-end="url(#arrowHead)"/>
-            <circle cx="180" cy="52" r="34" fill="#fffdf6" stroke="#8d2b33" stroke-width="1.2"/>
-            <circle cx="102" cy="187" r="34" fill="#fffdf6" stroke="#8d2b33" stroke-width="1.2"/>
-            <circle cx="258" cy="187" r="34" fill="#fffdf6" stroke="#8d2b33" stroke-width="1.2"/>
-            <text x="180" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#18140f">T</text>
-            <text x="180" y="63" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#7c6f5b">主 · Ⅰ Ⅵ Ⅲ</text>
-            <text x="102" y="183" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#18140f">S</text>
-            <text x="102" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#7c6f5b">下属 · Ⅳ Ⅱ</text>
-            <text x="258" y="183" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#18140f">D</text>
-            <text x="258" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#7c6f5b">属 · Ⅴ Ⅶ</text>
-          </svg>
-          <div class="control-row">
-            <span class="value-badge" id="functionReadout">点击下方和弦，观察它属于哪一组</span>
-          </div>
-          <div class="chord-grid">
-            <button class="chord-card" type="button" data-chord="C:maj" data-fn="T · 主功能">
-              <span class="chord-card__sym">C</span><span class="chord-card__name">Ⅰ · T</span>
-              <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-            </button>
-            <button class="chord-card" type="button" data-chord="F:maj" data-fn="S · 下属功能">
-              <span class="chord-card__sym">F</span><span class="chord-card__name">Ⅳ · S</span>
-              <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-            </button>
-            <button class="chord-card" type="button" data-chord="G:dom7" data-fn="D · 属功能">
-              <span class="chord-card__sym">G⁷</span><span class="chord-card__name">Ⅴ⁷ · D</span>
-              <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-            </button>
-          </div>
-        </div>
-
-        <aside class="callout reveal">
-          <span class="callout__tag">为什么 Ⅴ 比 Ⅶ 更常用</span>
-          <p>
-            两者都属于属功能，但 Ⅴ 是完整的大三和弦，根基更稳；
-            Ⅶ（导音三和弦）本身是减三和弦，张力更尖锐，常作为经过或替代。
-            Ⅴ⁷ 额外加入小七度，使张力再上一层，因此解决到 Ⅰ 时更满足。
-          </p>
-        </aside>
-      </section>
-
-      <!-- ============================================================
-           04 · 终止式
-           ============================================================ -->
+      <!-- 02 终止式 -->
       <section class="chapter" id="cadences">
         <header class="chapter__head reveal">
-          <span class="chapter__num">04</span>
-          <p class="chapter__kicker">Cadences</p>
-          <h2>四种终止式</h2>
-          <p class="chapter__lead">
-            乐句的结尾怎么落，决定了这句话是「说完了」「没说完」还是「拐了个弯」。
+          <span class="chapter__num">02</span>
+          <p class="chapter__kicker" data-i18n="ch02.p.8">Cadences</p>
+          <h2 data-i18n="ch02.h2.终止式">终止式</h2>
+          <p class="chapter__lead" data-i18n="ch02.p.9">
+            终止式是乐段的「句读」，告诉听众这里要停一下。
+            四种主要终止式各自有明确的标志。
           </p>
         </header>
 
         <div class="table-wrap reveal">
           <table class="spec">
             <thead>
-              <tr><th>终止式</th><th>和弦进行</th><th>效果</th><th>试听</th></tr>
+              <tr><th>终止式</th><th>功能序列</th><th>特征</th><th>听感</th></tr>
             </thead>
             <tbody>
-              <tr><td><b>正格终止</b></td><td class="mono">Ⅴ → Ⅰ</td><td class="dim">最完整的结束，像句号</td><td><button class="play-btn" type="button" data-prog="G:dom7,C:maj" data-bpm="80">听</button></td></tr>
-              <tr><td><b>变格终止</b></td><td class="mono">Ⅳ → Ⅰ</td><td class="dim">柔和、宗教感，像「阿门」</td><td><button class="play-btn" type="button" data-prog="F:maj,C:maj" data-bpm="80">听</button></td></tr>
-              <tr><td><b>半终止</b></td><td class="mono">Ⅰ → Ⅴ</td><td class="dim">停在属和弦，话没说完</td><td><button class="play-btn" type="button" data-prog="C:maj,G:maj" data-bpm="80">听</button></td></tr>
-              <tr><td><b>阻碍终止</b></td><td class="mono">Ⅴ → Ⅵ</td><td class="dim">本该回家却拐走，制造意外</td><td><button class="play-btn" type="button" data-prog="G:dom7,A:min" data-bpm="80">听</button></td></tr>
+              <tr><td>完满正格 PAC</td><td class="mono">D → T</td><td class="dim">V 原位 → I 原位，旋律落在主音</td><td class="dim">完全结束感</td></tr>
+              <tr><td>不完满正格 IAC</td><td class="mono">D → T</td><td class="dim">V 或 I 有转位，旋律不在主音</td><td class="dim">不完全结束</td></tr>
+              <tr><td>半终止 HC</td><td class="mono">→ D</td><td class="dim">停在属和弦</td><td class="dim">悬着，未完</td></tr>
+              <tr><td>变格终止</td><td class="mono">S → T</td><td class="dim">IV → I</td><td class="dim">柔和、宗教感</td></tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="prose reveal">
-          <p>
-            终止式不是死规定，而是一种「期待管理」。正格终止给最强 closure；
-            阻碍终止故意延迟满足，常出现在副歌前，让下一句更有力量。
-            判断终止式时，要同时看<b>低音</b>与<b>最后一个和弦的功能</b>，
-            而不只是看两个和弦的名字。
-          </p>
         </div>
 
         <aside class="callout callout--tip reveal">
-          <span class="callout__tag">完全终止与不完全终止</span>
-          <p>
-            同样结束在 Ⅰ，如果旋律最后落在主音、低音也是根音，叫<b>完全正格终止</b>；
-            如果旋律停在三级或五级，或 Ⅰ 用了转位，则叫<b>不完全正格终止</b>，
-            结束感会弱一些，适合段落之间而非全曲结尾。
-          </p>
+          <span class="callout__tag">📌 例题 2-2</span>
+          <p data-i18n="ch02.p.10">分析以下终止片段的类型：(a) G-D-G　(b) C-G-C　(c) F-C　(d) Dm-G7-C。</p>
         </aside>
+
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch02.p.11">
+            (a) G-D-G：D 大调 IAC（D 是主，G 是下属，不对——重新分析：G 是 V，D 是 I，所以 V → I，原位 = PAC）<br>
+            (b) C-G-C：C 大调 PAC（V → I，原位）<br>
+            (c) F-C：C 大调变格终止（IV → I）<br>
+            (d) Dm-G7-C：C 大调完满正格终止 PAC（ii → V₇ → I，旋律落在主音）
+          </p>
+        </details>
       </section>
 
-      <!-- ============================================================
-           05 · 小调
-           ============================================================ -->
-      <section class="chapter" id="minor">
+      <!-- 03 K46 -->
+      <section class="chapter" id="k46">
         <header class="chapter__head reveal">
-          <span class="chapter__num">05</span>
-          <p class="chapter__kicker">Minor Keys</p>
-          <h2>小调：三种音阶，三种色彩</h2>
-          <p class="chapter__lead">
-            小调不是「把大调变暗」这么简单。自然、和声、旋律三种小调，
-            会给出不同的顺阶和弦，尤其是属和弦。
+          <span class="chapter__num">03</span>
+          <p class="chapter__kicker" data-i18n="ch02.p.12">Cadential 6/4</p>
+          <h2 data-i18n="ch02.h2.终止四六和弦-k">终止四六和弦 K₄⁶</h2>
+          <p class="chapter__lead" data-i18n="ch02.p.13">
+            K₄⁶ 是主和弦的第二转位，用在终止式属和弦之前，
+            它的低音（主音）必须上行四度到属和弦的低音。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
-            以 A 小调为例。自然小调是 <b>A B C D E F G</b>，
-            它的 Ⅴ 级是 <b>Em</b>（小三和弦），推动力较弱。
-            为了让属功能更有方向，作曲家把第七音 G 升高半音变成 G♯，
-            得到<b>和声小调</b>，Ⅴ 级随之变成 <b>E</b> 大三和弦（常加七度成 E⁷），
-            G♯ 作为临时导音强烈倾向 A。
+          <p data-i18n-html="ch02.p.14">
+            K₄⁶ 的定义是：<b>I 和弦的第二转位（I⁶⁴）</b>，且<b>出现在终止式 V 和弦之前</b>。
+            它是一种<b>装饰性的下属功能</b>，让 V → I 的终止听起来更有戏剧性。
+            规则只有一条：<b>K₄⁶ 的低音（主音）必须上行四度到 V 的低音</b>。
           </p>
         </div>
 
         <div class="table-wrap reveal">
           <table class="spec">
             <thead>
-              <tr><th>音阶</th><th>音列（A 小调）</th><th>Ⅴ 级</th><th>Ⅶ 级</th><th>听感</th></tr>
+              <tr><th>要素</th><th>要求</th></tr>
             </thead>
             <tbody>
-              <tr><td>自然小调</td><td class="mono">A B C D E F G</td><td>Em</td><td>G</td><td class="dim">朴素、民谣、古老</td></tr>
-              <tr><td>和声小调</td><td class="mono">A B C D E F G♯</td><td>E / E⁷</td><td>G♯dim</td><td class="dim">古典、戏剧、强烈解决</td></tr>
-              <tr><td>旋律小调</td><td class="mono">A B C D E F♯ G♯</td><td>E / E⁷</td><td>G♯dim</td><td class="dim">上行明亮，爵士常用</td></tr>
+              <tr><td>和弦本身</td><td class="dim">I 的第二转位（6/4 低音 = 五音）</td></tr>
+              <tr><td>位置</td><td class="dim">必须在 V（或 V₇）之前</td></tr>
+              <tr><td>低音线</td><td class="dim">主音 → 属音（上行四度）</td></tr>
+              <tr><td>声部保持</td><td class="dim">K₄⁶ 的高音部和中音部通常保持到 V</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="chord-grid reveal">
-          <button class="chord-card" type="button" data-chord="A:min">
-            <span class="chord-card__sym">Am</span><span class="chord-card__name">ⅰ · 主</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="D:min">
-            <span class="chord-card__sym">Dm</span><span class="chord-card__name">ⅳ · 下属</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="E:dom7">
-            <span class="chord-card__sym">E⁷</span><span class="chord-card__name">Ⅴ⁷ · 和声小调属</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="F:maj">
-            <span class="chord-card__sym">F</span><span class="chord-card__name">Ⅵ · 下中音</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="G:maj">
-            <span class="chord-card__sym">G</span><span class="chord-card__name">Ⅶ · 自然小调</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-        </div>
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 2-3</span>
+          <p data-i18n="ch02.p.15">在 C 大调中写出含 K₄⁶ 的完满正格终止四部和声：IV → K₄⁶ → V₇ → I。</p>
+        </aside>
 
-        <div class="control-row reveal">
-          <button class="play-btn" type="button" data-prog="A:min,D:min,E:dom7,A:min" data-bpm="84">听 ⅰ–ⅳ–Ⅴ⁷–ⅰ</button>
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch02.p.16">
+            C 大调：<br>
+            IV = F-A-C（根音 F 在低音）<br>
+            K₄⁶ = C-G-C-E（主 C 在低音，是 I⁶⁴）<br>
+            V₇ = G-B-D-F（属 G 在低音）<br>
+            I = C-E-G-C（主 C 在低音）<br>
+            低音线：F → C → G → C（F 到 C 是下行四度，C 到 G 是上行四度 ✓）
+          </p>
+        </details>
+      </section>
+
+      <!-- 04 导七与下属七 -->
+      <section class="chapter" id="leading-sub">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">04</span>
+          <p class="chapter__kicker" data-i18n="ch02.p.17">Leading &amp; Submediant 7ths</p>
+          <h2 data-i18n="ch02.h2.导七和弦与下属七和弦">导七和弦与下属七和弦</h2>
+          <p class="chapter__lead" data-i18n="ch02.p.18">
+            除了 V₇ 之外，vii°₇ 和 ii₇ 也是功能体系中重要的七和弦，
+            它们分别强化属和下属功能。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>和弦</th><th>级数</th><th>功能</th><th>解决到</th><th>半音数</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>导七和弦</td><td class="mono">vii°₇</td><td class="dim">属功能变体</td><td class="mono">I 或 I⁶</td><td>0·3·6·9</td></tr>
+              <tr><td>下属七和弦</td><td class="mono">ii₇</td><td class="dim">下属功能</td><td class="mono">V 或 V₇</td><td>0·3·7·10</td></tr>
+              <tr><td>属七和弦</td><td class="mono">V₇</td><td class="dim">属功能核心</td><td class="mono">I</td><td>0·4·7·10</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <aside class="callout callout--warn reveal">
-          <span class="callout__tag">最容易混的一处</span>
-          <p>
-            自然小调里的 Ⅴ 是 <b>小</b>三和弦（Em），和声小调里才是 <b>大</b>三和弦（E）。
-            分析和弦时，先确认乐谱里第七音有没有升号，再决定写 v 还是 V。
+          <span class="callout__tag">解决规则</span>
+          <p data-i18n-html="ch02.p.19">
+            <b>vii°₇ → I</b>：每个音都向上或向下解决到 I 的和弦音。
+            导音（根音）上行半音到主音；七音（减七）下行半音到五音。<br>
+            <b>ii₇ → V</b>：七音（下属音）下行级进到属音，根音保持。
           </p>
         </aside>
       </section>
 
-      <!-- ============================================================
-           06 · 副属
-           ============================================================ -->
-      <section class="chapter" id="secondary">
+      <!-- 05 阻碍终止 -->
+      <section class="chapter" id="deceptive">
         <header class="chapter__head reveal">
-          <span class="chapter__num">06</span>
-          <p class="chapter__kicker">Secondary Dominants</p>
-          <h2>副属和弦：临时借来的导音</h2>
-          <p class="chapter__lead">
-            在任何一个调内和弦前面，都可以临时放一个「属于它的属七和弦」。
-            这不会转调，只会让那个目标和弦短暂地变成主角。
+          <span class="chapter__num">05</span>
+          <p class="chapter__kicker" data-i18n="ch02.p.20">Deceptive Cadence</p>
+          <h2 data-i18n="ch02.h2.阻碍终止-ts">阻碍终止 TSⅥ</h2>
+          <p class="chapter__lead" data-i18n="ch02.p.21">
+            属和弦 V 本应解决到主 I，却意外地解决到 vi——这就是阻碍终止，
+            它创造了一个「走错路再回来」的惊喜，流行歌里特别常见。
           </p>
         </header>
 
         <div class="prose reveal">
-          <p>
-            在 C 大调里，Ⅴ 是 G⁷，解决到 C。如果想把 <b>Dm</b>（Ⅱ 级）
-            暂时当成「临时主和弦」，就给它配一个属七：<b>A⁷</b>。
-            A⁷ 里的 C♯ 是 D 的临时导音，会让 Dm 出现得更有说服力。
-            这种和弦记作 <b>V/Ⅱ</b>，读作「二级的属」。
+          <p data-i18n-html="ch02.p.22">
+            阻碍终止的标记是 <b>V → vi</b>（大调中）或 <b>V → ♭VI</b>（小调中）。
+            本质是用<b>下中音和弦</b>（vi）替代主和弦 I 作为终止落点，
+            因为 vi 与 I 有两个共同音（主音和中音），听起来像是「差点对了」。
+            流行歌中经典的 I-V-vi-IV 就是从阻碍终止出发衍生出来的整个进行。
           </p>
         </div>
 
-        <div class="table-wrap reveal">
-          <table class="spec">
-            <thead>
-              <tr><th>副属和弦</th><th>记法</th><th>解决到</th><th>关键临时音</th><th>试听</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="sym">A⁷</td><td class="mono">V/Ⅱ</td><td>Dm</td><td>C♯ → D</td><td><button class="play-btn" type="button" data-prog="A:dom7,D:min" data-bpm="82">听</button></td></tr>
-              <tr><td class="sym">B⁷</td><td class="mono">V/Ⅲ</td><td>Em</td><td>D♯ → E</td><td><button class="play-btn" type="button" data-prog="B:dom7,E:min" data-bpm="82">听</button></td></tr>
-              <tr><td class="sym">C⁷</td><td class="mono">V/Ⅳ</td><td>F</td><td>B♭ → A</td><td><button class="play-btn" type="button" data-prog="C:dom7,F:maj" data-bpm="82">听</button></td></tr>
-              <tr><td class="sym">D⁷</td><td class="mono">V/Ⅴ</td><td>G</td><td>F♯ → G</td><td><button class="play-btn" type="button" data-prog="D:dom7,G:dom7,C:maj" data-bpm="82">听</button></td></tr>
-              <tr><td class="sym">E⁷</td><td class="mono">V/Ⅵ</td><td>Am</td><td>G♯ → A</td><td><button class="play-btn" type="button" data-prog="E:dom7,A:min" data-bpm="82">听</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="control-row reveal">
-          <button class="play-btn" type="button" data-prog="C:maj,A:dom7,D:min,G:dom7,C:maj" data-bpm="88">听 Ⅰ–V/Ⅱ–Ⅱ–Ⅴ–Ⅰ</button>
-        </div>
-
-        <aside class="callout reveal">
-          <span class="callout__tag">是「临时主音化」，不是转调</span>
-          <p>
-            副属和弦只让目标和弦短暂地成为局部中心，通常很快回到原调。
-            如果新调被持续强化、出现新调的主与终止式，才构成<b>转调</b>。
-            判断的关键是：临时导音只出现一次，还是新调的整个音阶都站稳了。
-          </p>
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 2-4</span>
+          <p data-i18n="ch02.p.23">写出 C 大调中：(a) 正常 PAC 终止 (b) 阻碍终止 V₇ → vi 的四部和声进行。</p>
         </aside>
-      </section>
 
-      <!-- ============================================================
-           07 · 借用和弦
-           ============================================================ -->
-      <section class="chapter" id="mixture">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">07</span>
-          <p class="chapter__kicker">Modal Mixture</p>
-          <h2>借用和弦与调式交替</h2>
-          <p class="chapter__lead">
-            从同主音小调里借几个和弦过来，是大调音乐最常用的「加料」方式。
-            它们不破坏调性，只改变颜色。
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch02.p.24">
+            (a) 正常 PAC：ii₇ (Dm7) → V₇ (G7) → I (C)<br>
+            (b) 阻碍终止：ii₇ (Dm7) → V₇ (G7) → vi (Am)<br>
+            关键：G7 → Am，七音 F 下行半音到 E（Am 的三音），属音 G 上移到 A（Am 的根音）。
           </p>
-        </header>
-
-        <div class="prose reveal">
-          <p>
-            在 C 大调里，如果把同主音的 C 小调音阶拿来用，就会得到
-            <b>Fm（ⅳ）</b>、<b>A♭（♭Ⅵ）</b>、<b>B♭（♭Ⅶ）</b>、<b>E♭（♭Ⅲ）</b>
-            这些「借来的」和弦。它们带来一种突然变暗、变宽的效果，
-            在流行、摇滚、电影配乐里非常常见。
-          </p>
-        </div>
-
-        <div class="chord-grid reveal">
-          <button class="chord-card" type="button" data-chord="F:min">
-            <span class="chord-card__sym">Fm</span><span class="chord-card__name">ⅳ · 小下属</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="Ab:maj">
-            <span class="chord-card__sym">A♭</span><span class="chord-card__name">♭Ⅵ · 小下中音</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="Bb:maj">
-            <span class="chord-card__sym">B♭</span><span class="chord-card__name">♭Ⅶ · 小下属之属</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-          <button class="chord-card" type="button" data-chord="Eb:maj">
-            <span class="chord-card__sym">E♭</span><span class="chord-card__name">♭Ⅲ · 小中音</span>
-            <span class="chord-card__notes"></span><span class="chord-card__play" aria-hidden="true">▶</span>
-          </button>
-        </div>
-
-        <div class="control-row reveal">
-          <button class="play-btn" type="button" data-prog="C:maj,F:min,C:maj" data-bpm="78">听 Ⅰ–ⅳ–Ⅰ</button>
-          <button class="play-btn" type="button" data-prog="C:maj,Ab:maj,Bb:maj,C:maj" data-bpm="78">听 Ⅰ–♭Ⅵ–♭Ⅶ–Ⅰ</button>
-        </div>
-
-        <aside class="callout callout--history reveal">
-          <span class="callout__tag">经典用法</span>
-          <p>
-            「Ⅰ – ♭Ⅵ – ♭Ⅶ – Ⅰ」是电影配乐里的「英雄归来」进行；
-            「Ⅳ – ⅳ – Ⅰ」则把大调的下属先变暗再回家，
-            在爵士标准曲与 City Pop 里随处可见。
-          </p>
-        </aside>
-      </section>
-
-      <!-- ============================================================
-           08 · 误区
-           ============================================================ -->
-      <section class="chapter" id="pitfalls">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">08</span>
-          <p class="chapter__kicker">Pitfalls</p>
-          <h2>五个常见误区</h2>
-          <p class="chapter__lead">分析功能时，最容易在大小写、调式与「临时」二字上翻车。</p>
-        </header>
-
-        <div class="table-wrap reveal">
-          <table class="spec">
-            <thead><tr><th style="width:38%">常见说法</th><th>更准确的理解</th></tr></thead>
-            <tbody>
-              <tr><td><b>「罗马数字大小写无所谓」</b></td><td class="dim">大小写本身就在表示和弦性质：Ⅰ 是大三，ⅱ 是小三，ⅶ° 是减三。</td></tr>
-              <tr><td><b>「小调的 Ⅴ 级一定是大三」</b></td><td class="dim">自然小调是 v（小三），和声小调才是 V（大三）。看乐谱里的导音是否升高。</td></tr>
-              <tr><td><b>「副属和弦就是转调」</b></td><td class="dim">副属只临时强化某个和弦，原调并未被取代。持续的新调中心才叫转调。</td></tr>
-              <tr><td><b>「借用和弦是错音」</b></td><td class="dim">它来自同主音小调，是调式交替的合法手段，只要解决与上下文合理。</td></tr>
-              <tr><td><b>「终止式只看最后两个和弦」</b></td><td class="dim">还要看低音、旋律落点与节奏位置；同一个 Ⅴ–Ⅰ 可能只是经过，而非终止。</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           09 · 实验室
-           ============================================================ -->
-      <section class="chapter" id="lab">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">09</span>
-          <p class="chapter__kicker">Laboratory</p>
-          <h2>动手实验室</h2>
-          <p class="chapter__lead">
-            自己拼一条和弦进行，切换调与调式，再对比副属、借用和弦带来的变化。
-          </p>
-        </header>
-
-        <!-- 实验 01 -->
-        <div class="lab reveal" id="progressionLab">
-          <header class="lab__head">
-            <div>
-              <h3>实验 01 · 级数进行播放器</h3>
-              <p>点级数添加和弦，选择速度与织体，然后播放</p>
-            </div>
-            <span class="lab__tag">Playable</span>
-          </header>
-          <div class="lab__body">
-            <div class="lab-panel">
-              <p class="lab-panel__title">Step 01 · 选择调与预设</p>
-              <div class="control-row">
-                <label>调 <select id="progKey" aria-label="选择调"></select></label>
-                <label>调式
-                  <select id="progMode" aria-label="选择调式">
-                    <option value="major">大调</option>
-                    <option value="naturalMinor">自然小调</option>
-                    <option value="harmonicMinor">和声小调</option>
-                  </select>
-                </label>
-                <label>预设
-                  <select id="progPreset" aria-label="选择预设进行">
-                    <option value="">自定义</option>
-                    <option value="1,5,6,4">Ⅰ–Ⅴ–Ⅵ–Ⅳ</option>
-                    <option value="1,6,4,5">Ⅰ–Ⅵ–Ⅳ–Ⅴ</option>
-                    <option value="2,5,1">Ⅱ–Ⅴ–Ⅰ</option>
-                    <option value="1,5,6,3,4,1">Ⅰ–Ⅴ–Ⅵ–Ⅲ–Ⅳ–Ⅰ</option>
-                    <option value="1,4,5,1">Ⅰ–Ⅳ–Ⅴ–Ⅰ</option>
-                  </select>
-                </label>
-              </div>
-
-              <p class="lab-panel__title" style="margin-top:18px">Step 02 · 点级数加入进行</p>
-              <div class="degree-row" id="degreeRow"></div>
-              <div class="progression" id="progSlots" aria-live="polite"></div>
-
-              <div class="control-row">
-                <label>速度 <input type="range" id="progTempo" min="50" max="150" value="88" aria-label="速度"><span class="value-badge" id="progTempoVal">88</span></label>
-                <div class="seg" id="progVoice" role="group" aria-label="织体">
-                  <button type="button" data-mode="block" class="is-active">柱式</button>
-                  <button type="button" data-mode="arp-up">琶音</button>
-                </div>
-                <button class="play-btn" id="progPlay" type="button">播放进行</button>
-                <button class="btn btn--ghost btn--sm" id="progClear" type="button">清空</button>
-              </div>
-              <div class="readout" id="progReadout">还没添加和弦</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 实验 02 -->
-        <div class="lab reveal">
-          <header class="lab__head">
-            <div>
-              <h3>实验 02 · 副属与借用的对比</h3>
-              <p>同一目标，换一种「进入方式」，听功能色彩如何改变</p>
-            </div>
-            <span class="lab__tag">Compare</span>
-          </header>
-          <div class="lab__body">
-            <div class="lab-panel">
-              <p class="lab-panel__title">A · 只用调内和弦</p>
-              <button class="play-btn" type="button" data-prog="C:maj,D:min,G:dom7,C:maj" data-bpm="86">播放 Ⅰ–Ⅱ–Ⅴ–Ⅰ</button>
-            </div>
-            <div class="lab-panel">
-              <p class="lab-panel__title">B · 在 Ⅱ 前加入副属 A⁷</p>
-              <button class="play-btn" type="button" data-prog="C:maj,A:dom7,D:min,G:dom7,C:maj" data-bpm="86">播放 Ⅰ–V/Ⅱ–Ⅱ–Ⅴ–Ⅰ</button>
-            </div>
-            <div class="lab-panel">
-              <p class="lab-panel__title">C · 用借用和弦 ⅳ 把下属变暗</p>
-              <button class="play-btn" type="button" data-prog="C:maj,F:maj,F:min,C:maj" data-bpm="80">播放 Ⅰ–Ⅳ–ⅳ–Ⅰ</button>
-            </div>
-            <aside class="callout callout--tip" style="margin-bottom:0">
-              <span class="callout__tag">听什么</span>
-              <p>
-                B 版本里 A⁷ 的 C♯ 会制造一个短暂的「往上顶」；
-                C 版本里 Fm 的 A♭ 则让亮度忽然降下来。两种手法都不改变 C 大调的主权。
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           10 · 自测
-           ============================================================ -->
-      <section class="chapter" id="quiz">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">10</span>
-          <p class="chapter__kicker">Quiz</p>
-          <h2>自测：你掌握了吗</h2>
-          <p class="chapter__lead">五道题，覆盖级数、功能、终止式与副属和弦。</p>
-        </header>
-
-        <div class="quiz reveal">
-          <div class="quiz-item" data-answer="2">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q1</span><span>C 大调的 Ⅴ 级三和弦是？</span></p>
-            <div class="quiz-options">
-              <button class="quiz-option" type="button" data-key="A">F 大三和弦</button>
-              <button class="quiz-option" type="button" data-key="B">Em 小三和弦</button>
-              <button class="quiz-option" type="button" data-key="C">G 大三和弦</button>
-              <button class="quiz-option" type="button" data-key="D">Bdim 减三和弦</button>
-            </div>
-            <p class="quiz-explain"><b>解析：</b>C 大调第五个音是 G，从 G 叠出的大三和弦是 G–B–D，即 G 大三和弦。</p>
-          </div>
-
-          <div class="quiz-item" data-answer="1">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q2</span><span>A 自然小调的 Ⅴ 级是？</span></p>
-            <div class="quiz-options">
-              <button class="quiz-option" type="button" data-key="A">E 大三和弦</button>
-              <button class="quiz-option" type="button" data-key="B">Em 小三和弦</button>
-              <button class="quiz-option" type="button" data-key="C">G 大三和弦</button>
-              <button class="quiz-option" type="button" data-key="D">C 大三和弦</button>
-            </div>
-            <p class="quiz-explain"><b>解析：</b>自然小调的第七音没有升高，Ⅴ 级是 Em。只有和声小调把 G 升为 G♯，才得到 E 大三和弦。</p>
-          </div>
-
-          <div class="quiz-item" data-answer="3">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q3</span><span>Ⅴ → Ⅵ 属于哪种终止式？</span></p>
-            <div class="quiz-options">
-              <button class="quiz-option" type="button" data-key="A">正格终止</button>
-              <button class="quiz-option" type="button" data-key="B">变格终止</button>
-              <button class="quiz-option" type="button" data-key="C">半终止</button>
-              <button class="quiz-option" type="button" data-key="D">阻碍终止</button>
-            </div>
-            <p class="quiz-explain"><b>解析：</b>属和弦没有回到主，而是走向下中音 Ⅵ，形成「本该回家却拐弯」的效果，叫阻碍终止。</p>
-          </div>
-
-          <div class="quiz-item" data-answer="0">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q4</span><span>在 C 大调中，A⁷ 的常见功能标记是？</span></p>
-            <div class="quiz-options">
-              <button class="quiz-option" type="button" data-key="A">V/Ⅱ</button>
-              <button class="quiz-option" type="button" data-key="B">V/Ⅳ</button>
-              <button class="quiz-option" type="button" data-key="C">♭Ⅶ</button>
-              <button class="quiz-option" type="button" data-key="D">Ⅳ</button>
-            </div>
-            <p class="quiz-explain"><b>解析：</b>A⁷ 是 D 的属七和弦，而 Dm 是 C 大调的 Ⅱ 级，因此记作 V/Ⅱ，常解决到 Dm。</p>
-          </div>
-
-          <div class="quiz-item" data-answer="2">
-            <p class="quiz-item__q"><span class="quiz-item__num">Q5</span><span>C 大调中的 B♭ 大三和弦属于？</span></p>
-            <div class="quiz-options">
-              <button class="quiz-option" type="button" data-key="A">调内 Ⅶ 级</button>
-              <button class="quiz-option" type="button" data-key="B">副属 V/Ⅳ</button>
-              <button class="quiz-option" type="button" data-key="C">从同主音小调借来的 ♭Ⅶ</button>
-              <button class="quiz-option" type="button" data-key="D">增三和弦</button>
-            </div>
-            <p class="quiz-explain"><b>解析：</b>B♭ 不在 C 大调音阶里，但属于 C 小调，是典型的调式交替 / 借用和弦，记作 ♭Ⅶ。</p>
-          </div>
-
-          <div class="quiz-score">
-            <span>得分 <b data-quiz-score>0</b> / <b data-quiz-total>5</b></span>
-            <span data-quiz-state>点选选项查看解析</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           11 · 术语
-           ============================================================ -->
-      <section class="chapter" id="glossary">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">11</span>
-          <p class="chapter__kicker">Glossary</p>
-          <h2>术语表与速查</h2>
-        </header>
-
-        <div class="glossary reveal">
-          <dl class="gloss-grid">
-            <div class="gloss-item"><dt>级数 <span>Scale Degree</span></dt><dd>音阶中每个音的位置，用罗马数字 Ⅰ–Ⅶ 标记，可表示和弦的根音位置。</dd></div>
-            <div class="gloss-item"><dt>顺阶和弦 <span>Diatonic Chord</span></dt><dd>只使用调内音构成的和弦，不需要任何临时升降号。</dd></div>
-            <div class="gloss-item"><dt>主功能 <span>Tonic</span></dt><dd>Ⅰ、Ⅵ、Ⅲ 组，提供稳定与归属感，是音乐的「家」。</dd></div>
-            <div class="gloss-item"><dt>下属功能 <span>Subdominant</span></dt><dd>Ⅳ、Ⅱ 组，负责展开、离开与准备，常把音乐推向属。</dd></div>
-            <div class="gloss-item"><dt>属功能 <span>Dominant</span></dt><dd>Ⅴ、Ⅶ 组，含导音或三全音，制造张力并指向主。</dd></div>
-            <div class="gloss-item"><dt>终止式 <span>Cadence</span></dt><dd>乐句结尾的和弦公式，决定句子是结束、悬置还是转折。</dd></div>
-            <div class="gloss-item"><dt>导音 <span>Leading Tone</span></dt><dd>大调第七级，距主音半音，强烈倾向向上解决到主音。</dd></div>
-            <div class="gloss-item"><dt>副属和弦 <span>Secondary Dominant</span></dt><dd>某个调内和弦的属七和弦，临时强化该和弦，如 V/Ⅱ。</dd></div>
-            <div class="gloss-item"><dt>主音化 <span>Tonicization</span></dt><dd>让某个非主和弦短暂成为局部中心，但未真正转调。</dd></div>
-            <div class="gloss-item"><dt>调式交替 <span>Modal Mixture</span></dt><dd>从同主音的另一调式借用和弦，如大调借用小调的 ⅳ、♭Ⅵ。</dd></div>
-            <div class="gloss-item"><dt>和声小调 <span>Harmonic Minor</span></dt><dd>升高自然小调第七音，使 Ⅴ 级成为大三和弦，增强属功能。</dd></div>
-            <div class="gloss-item"><dt>转调 <span>Modulation</span></dt><dd>调中心真正迁移到新调，通常伴随新调的属—主关系与终止式。</dd></div>
-          </dl>
-        </div>
-
-        <div class="control-row reveal">
-          <button class="play-btn" type="button" data-prog="C:maj,A:min,F:maj,G:dom7,C:maj" data-bpm="88">再听一次 Ⅰ–Ⅵ–Ⅳ–Ⅴ–Ⅰ</button>
-          <a class="btn btn--ghost btn--sm" href="review.html">去复习页巩固 →</a>
-        </div>
+        </details>
       </section>
 
       <nav class="chapter-nav reveal" aria-label="章节导航">
-        <a href="chapter-01-chords.html">
+        <a href="chapter-01-basic.html">
           <small>← 上一章</small>
-          <b>和弦的字母表</b>
+          <b>基本和弦</b>
         </a>
         <a href="chapter-03-voice-leading.html">
           <small>下一章 →</small>
-          <b>声部进行</b>
+          <b>声部写作</b>
         </a>
       </nav>
 
@@ -795,9 +285,9 @@
         <div class="site-footer__inner">
           <div>
             <div class="site-footer__brand">和声笔记 · Harmony Notes</div>
-            <p>第二章 · 调内和弦与功能　|　示例以 C 大调 / A 小调为主</p>
+            <p>第二章 · 功能体系　|　T / S / D 三角循环</p>
           </div>
-          <p class="site-footer__meta">下一章：让四个声部平稳地走</p>
+          <p class="site-footer__meta"><a href="index.html">返回课程主页</a></p>
         </div>
       </footer>
     </main>
@@ -806,7 +296,61 @@
 
 <script src="assets/js/theory.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/glossary.js"></script>
-<script src="assets/js/chapter-02.js"></script>
-</body>
-</html>
+<script src="assets/js/device-switch.js" defer=""></script>
+
+<nav class="hn-tabbar" role="navigation" aria-label="底部导航">
+  <a class="hn-tabbar__item" href="index.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11.5 12 4l9 7.5"></path>
+      <path d="M5 10.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9.5"></path>
+    </svg><span data-i18n="tab.home">首页</span>
+  </a>
+  <a class="hn-tabbar__item is-active" href="chapter-01-basic.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h10a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"></path>
+      <path d="M17 17h3a1 1 0 0 1 1 1v2"></path>
+      <path d="M7 8h7M7 12h5"></path>
+    </svg><span data-i18n="tab.course">课程</span>
+  </a>
+  <a class="hn-tabbar__item" href="lab.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3v18"></path>
+      <path d="M6 9c3-2 4.5-1 4.5 2s1.5 4 4.5 2V7c-3 2-4.5 1-4.5-2S8 2 6 3"></path>
+      <circle cx="18" cy="15" r="1.5"></circle>
+    </svg><span data-i18n="tab.lab">交互</span>
+  </a>
+  <a class="hn-tabbar__item" href="review.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"></path>
+      <path d="M5 9h14"></path>
+      <path d="M9 13h6"></path>
+    </svg><span data-i18n="tab.review">练习</span>
+  </a>
+</nav>
+
+<script>
+/* 抽屉开关（首页/lab/review） */
+(function(){
+  var t = document.getElementById('drawerToggle');
+  var m = document.getElementById('drawerMask');
+  var d = document.querySelector('.drawer');
+  function open(){ if(d){d.classList.add('is-open');} if(m){m.classList.add('is-open');} }
+  function close(){ if(d){d.classList.remove('is-open');} if(m){m.classList.remove('is-open');} }
+  if(t) t.addEventListener('click', function(){ (d && d.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+/* rail 抽屉开关（章节页） */
+(function(){
+  var t = document.getElementById('navToggle');
+  var m = document.getElementById('railMask');
+  var r = document.getElementById('rail');
+  function open(){ if(r){r.classList.add('is-open');} if(m){m.removeAttribute('hidden'); setTimeout(function(){if(m)m.classList.add('is-open');},10);} }
+  function close(){ if(r){r.classList.remove('is-open');} if(m){m.classList.remove('is-open'); setTimeout(function(){if(m)m.setAttribute('hidden','');},280);} }
+  if(t) t.addEventListener('click', function(){ (r && r.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+</script>
+
+<script src="assets/js/i18n.js"></script>
+
+<script src="assets/js/i18n-body.js"></script></body></html>

@@ -6,3 +6,17 @@ desktop.ini
 # 日志文件
 *.log
 debug.log
+
+# 临时构建/翻译脚本
+_*.js
+_*.json
+_*.md
+*_translate.js
+check_*.js
+cleanup*.js
+dump_*.js
+enhance*.js
+final_report*.js
+fix_*.js
+translate*.js
+scripts/

@@ -1,0 +1,462 @@
+<html lang="zh-CN" data-i18n-title="page.title.ch01basic"><head></head><body class="has-tabbar">﻿
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基本和弦 · Chapter 01 | 和声笔记</title>
+<meta name="description" content="第一章：音程的度量、五种性质、完整音程表、四种三和弦、五种七和弦、转位与和弦外音初步。">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+
+
+<a class="skip" href="#main" data-i18n="skip.main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<button class="nav-toggle" id="navToggle" aria-label="打开目录" data-i18n-aria="aria.open.nav" aria-expanded="false" aria-controls="rail">
+  <span></span><span></span><span></span>
+</button>
+<div class="rail-mask" id="railMask" hidden=""></div>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <a class="brand" href="index.html" title="返回课程主页" data-i18n-aria="rail.back.title">
+      <span class="brand__kicker" data-i18n="rail.ch01.kicker">Harmony · Chapter 01</span>
+      <span class="brand__name">和声笔记<em data-i18n="rail.ch01.name.em">基本和弦</em></span>
+      <span class="brand__meta" data-i18n="rail.ch01.meta">7 节 · 约 22 分钟 · 全程可听</span>
+    </a>
+
+    <nav class="toc" aria-label="章节目录">
+      <ol>
+        <li><a href="#intervals-measure"><span class="toc__num">01</span><span>音程的度量</span></a></li>
+        <li><a href="#five-qualities"><span class="toc__num">02</span><span>五种性质</span></a></li>
+        <li><a href="#interval-table"><span class="toc__num">03</span><span>完整音程表</span></a></li>
+        <li><a href="#triads"><span class="toc__num">04</span><span>四种三和弦</span></a></li>
+        <li><a href="#sevenths"><span class="toc__num">05</span><span>五种七和弦</span></a></li>
+        <li><a href="#inversions"><span class="toc__num">06</span><span>转位、数字低音、斜杠和弦</span></a></li>
+        <li><a href="#nonchords"><span class="toc__num">07</span><span>和弦外音初步</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="rail__note">
+      <p> data-i18n="rail.note01" 「和声是把同时发声的音，组织成有方向的时间。」</p>
+      <span> data-i18n="rail.note01sub" —— 本章所有和弦均由浏览器实时合成，无需联网</span>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <main id="main">
+      <span id="top"></span>
+
+      <section class="chapter-masthead">
+        <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
+        <p class="chapter-masthead__kicker reveal" data-i18n="mast.ch01.kicker">Chapter 01 · Basic Chords</p>
+        <h1 class=" data-i18n=" mast.ch01.title"="" reveal"="" style="--d:60ms">基本和弦</h1>
+        <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="ch01.p.2">
+          在谈论和声之前，先学会辨认手里这些「音块」。
+          它们由哪些音构成，为什么听上去明亮或忧郁，以及同一个和弦为什么可以有不同低音。
+        </p>
+      </section>
+
+      <!-- 01 音程的度量 -->
+      <section class="chapter" id="intervals-measure">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">01</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.3">Interval Measurement</p>
+          <h2 data-i18n="ch01.h2.音程的度量">音程的度量</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.4">
+            两个音之间的距离叫音程，它是所有和声的基础度量。
+            半音是钢琴上最小的音程单位。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p data-i18n-html="ch01.p.5">
+            在十二平均律中，<b>半音</b>是最小的音高距离——钢琴上相邻两个键（包括黑键）之间就是一个半音。
+            两个半音构成一个<b>全音</b>。八度是 12 个半音，频率比恰好是 2:1。
+          </p>
+          <p data-i18n-html="ch01.p.6">
+            描述一个音程需要<b>三要素</b>：<b>度数</b>、<b>性质</b>、<b>半音数</b>。
+            度数是两个音在五线谱上所占的位置数（包括首尾），性质决定它是纯、大、小、增、减哪一种。
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>音程</th><th>半音数</th><th>度数</th><th>常见写法</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>纯一度</td><td>0</td><td>1</td><td class="mono">C-C</td></tr>
+              <tr><td>小二度</td><td>1</td><td>2</td><td class="mono">E-F</td></tr>
+              <tr><td>大二度</td><td>2</td><td>2</td><td class="mono">C-D</td></tr>
+              <tr><td>小三度</td><td>3</td><td>3</td><td class="mono">A-C</td></tr>
+              <tr><td>大三度</td><td>4</td><td>3</td><td class="mono">C-E</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 1-1</span>
+          <p data-i18n="ch01.p.7">识别以下音程的度数与半音数：C-♯D、G-C、D-A、♭B-F。</p>
+        </aside>
+
+        <div class="control-row reveal">
+          <a class="btn btn--ghost" href="lab.html#interval">🎧 打开音程听辨器</a>
+        </div>
+      </section>
+
+      <!-- 02 五种性质 -->
+      <section class="chapter" id="five-qualities">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">02</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.8">Five Qualities</p>
+          <h2 data-i18n="ch01.h2.五种性质">五种性质</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.9">
+            纯、大、小、增、减——五种性质描述了音程的松紧程度，
+            增减规则是在标准音程上做多 / 做少一个半音。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p data-i18n-html="ch01.p.10">
+            <b>纯音程</b>（纯一、纯四、纯五、纯八）没有大小之分，增减规则独立计算。
+            <b>大 / 小音程</b>是一对互补关系：大三度比小三度多一个半音。
+            <b>增音程</b>比标准的纯或大音程<b>多一个半音</b>；
+            <b>减音程</b>比标准的纯或小音程<b>少一个半音</b>。
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>性质</th><th>规则</th><th>举例</th><th>半音数</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>纯 P</td><td>标准和谐音程</td><td>纯五 C-G</td><td>7</td></tr>
+              <tr><td>大 M</td><td>比小多 1 半音</td><td>大三 C-E</td><td>4</td></tr>
+              <tr><td>小 m</td><td>比大少 1 半音</td><td>小三 A-C</td><td>3</td></tr>
+              <tr><td>增 A</td><td>比纯/大多 1 半音</td><td>增四 F-B</td><td>6</td></tr>
+              <tr><td>减 d</td><td>比纯/少 1 半音</td><td>减五 B-F</td><td>6</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 1-2</span>
+          <p data-i18n="ch01.p.11">识别以下音程并标记名称 + 性质：C-E、G-♯B、D-♯F、F-♭B、A-E、♭B-G。</p>
+        </aside>
+
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch01.p.12">
+            C-E = 大三度（M3, 4 半音）<br>
+            G-♯B = 增三度（A3, 5 半音）<br>
+            D-♯F = 大三度（M3, 4 半音）<br>
+            F-♭B = 减五度（d5, 6 半音）<br>
+            A-E = 纯五度（P5, 7 半音）<br>
+            ♭B-G = 大六度（M6, 9 半音）
+          </p>
+        </details>
+      </section>
+
+      <!-- 03 完整音程表 -->
+      <section class="chapter" id="interval-table">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">03</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.13">Complete Interval Table</p>
+          <h2 data-i18n="ch01.h2.完整音程表">完整音程表</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.14">
+            八度内共有 14 种音程，每种都有独特的协和度等级。
+            等音程是听感相同但记法不同的音程。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>协和度</th><th>音程</th><th>半音数</th><th>C 大调示例</th></tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="4" class="dim">完全协和</td><td>纯一度</td><td>0</td><td class="mono">C-C</td></tr>
+              <tr><td>纯八度</td><td>12</td><td class="mono">C-C'</td></tr>
+              <tr><td>纯四度</td><td>5</td><td class="mono">C-F</td></tr>
+              <tr><td>纯五度</td><td>7</td><td class="mono">C-G</td></tr>
+              <tr><td rowspan="3" class="dim">不完全协和</td><td>小三度</td><td>3</td><td class="mono">A-C</td></tr>
+              <tr><td>大三度</td><td>4</td><td class="mono">C-E</td></tr>
+              <tr><td>六度</td><td>8/9</td><td class="mono">C-A / A-F</td></tr>
+              <tr><td rowspan="2" class="dim">不协和</td><td>大二 / 小七</td><td>2/10</td><td class="mono">C-D / G-F</td></tr>
+              <tr><td>小二 / 大七</td><td>1/11</td><td class="mono">E-F / B-A</td></tr>
+              <tr><td class="dim">极不协和</td><td>增四 / 减五</td><td>6</td><td class="mono">F-B / B-F</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--warn reveal">
+          <span class="callout__tag">等音程</span>
+          <p data-i18n="ch01.p.15">
+            增四度（F-B）和减五度（B-F）在十二平均律中半音数相同（都是 6），
+            因此听起来完全一样。但在调性分析中，增四度通常在下属功能区，
+            减五度在导音区——等音程不总是同一个功能。
+          </p>
+        </aside>
+      </section>
+
+      <!-- 04 四种三和弦 -->
+      <section class="chapter" id="triads">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">04</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.16">Four Triads</p>
+          <h2 data-i18n="ch01.h2.四种三和弦">四种三和弦</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.17">
+            三和弦是和声的最小完整单元——根音 + 三音 + 五音叠置。
+            四种性质决定四种不同的听感。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>名称</th><th>结构</th><th>铅板记号</th><th>C 大调实例</th><th>听感</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>大三和弦</td><td>大三 + 小三</td><td class="mono">C</td><td class="mono">C-E-G</td><td class="dim">明亮、稳定</td></tr>
+              <tr><td>小三和弦</td><td>小三 + 大三</td><td class="mono">Cm</td><td class="mono">C-E♭-G</td><td class="dim">忧郁、内敛</td></tr>
+              <tr><td>减三和弦</td><td>小三 + 小三</td><td class="mono">Cdim</td><td class="mono">C-E♭-G♭</td><td class="dim">紧张、不稳定</td></tr>
+              <tr><td>增三和弦</td><td>大三 + 大三</td><td class="mono">Caug</td><td class="mono">C-E-G♯</td><td class="dim">悬浮、方向不明</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 1-3</span>
+          <p data-i18n="ch01.p.18">写出 C 大调所有顺阶三和弦的原位形式，并用罗马数字标记功能（I / ii / iii / IV / V / vi / vii°）。</p>
+        </aside>
+
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch01.p.19">
+            I = C-E-G（大三）<br>
+            ii = D-F-A（小三）<br>
+            iii = E-G-B（小三）<br>
+            IV = F-A-C（大三）<br>
+            V = G-B-D（大三）<br>
+            vi = A-C-E（小三）<br>
+            vii° = B-D-F（减三）
+          </p>
+        </details>
+
+        <div class="control-row reveal">
+          <a class="btn btn--ghost" href="lab.html#triad">🎹 打开和弦构造器</a>
+        </div>
+      </section>
+
+      <!-- 05 五种七和弦 -->
+      <section class="chapter" id="sevenths">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">05</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.20">Five Seventh Chords</p>
+          <h2 data-i18n="ch01.h2.五种七和弦">五种七和弦</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.21">
+            在三和弦顶上再叠一个三度，就得到四个音的七和弦。
+            它比三和弦多一层色彩，也多一股需要解决的力量。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>名称</th><th>结构</th><th>铅板记号</th><th>功能属性</th><th>听感</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>大七和弦</td><td>大三 + 小三 + 大三</td><td class="mono">Cmaj7</td><td class="dim">主功能延伸</td><td class="dim">通透、高级</td></tr>
+              <tr><td>属七和弦</td><td>大三 + 小三 + 小三</td><td class="mono">C7</td><td class="dim">属功能，强烈解决</td><td class="dim">紧张、向前</td></tr>
+              <tr><td>小七和弦</td><td>小三 + 大三 + 小三</td><td class="mono">Cm7</td><td class="dim">下属 / 主功能</td><td class="dim">柔和、爵士</td></tr>
+              <tr><td>半减七和弦</td><td>小三 + 小三 + 大三</td><td class="mono">Cm7♭5</td><td class="dim">II 级下属</td><td class="dim">暗、需要解决</td></tr>
+              <tr><td>减七和弦</td><td>小三 + 小三 + 小三</td><td class="mono">Cdim7</td><td class="dim">导音 / 过渡</td><td class="dim">极紧张、戏剧性</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 1-4</span>
+          <p data-i18n="ch01.p.22">分析以下和弦的性质并标记罗马数字（C 大调）：C-E-G-B♭ / D-F-A-C / E-G-B♭-D。</p>
+        </aside>
+
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch01.p.23">
+            C-E-G-B♭ = C7，属七和弦 → V₇<br>
+            D-F-A-C = Dm7，小七和弦 → ii₇<br>
+            E-G-B♭-D = Em7b5，半减七和弦 → iii₇（小调中更常见）
+          </p>
+        </details>
+      </section>
+
+      <!-- 06 转位 -->
+      <section class="chapter" id="inversions">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">06</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.24">Inversions</p>
+          <h2 data-i18n="ch01.h2.转位-数字低音-斜杠和弦">转位、数字低音、斜杠和弦</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.25">
+            同样三个音，换一个音放在最低处，和弦的「重心」就变了。
+            转位不改变和弦身份，却改变它听起来有多稳定。
+          </p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>转位</th><th>低音</th><th>斜杠写法</th><th>数字低音</th><th>稳定度</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>原位</td><td>根音</td><td class="mono">C</td><td class="mono">5 / 3</td><td class="dim">最稳定</td></tr>
+              <tr><td>第一转位</td><td>三音</td><td class="mono">C/E</td><td class="mono">6</td><td class="dim">较轻、经过</td></tr>
+              <tr><td>第二转位</td><td>五音</td><td class="mono">C/G</td><td class="mono">6 / 4</td><td class="dim">不稳定，需解决</td></tr>
+              <tr><td>第三转位（七和弦）</td><td>七音</td><td class="mono">C7/B♭</td><td class="mono">4 / 2</td><td class="dim">张力最强</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">📌 例题 1-5</span>
+          <p data-i18n="ch01.p.26">写出 Cmaj7 的四个转位，用斜杠和弦记法表示。</p>
+        </aside>
+
+        <details class="callout callout--tip reveal">
+          <summary>展开参考答案</summary>
+          <p data-i18n-html="ch01.p.27">
+            原位：Cmaj7（C 在低音）<br>
+            第一转位：Cmaj7/E（E 在低音）<br>
+            第二转位：Cmaj7/G（G 在低音）<br>
+            第三转位：Cmaj7/B（B 在低音）
+          </p>
+        </details>
+      </section>
+
+      <!-- 07 和弦外音初步 -->
+      <section class="chapter" id="nonchords">
+        <header class="chapter__head reveal">
+          <span class="chapter__num">07</span>
+          <p class="chapter__kicker" data-i18n="ch01.p.28">Non-Chord Tones Preview</p>
+          <h2 data-i18n="ch01.h2.和弦外音初步">和弦外音初步</h2>
+          <p class="chapter__lead" data-i18n="ch01.p.29">
+            那些不属于当前和弦的音，并不一定是错音。
+            它们常常是让和声「活」起来的装饰。
+          </p>
+        </header>
+
+        <div class="prose reveal">
+          <p data-i18n="ch01.p.30">
+            和弦外音主要有四种，每种都有独特的装饰方式：
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec">
+            <thead>
+              <tr><th>类型</th><th>一句话定义</th><th>标记</th><th>解决方式</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>延留音 Suspension</td><td>前一和弦的音延迟到当前和弦</td><td class="mono">S / Sus</td><td class="dim">延迟后级进向下解决</td></tr>
+              <tr><td>经过音 Passing</td><td>两个和弦音之间的自然经过</td><td class="mono">P</td><td class="dim">继续级进到下一个和弦音</td></tr>
+              <tr><td>辅助音 Auxiliary</td><td>和弦音上下方的装饰音</td><td class="mono">A</td><td class="dim">回到原来的和弦音</td></tr>
+              <tr><td>先现音 Anticipation</td><td>下一和弦的音提前出现</td><td class="mono">An</td><td class="dim">本来就是下一和弦音</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--tip reveal">
+          <span class="callout__tag">提示</span>
+          <p data-i18n="ch01.p.31">
+            本章只是初步认识和弦外音。第 8 章会系统地讲解它们的写法、
+            解决规则，以及多重外音叠置如何制造张力。
+          </p>
+        </aside>
+      </section>
+
+      <nav class="chapter-nav reveal" aria-label="章节导航">
+        <a href="index.html">
+          <small>← 返回</small>
+          <b>课程主页</b>
+        </a>
+        <a href="chapter-02-functions.html">
+          <small>下一章 →</small>
+          <b>功能体系</b>
+        </a>
+      </nav>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <div>
+            <div class="site-footer__brand">和声笔记 · Harmony Notes</div>
+            <p>第一章 · 基本和弦　|　全部音响由 Web Audio 实时合成</p>
+          </div>
+          <p class="site-footer__meta"><a href="index.html">返回课程主页</a> · 建议配合练习中心使用</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script src="assets/js/theory.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/device-switch.js" defer=""></script>
+
+<nav class="hn-tabbar" role="navigation" aria-label="底部导航">
+  <a class="hn-tabbar__item" href="index.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11.5 12 4l9 7.5"></path>
+      <path d="M5 10.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9.5"></path>
+    </svg><span data-i18n="tab.home">首页</span>
+  </a>
+  <a class="hn-tabbar__item is-active" href="chapter-01-basic.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h10a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"></path>
+      <path d="M17 17h3a1 1 0 0 1 1 1v2"></path>
+      <path d="M7 8h7M7 12h5"></path>
+    </svg><span data-i18n="tab.course">课程</span>
+  </a>
+  <a class="hn-tabbar__item" href="lab.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3v18"></path>
+      <path d="M6 9c3-2 4.5-1 4.5 2s1.5 4 4.5 2V7c-3 2-4.5 1-4.5-2S8 2 6 3"></path>
+      <circle cx="18" cy="15" r="1.5"></circle>
+    </svg><span data-i18n="tab.lab">交互</span>
+  </a>
+  <a class="hn-tabbar__item" href="review.html">
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"></path>
+      <path d="M5 9h14"></path>
+      <path d="M9 13h6"></path>
+    </svg><span data-i18n="tab.review">练习</span>
+  </a>
+</nav>
+
+<script>
+/* 抽屉开关（首页/lab/review） */
+(function(){
+  var t = document.getElementById('drawerToggle');
+  var m = document.getElementById('drawerMask');
+  var d = document.querySelector('.drawer');
+  function open(){ if(d){d.classList.add('is-open');} if(m){m.classList.add('is-open');} }
+  function close(){ if(d){d.classList.remove('is-open');} if(m){m.classList.remove('is-open');} }
+  if(t) t.addEventListener('click', function(){ (d && d.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+/* rail 抽屉开关（章节页） */
+(function(){
+  var t = document.getElementById('navToggle');
+  var m = document.getElementById('railMask');
+  var r = document.getElementById('rail');
+  function open(){ if(r){r.classList.add('is-open');} if(m){m.removeAttribute('hidden'); setTimeout(function(){if(m)m.classList.add('is-open');},10);} }
+  function close(){ if(r){r.classList.remove('is-open');} if(m){m.classList.remove('is-open'); setTimeout(function(){if(m)m.setAttribute('hidden','');},280);} }
+  if(t) t.addEventListener('click', function(){ (r && r.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+</script>
+
+<script src="assets/js/i18n.js"></script>
+
+<script src="assets/js/i18n-body.js"></script></body></html>

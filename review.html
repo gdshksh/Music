@@ -1,176 +1,176 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" data-i18n-title="page.title.review"><head></head><body class="home has-tabbar">﻿
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>艾宾浩斯复习卡 | 和声笔记</title>
-<meta name="description" content="按 1 / 2 / 4 / 7 / 15 天间隔安排的和弦与和声复习卡，配和弦听辨练习；进度保存在本地浏览器。">
+<title>练习中心 · 900+ 和声练习题 | 和声笔记</title>
+<meta name="description" content="九章分类 900+ 道和声练习题，逐题训练，自动批改，错题本，收藏夹。">
 <link rel="stylesheet" href="assets/css/style.css">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-</head>
-<body>
-<a class="skip" href="#main">跳到正文</a>
+
+
+<a class="skip" href="#main" data-i18n="skip.main">跳到正文</a>
 
 <header class="home-nav">
   <div class="home-nav__inner">
-    <a class="home-nav__brand" href="index.html" aria-label="和声笔记课程主页">
+    <a class="home-nav__brand" href="index.html" aria-label="和声笔记课程主页" data-i18n-aria="aria.brand.home">
       <span class="home-nav__mark" aria-hidden="true">♭</span>
       <span class="home-nav__word">
-        <b>和声笔记</b>
-        <small>Harmony Notes</small>
+        <b data-i18n="nav.brand.cn">和声笔记</b>
+        <small data-i18n="nav.brand.en">Harmony Notes</small>
       </span>
     </a>
     <nav class="home-nav__links" aria-label="主导航">
-      <a href="index.html#map">课程地图</a>
-      <a href="chapter-01-chords.html">第一章</a>
-      <a href="chapter-02-functions.html">第二章</a>
-      <a href="chapter-03-voice-leading.html">第三章</a>
-      <a href="chapter-04-progressions.html">第四章</a>
-      <a href="chapter-05-modes.html">第五章</a>
-      <a href="review.html">复习卡</a>
+      <a href="index.html#map" data-i18n="nav.map">课程地图</a>
+      <a href="chapter-01-basic.html">Ch01</a>
+      <a href="chapter-02-functions.html">Ch02</a>
+      <a href="chapter-03-voice-leading.html">Ch03</a>
+      <a href="chapter-04-harmonization.html">Ch04</a>
+      <a href="chapter-05-secondary-dominants.html">Ch05</a>
+      <a href="chapter-06-altered.html">Ch06</a>
+      <a href="chapter-07-modes-borrowing.html">Ch07</a>
+      <a href="chapter-08-nonchord-tones.html">Ch08</a>
+      <a href="chapter-09-advanced-modulation.html">Ch09</a>
+      <a href="lab.html">交互实验</a>
+      <a href="review.html">练习中心</a>
     </nav>
-    <a class="btn btn--primary home-nav__cta" href="chapter-01-chords.html">回到课程 <span aria-hidden="true">→</span></a>
+    <button class="drawer-toggle" id="drawerToggle" aria-label="打开章节导航" data-i18n-aria="aria.open.drawer">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="btn btn--primary home-nav__cta" href="lab.html"><span data-i18n="nav.cta.lab">做实验</span> <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
-<main class="review-main" id="main">
-  <a class="backlink" href="index.html">← 返回课程主页</a>
+<main class="home-main" id="main">
 
-  <section class="review-head">
-    <p class="eyebrow">Spaced Review · 间隔复习</p>
-    <h1>艾宾浩斯复习卡</h1>
-    <p class="review-head__lead">
-      新知识在一天内忘得最快。这里把和弦、音程、功能与进行拆成卡片，
-      按 1 / 2 / 4 / 7 / 15 天的间隔重新出现；答错的卡片回到第一天。
-      所有进度只保存在你的浏览器里。
-    </p>
+  <section class="chapter-masthead">
+    <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
+    <p class="chapter-masthead__kicker reveal" data-i18n="review.kicker">Practice Center · 900+ Exercises</p>
+    <h1 class="reveal" style="--d:60ms" data-i18n="review.title">练习中心</h1>
+    <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="review.sub">逐题训练 · 自动批改 · 错题本 · 收藏夹。从九章题库中按章节或随机抽取。</p>
   </section>
 
-  <dl class="review-stats" aria-label="复习统计">
-    <div><dt id="statDue">0</dt><dd>今日待复习</dd></div>
-    <div><dt id="statMastered">0</dt><dd>已掌握</dd></div>
-    <div><dt id="statStreak">0</dt><dd>连续天数</dd></div>
-    <div><dt id="statToday">0</dt><dd>今日已复习</dd></div>
-  </dl>
+  <!-- 统计面板 -->
+  <section class="rev-stats reveal">
+    <div class="rev-stat"><b id="rs-total">900</b><span data-i18n="review.stat.total.label">总题数</span></div>
+    <div class="rev-stat"><b id="rs-done">0</b><span data-i18n="review.stat.done.label">已做</span></div>
+    <div class="rev-stat rev-stat--right"><b id="rs-right">0</b><span data-i18n="review.stat.right.label">做对</span></div>
+    <div class="rev-stat rev-stat--wrong"><b id="rs-wrong">0</b><span data-i18n="review.stat.wrong.label">做错</span></div>
+    <div class="rev-stat rev-stat--saved"><b id="rs-saved">0</b><span data-i18n="review.stat.saved.label">收藏</span></div>
+    <button class="rev-clear" id="revClear" data-i18n="review.clear">清空错题本</button>
+  </section>
 
-  <div class="review-grid">
-    <!-- 今日队列 -->
-    <section class="review-panel" aria-label="今日复习队列">
-      <header class="review-panel__head">
-        <h2>今日队列</h2>
-        <span id="queueCount">—</span>
-      </header>
+  <!-- 模式 tab -->
+  <nav class="rev-tabs" role="tablist">
+    <button class="rev-tab is-active" data-mode="chapter" data-chapter="0" data-i18n="review.tab.chapter">📖 按章节</button>
+    <button class="rev-tab" data-mode="random" data-i18n="review.tab.random">🎲 随机练</button>
+    <button class="rev-tab" data-mode="wrong"><span data-i18n="review.tab.wrong">📕 错题本</span> <span class="rev-badge-count" id="rc-wrong">0</span></button>
+    <button class="rev-tab" data-mode="saved"><span data-i18n="review.tab.saved">⭐ 收藏</span> <span class="rev-badge-count" id="rc-saved">0</span></button>
+  </nav>
 
-      <div id="flashArea">
-        <div class="flashcard" id="flashcard">
-          <span class="flashcard__tag" id="cardTag">和弦</span>
-          <h3 class="flashcard__q" id="cardQ">正在载入卡片…</h3>
-          <p class="flashcard__hint" id="cardHint"></p>
-          <button class="btn btn--primary btn--block" id="showAnswer" type="button">显示答案</button>
-          <div class="flashcard__a" id="cardAnswer">
-            <div id="answerContent"></div>
-            <div class="flash-actions">
-              <button class="btn btn--ghost" type="button" data-grade="forgot">忘了</button>
-              <button class="btn btn--ghost" type="button" data-grade="fuzzy">模糊</button>
-              <button class="btn btn--primary" type="button" data-grade="good">记住了</button>
-            </div>
-          </div>
-        </div>
-        <div class="review-progress" aria-hidden="true"><span id="cardProgress"></span></div>
-      </div>
+  <!-- 章节选择 -->
+  <nav class="rev-chapter-tabs" id="revChapterTabs" role="tablist">
+    <button class="rev-chap-tab is-active" data-chapter="0" data-i18n="review.chap.all">全部 900</button>
+    <button class="rev-chap-tab" data-chapter="1" data-i18n="review.chap.01">Ch01 · 基本和弦</button>
+    <button class="rev-chap-tab" data-chapter="2" data-i18n="review.chap.02">Ch02 · 功能体系</button>
+    <button class="rev-chap-tab" data-chapter="3" data-i18n="review.chap.03">Ch03 · 声部写作</button>
+    <button class="rev-chap-tab" data-chapter="4" data-i18n="review.chap.04">Ch04 · 配和声方法论</button>
+    <button class="rev-chap-tab" data-chapter="5" data-i18n="review.chap.05">Ch05 · 离调与半音</button>
+    <button class="rev-chap-tab" data-chapter="6" data-i18n="review.chap.06">Ch06 · 变和弦</button>
+    <button class="rev-chap-tab" data-chapter="7" data-i18n="review.chap.07">Ch07 · 调式与借用</button>
+    <button class="rev-chap-tab" data-chapter="8" data-i18n="review.chap.08">Ch08 · 和弦外音</button>
+    <button class="rev-chap-tab" data-chapter="9" data-i18n="review.chap.09">Ch09 · 转调进阶</button>
+  </nav>
 
-      <div class="flash-empty" id="emptyState" hidden>
-        <p id="emptyText">今天的卡片已经复习完了。明天再来，让记忆在快忘记的时候被重新唤醒。</p>
-        <button class="btn btn--primary" id="practiceBtn" type="button">提前复习一轮</button>
-      </div>
-    </section>
+  <!-- 单题展示区 -->
+  <section class="rev-single" id="revSingle">
+    <!-- 由 JS 渲染 -->
+  </section>
 
-    <!-- 计划与听辨 -->
-    <aside>
-      <section class="review-panel" aria-label="复习间隔说明">
-        <header class="review-panel__head">
-          <h2>复习节律</h2>
-          <span>1 / 2 / 4 / 7 / 15 天</span>
-        </header>
-        <figure class="curve-box" style="margin:0">
-          <svg viewBox="0 0 340 190" role="img" aria-label="遗忘曲线与复习间隔示意">
-            <defs>
-              <linearGradient id="rvFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8d2b33" stop-opacity=".3"/>
-                <stop offset="1" stop-color="#8d2b33" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g stroke="#d9ccb4" stroke-width="1">
-              <line x1="28" y1="160" x2="320" y2="160"/>
-              <line x1="28" y1="20" x2="28" y2="160"/>
-              <line x1="28" y1="55" x2="320" y2="55" stroke-dasharray="3 4"/>
-              <line x1="28" y1="108" x2="320" y2="108" stroke-dasharray="3 4"/>
-            </g>
-            <path d="M28 34 C54 88 64 118 80 138 L80 60 C110 108 122 126 138 138 L138 68 C168 112 180 128 196 138 L196 74 C226 114 238 130 254 140 L254 80 C284 116 298 130 318 140 L318 160 L28 160 Z" fill="url(#rvFill)"/>
-            <path d="M28 34 C54 88 64 118 80 138 L80 60 C110 108 122 126 138 138 L138 68 C168 112 180 128 196 138 L196 74 C226 114 238 130 254 140 L254 80 C284 116 298 130 318 140" fill="none" stroke="#8d2b33" stroke-width="2"/>
-            <g fill="#8d2b33">
-              <circle cx="80" cy="60" r="3"/><circle cx="138" cy="68" r="3"/><circle cx="196" cy="74" r="3"/><circle cx="254" cy="80" r="3"/>
-            </g>
-            <g font-family="Cascadia Mono, Consolas, monospace" font-size="7" fill="#7c6f5b">
-              <text x="2" y="24">100%</text>
-              <text x="10" y="166">0</text>
-              <text x="74" y="178">1d</text>
-              <text x="132" y="178">2d</text>
-              <text x="190" y="178">4d</text>
-              <text x="248" y="178">7d</text>
-              <text x="304" y="178">15d</text>
-            </g>
-          </svg>
-          <figcaption>灰线是自然遗忘；每次按时复习，都把曲线重新推高。</figcaption>
-        </figure>
-        <ul class="box-plan">
-          <li><b>第 1 次 · 当天</b><span>建立第一印象</span></li>
-          <li><b>第 2 次 · 1 天后</b><span>阻止快速遗忘</span></li>
-          <li><b>第 3 次 · 3 天后</b><span>开始形成长期记忆</span></li>
-          <li><b>第 4 次 · 7 天后</b><span>巩固为可调用知识</span></li>
-          <li><b>第 5 次 · 15 天后</b><span>进入稳定掌握</span></li>
-        </ul>
-      </section>
-
-      <section class="review-panel ear-panel" aria-label="和弦听辨练习">
-        <header class="review-panel__head">
-          <h2>听辨练习</h2>
-          <span id="earScore">0 / 0</span>
-        </header>
-        <div class="ear-display">
-          <button class="play-btn" id="earPlay" type="button">播放和弦</button>
-        </div>
-        <div class="ear-options" id="earOptions">
-          <button type="button" data-q="maj">大三和弦</button>
-          <button type="button" data-q="min">小三和弦</button>
-          <button type="button" data-q="dim">减三和弦</button>
-          <button type="button" data-q="aug">增三和弦</button>
-          <button type="button" data-q="dom7">属七和弦</button>
-          <button type="button" data-q="maj7">大七和弦</button>
-        </div>
-        <p class="ear-feedback" id="earFeedback">点击播放，再判断你听到的和弦性质。</p>
-      </section>
-    </aside>
-  </div>
-
-  <div class="review-back">
-    <a class="btn btn--primary" href="chapter-01-chords.html">从第一章重新开始</a>
-    <a class="btn btn--ghost" href="index.html#map">查看课程地图</a>
-  </div>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <div>
-        <div class="site-footer__brand">和声笔记 · Harmony Notes</div>
-        <p>复习页 · 进度仅保存在本机浏览器，清除站点数据会重置。</p>
-      </div>
-      <p class="site-footer__meta">1 / 2 / 4 / 7 / 15 天 · 间隔重复</p>
+  <!-- 翻页栏 -->
+  <nav class="rev-pager" id="revPager">
+    <button class="rev-pbtn rev-pbtn--prev" id="revPrev" disabled="" data-i18n="review.btn.prev">◀ 上一题</button>
+    <div class="rev-progress">
+      <span id="revPageInfo">0 / 0</span>
+      <div class="rev-progress-bar"><div class="rev-progress-fill" id="revProgressFill"></div></div>
     </div>
-  </footer>
+    <button class="rev-pbtn rev-pbtn--random" id="revRandom" data-i18n="review.btn.random">🎲 随机</button>
+    <button class="rev-pbtn rev-pbtn--next" id="revNext" disabled="" data-i18n="review.btn.next">下一题 ▶</button>
+  </nav>
+
 </main>
 
-<script src="assets/js/theory.js"></script>
-<script src="assets/js/main.js"></script>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="site-footer__brand" data-i18n="footer.brand">和声笔记 · Harmony Notes</div>
+      <p data-i18n="footer.review.desc">练习中心 · 900+ 道练习题　|　分 9 章，每题自动批改</p>
+    </div>
+    <p class="site-footer__meta"><a href="index.html" data-i18n="footer.home.meta">返回课程主页</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/questions/ch01.js"></script>
+<script src="assets/js/questions/ch02.js"></script>
+<script src="assets/js/questions/ch03.js"></script>
+<script src="assets/js/questions/ch04.js"></script>
+<script src="assets/js/questions/ch05.js"></script>
+<script src="assets/js/questions/ch06.js"></script>
+<script src="assets/js/questions/ch07.js"></script>
+<script src="assets/js/questions/ch08.js"></script>
+<script src="assets/js/questions/ch09.js"></script>
 <script src="assets/js/review.js"></script>
-</body>
-</html>
+
+<div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
+<aside class="drawer" aria-label="全部章节">
+  <div class="drawer__head">
+    <h3 data-i18n="drawer.head.title">和声笔记</h3>
+    <p data-i18n="drawer.head.sub">九章主线 · 全程可听</p>
+  </div>
+  <nav class="drawer__nav">
+    <a href="index.html"><span class="dn-ico">🏠</span><span data-i18n="drawer.home">课程主页</span></a>
+    <div class="drawer__divider"></div>
+    <a href="chapter-01-basic.html"><span class="dn-num">01</span><span data-i18n="drawer.ch01">基本和弦</span></a>
+    <a href="chapter-02-functions.html"><span class="dn-num">02</span><span data-i18n="drawer.ch02">功能体系</span></a>
+    <a href="chapter-03-voice-leading.html"><span class="dn-num">03</span><span data-i18n="drawer.ch03">声部写作</span></a>
+    <a href="chapter-04-harmonization.html"><span class="dn-num">04</span><span data-i18n="drawer.ch04">配和声方法论</span></a>
+    <a href="chapter-05-secondary-dominants.html"><span class="dn-num">05</span><span data-i18n="drawer.ch05">离调与半音体系</span></a>
+    <a href="chapter-06-altered.html"><span class="dn-num">06</span><span data-i18n="drawer.ch06">变和弦</span></a>
+    <a href="chapter-07-modes-borrowing.html"><span class="dn-num">07</span><span data-i18n="drawer.ch07">调式与借用</span></a>
+    <a href="chapter-08-nonchord-tones.html"><span class="dn-num">08</span><span data-i18n="drawer.ch08">和弦外音</span></a>
+    <a href="chapter-09-advanced-modulation.html"><span class="dn-num">09</span><span data-i18n="drawer.ch09">转调进阶</span></a>
+    <div class="drawer__divider"></div>
+    <a href="lab.html"><span class="dn-ico">🎹</span><span data-i18n="drawer.lab">交互实验</span></a>
+    <a href="review.html" class="is-current"><span class="dn-ico">✍️</span><span data-i18n="drawer.review">练习中心</span></a>
+  </nav>
+</aside>
+
+<nav class="hn-tabbar" role="navigation" aria-label="底部导航">
+  <a class="hn-tabbar__item" href="index.html">
+    <span class="tbi-emoji">🏠</span><span data-i18n="tab.home">首页</span>
+  </a>
+  <a class="hn-tabbar__item" href="chapter-01-basic.html">
+    <span class="tbi-emoji">📚</span><span data-i18n="tab.course">课程</span>
+  </a>
+  <a class="hn-tabbar__item" href="lab.html">
+    <span class="tbi-emoji">🎹</span><span data-i18n="tab.lab">交互</span>
+  </a>
+  <a class="hn-tabbar__item is-active" href="review.html">
+    <span class="tbi-emoji">✍️</span><span data-i18n="tab.review">练习</span>
+  </a>
+</nav>
+
+<script>
+/* 抽屉开关 */
+(function(){
+  var t = document.getElementById('drawerToggle');
+  var m = document.getElementById('drawerMask');
+  var d = document.querySelector('.drawer');
+  function open(){ if(d){d.classList.add('is-open');} if(m){m.classList.add('is-open');} }
+  function close(){ if(d){d.classList.remove('is-open');} if(m){m.classList.remove('is-open');} }
+  if(t) t.addEventListener('click', function(){ (d && d.classList.contains('is-open')) ? close() : open(); });
+  if(m) m.addEventListener('click', close);
+})();
+</script>
+<script src="assets/js/device-switch.js" defer=""></script>
+
+<script src="assets/js/i18n-body.js"></script></body></html>
