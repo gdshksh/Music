@@ -154,6 +154,27 @@
       document.removeEventListener('pointerdown', once);
     }, { passive: true });
 
+    /* 原始 MIDI 音高试听：data-midis="56,60,66"（用于增六和弦等非三度叠置和弦） */
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-midis]');
+      if (!el) return;
+      e.preventDefault();
+      var midis = el.getAttribute('data-midis').split(',').map(function (s) {
+        return parseInt(s, 10);
+      }).filter(function (n) { return !isNaN(n); });
+      if (!midis.length) return;
+      HT.unlock();
+      var mode = el.getAttribute('data-mode') || 'block';
+      var res = HT.playMidis(midis, {
+        mode: mode,
+        duration: mode === 'block' ? 2.1 : 1.8,
+        gap: 0.085
+      });
+      el.classList.add('is-playing');
+      window.setTimeout(function () { el.classList.remove('is-playing'); },
+        Math.min(2800, Math.round((res.duration || 1.4) * 1000)));
+    });
+
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-chord]');
       if (!el) return;

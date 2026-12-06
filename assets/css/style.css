@@ -4044,3 +4044,34 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
 @media (max-width: 720px) {
   .hn-lang-toggle { padding: 5px 9px; font-size: 11px; }
 }
+
+/* ==========================================================================
+   章节试听区（data-chord / data-midis / data-prog 按钮容器）
+   ========================================================================== */
+.listen-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 22px 0 8px;
+  padding: 13px 16px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+}
+.listen-block__label {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.listen-block .chord-chip,
+.listen-block .play-btn { margin: 0; }
+
+@media (max-width: 720px) {
+  .listen-block { padding: 11px 12px; gap: 5px 6px; }
+  .listen-block__label { width: 100%; margin: 0 0 2px; }
+}
