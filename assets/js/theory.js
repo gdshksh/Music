@@ -191,6 +191,84 @@
   var ROMAN_MAJOR = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'];
 
   /* ------------------------------------------------------------------
+     音程：14 种（单八度内），从 root 出发的"低音 + 高音"对
+     ------------------------------------------------------------------ */
+  var INTERVALS = {
+    m2:  { label: '小二度', semitones: 1,  formula: '根音 → 小三度 - 全音', color: '极近，摩擦感' },
+    M2:  { label: '大二度', semitones: 2,  formula: '根音 → 全音',       color: '相邻，级进' },
+    m3:  { label: '小三度', semitones: 3,  formula: '根音 → 小三度',     color: '柔和幽暗' },
+    M3:  { label: '大三度', semitones: 4,  formula: '根音 → 大三度',     color: '明亮开阔' },
+    P4:  { label: '纯四度', semitones: 5,  formula: '根音 → 纯四度',     color: '纯净、空洞' },
+    TT:  { label: '增四 / 减五', semitones: 6, formula: '三全音',          color: '紧张、不安' },
+    P5:  { label: '纯五度', semitones: 7,  formula: '根音 → 纯五度',     color: '稳定、空洞' },
+    m6:  { label: '小六度', semitones: 8,  formula: '根音 → 小六度',     color: '温暖、抒情' },
+    M6:  { label: '大六度', semitones: 9,  formula: '根音 → 大六度',     color: '辉煌、明亮' },
+    m7:  { label: '小七度', semitones: 10, formula: '根音 → 小七度',     color: '略带忧郁' },
+    M7:  { label: '大七度', semitones: 11, formula: '根音 → 大七度',     color: '梦幻、漂浮' },
+    P8:  { label: '纯八度', semitones: 12, formula: '根音 → 八度',       color: '完全融合' },
+    A4:  { label: '增四度', semitones: 6,  formula: '根音 → 增四度',     color: '紧张、游移' },
+    d5:  { label: '减五度', semitones: 6,  formula: '根音 → 减五度',     color: '与增四等音' }
+  };
+
+  /* 构造音程：返回 {root, top, interval, semitones} */
+  function buildInterval(root, interval, octave) {
+    var info = rootInfo(root);
+    octave = octave == null ? 4 : octave;
+    var desc = INTERVALS[interval];
+    if (!desc) desc = INTERVALS.P5;
+    var baseMidi = 12 * (octave + 1) + info.pc;
+    var topMidi = baseMidi + desc.semitones;
+    var topPc = ((info.pc + desc.semitones) % 12 + 12) % 12;
+    return {
+      root: { midi: baseMidi, pc: info.pc, name: info.name },
+      top:  { midi: topMidi, pc: topPc,    name: pcName(topPc) },
+      interval: interval,
+      label: desc.label,
+      semitones: desc.semitones,
+      formula: desc.formula,
+      color: desc.color,
+      notes: [baseMidi, topMidi],
+      symbol: info.name + '-' + pcName(topPc) + ' ' + desc.label
+    };
+  }
+
+  /* 听辨用：随机返回一个音程 key（不含 A4/d5 与 TT 重复） */
+  var INTERVAL_KEYS = ['m2','M2','m3','M3','P4','TT','P5','m6','M6','m7','M7','P8'];
+  function randomInterval() {
+    var key = INTERVAL_KEYS[Math.floor(Math.random() * INTERVAL_KEYS.length)];
+    return key;
+  }
+
+  /*
+     playInterval("P5", { root:"C", octave:4, mode:"block"|"melodic" })
+     返回 { duration, notes: [low, high] }
+     mode="melodic"：低音先响 0.3s，再高音（模拟先后听）
+     mode="block"：两音同时
+  */
+  function playInterval(interval, opts) {
+    opts = opts || {};
+    var iv = buildInterval(opts.root || 'C', interval, opts.octave || 4);
+    var mode = opts.mode || 'block';
+    var c = ensureContext();
+    if (!c) return { duration: 0 };
+    unlock();
+    var t0 = c.currentTime + 0.02;
+    var gap = opts.gap || 0.28;
+    var dur = opts.duration || (mode === 'block' ? 2.0 : 2.0);
+    var v1, v2;
+    if (mode === 'melodic') {
+      v1 = playMidi(iv.notes[0], t0, dur, 0.95);
+      v2 = playMidi(iv.notes[1], t0 + gap, Math.max(0.9, dur - gap), 0.92);
+      dur = dur + gap + 0.2;
+    } else {
+      v1 = playMidi(iv.notes[0], t0, dur, 0.95);
+      v2 = playMidi(iv.notes[1], t0, dur, 0.95);
+      dur = dur + 0.2;
+    }
+    return { duration: dur, notes: iv.notes, rootVoice: v1, topVoice: v2, interval: iv };
+  }
+
+  /* ------------------------------------------------------------------
      构建和弦
      ------------------------------------------------------------------ */
 
@@ -678,6 +756,11 @@
     romanFor: romanFor,
     unlock: unlock,
     stopAll: stopAll,
+    INTERVALS: INTERVALS,
+    INTERVAL_KEYS: INTERVAL_KEYS,
+    buildInterval: buildInterval,
+    randomInterval: randomInterval,
+    playInterval: playInterval,
     playChord: playChord,
     playMidis: playMidis,
     playSequence: playSequence,

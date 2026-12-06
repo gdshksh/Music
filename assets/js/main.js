@@ -154,11 +154,28 @@
       document.removeEventListener('pointerdown', once);
     }, { passive: true });
 
+    /* 通用：给按钮绑定定时器 → 自动移除 is-playing */
+    function armRemove(el, ms) {
+      if (el._playTimer) window.clearTimeout(el._playTimer);
+      el._playTimer = window.setTimeout(function () {
+        el.classList.remove('is-playing');
+        el._playTimer = null;
+      }, Math.max(120, ms));
+    }
+    function isPlaying(el) {
+      return el.classList.contains('is-playing');
+    }
+    function stopLocal(el) {
+      if (el._playTimer) { window.clearTimeout(el._playTimer); el._playTimer = null; }
+      el.classList.remove('is-playing');
+    }
+
     /* 原始 MIDI 音高试听：data-midis="56,60,66"（用于增六和弦等非三度叠置和弦） */
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-midis]');
       if (!el) return;
       e.preventDefault();
+      if (isPlaying(el)) { stopLocal(el); HT.stopAll(); return; }
       var midis = el.getAttribute('data-midis').split(',').map(function (s) {
         return parseInt(s, 10);
       }).filter(function (n) { return !isNaN(n); });
@@ -167,18 +184,19 @@
       var mode = el.getAttribute('data-mode') || 'block';
       var res = HT.playMidis(midis, {
         mode: mode,
-        duration: mode === 'block' ? 2.1 : 1.8,
+        duration: mode === 'block' ? 2.2 : 1.9,
         gap: 0.085
       });
       el.classList.add('is-playing');
-      window.setTimeout(function () { el.classList.remove('is-playing'); },
-        Math.min(2800, Math.round((res.duration || 1.4) * 1000)));
+      armRemove(el, Math.min(3200, Math.round((res.duration || 1.6) * 1000)));
     });
 
+    /* data-chord="C:maj" 和弦试听 */
     document.addEventListener('click', function (e) {
       var el = e.target.closest('[data-chord]');
       if (!el) return;
       e.preventDefault();
+      if (isPlaying(el)) { stopLocal(el); HT.stopAll(); return; }
       var spec = el.getAttribute('data-chord');
       var oct = el.getAttribute('data-oct');
       if (oct) spec = spec.split('@')[0] + '@' + oct;
@@ -193,22 +211,46 @@
         var invData = HT.invert(spec, inv);
         res = HT.playMidis(invData.notes.map(function (n) { return n.midi; }), {
           mode: mode,
-          duration: mode === 'block' ? 2.1 : 1.8,
+          duration: mode === 'block' ? 2.2 : 1.9,
           gap: 0.08
         });
         showToast({ symbol: invData.symbol, notes: invData.notes, qualityLabel: chord.qualityLabel });
       } else {
         res = HT.playChord(spec, {
           mode: mode,
-          duration: mode === 'block' ? 2.1 : 1.8,
+          duration: mode === 'block' ? 2.2 : 1.9,
           gap: 0.08
         });
         showToast(chord);
       }
-
       el.classList.add('is-playing');
-      var delay = Math.min(2800, Math.round((res.duration || 1.4) * 1000));
-      window.setTimeout(function () { el.classList.remove('is-playing'); }, delay);
+      armRemove(el, Math.min(3200, Math.round((res.duration || 1.6) * 1000)));
+    });
+
+    /* data-interval="P5" 音程试听，可选 data-root="C" data-mode="block|melodic" */
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-interval]');
+      if (!el) return;
+      e.preventDefault();
+      if (isPlaying(el)) { stopLocal(el); HT.stopAll(); return; }
+      var interval = el.getAttribute('data-interval');
+      var opts = {
+        root: el.getAttribute('data-root') || 'C',
+        octave: parseInt(el.getAttribute('data-oct') || '4', 10),
+        mode: el.getAttribute('data-mode') || 'block',
+        duration: 2.0
+      };
+      HT.unlock();
+      var res = HT.playInterval(interval, opts);
+      if (res && res.interval) showToast({
+        symbol: res.interval.label,
+        notes: res.interval.notes.map(function (m) {
+          return HT.pcName(m % 12);
+        }),
+        qualityLabel: res.interval.color
+      });
+      el.classList.add('is-playing');
+      armRemove(el, Math.min(3000, Math.round((res.duration || 1.8) * 1000)));
     });
   }
 
