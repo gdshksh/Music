@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>练习中心 · 900+ 和声练习题 | 和声笔记</title>
 <meta name="description" content="九章分类 900+ 道和声练习题，逐题训练，自动批改，错题本，收藏夹。">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207">
+<link rel="stylesheet" href="assets/css/style.css?v=20261209">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 
@@ -58,27 +58,52 @@
     <button class="rev-clear" id="revClear" data-i18n="review.clear">清空错题本</button>
   </section>
 
-  <!-- 模式 tab -->
-  <nav class="rev-tabs" role="tablist">
-    <button class="rev-tab is-active" data-mode="chapter" data-chapter="0" data-i18n="review.tab.chapter">📖 按章节</button>
-    <button class="rev-tab" data-mode="random" data-i18n="review.tab.random">🎲 随机练</button>
-    <button class="rev-tab" data-mode="wrong"><span data-i18n="review.tab.wrong">📕 错题本</span> <span class="rev-badge-count" id="rc-wrong">0</span></button>
-    <button class="rev-tab" data-mode="saved"><span data-i18n="review.tab.saved">⭐ 收藏</span> <span class="rev-badge-count" id="rc-saved">0</span></button>
-  </nav>
+  <!-- 题库来源：章节 或 全题库 -->
+  <div class="rev-source">
+    <label class="rev-source__opt">
+      <input type="radio" name="revSource" value="chapter" checked>
+      <span data-i18n="review.src.chapter">📖 章节题库</span>
+    </label>
+    <label class="rev-source__opt">
+      <input type="radio" name="revSource" value="all">
+      <span data-i18n="review.src.all">🎯 全题库（900 题）</span>
+    </label>
+  </div>
 
-  <!-- 章节选择 -->
-  <nav class="rev-chapter-tabs" id="revChapterTabs" role="tablist">
-    <button class="rev-chap-tab is-active" data-chapter="0" data-i18n="review.chap.all">全部 900</button>
-    <button class="rev-chap-tab" data-chapter="1" data-i18n="review.chap.01">Ch01 · 基本和弦</button>
-    <button class="rev-chap-tab" data-chapter="2" data-i18n="review.chap.02">Ch02 · 功能体系</button>
-    <button class="rev-chap-tab" data-chapter="3" data-i18n="review.chap.03">Ch03 · 声部写作</button>
-    <button class="rev-chap-tab" data-chapter="4" data-i18n="review.chap.04">Ch04 · 配和声方法论</button>
-    <button class="rev-chap-tab" data-chapter="5" data-i18n="review.chap.05">Ch05 · 离调与半音</button>
-    <button class="rev-chap-tab" data-chapter="6" data-i18n="review.chap.06">Ch06 · 变和弦</button>
-    <button class="rev-chap-tab" data-chapter="7" data-i18n="review.chap.07">Ch07 · 调式与借用</button>
-    <button class="rev-chap-tab" data-chapter="8" data-i18n="review.chap.08">Ch08 · 和弦外音</button>
-    <button class="rev-chap-tab" data-chapter="9" data-i18n="review.chap.09">Ch09 · 转调进阶</button>
-  </nav>
+  <!-- 章节 select：选了"章节题库"才显示 -->
+  <select class="rev-chapter-select" id="revChapterSelect" aria-label="选择章节">
+    <option value="1" data-i18n="review.chap.01">Ch01 · 基本和弦</option>
+    <option value="2" data-i18n="review.chap.02">Ch02 · 功能体系</option>
+    <option value="3" data-i18n="review.chap.03">Ch03 · 声部写作</option>
+    <option value="4" data-i18n="review.chap.04">Ch04 · 配和声方法论</option>
+    <option value="5" data-i18n="review.chap.05">Ch05 · 离调与半音</option>
+    <option value="6" data-i18n="review.chap.06">Ch06 · 变和弦</option>
+    <option value="7" data-i18n="review.chap.07">Ch07 · 调式与借用</option>
+    <option value="8" data-i18n="review.chap.08">Ch08 · 和弦外音</option>
+    <option value="9" data-i18n="review.chap.09">Ch09 · 转调进阶</option>
+  </select>
+
+  <!-- 随机练复选框 -->
+  <label class="rev-random-check">
+    <input type="checkbox" id="revRandomCheck">
+    <span data-i18n="review.random">🎲 从对应题库随机抽题</span>
+  </label>
+
+  <!-- 三个模式：正常 / 错题本 / 收藏 -->
+  <div class="rev-mode-tabs">
+    <button class="rev-mode is-active" data-mode="normal" data-i18n="review.mode.normal">✓ 正常练习</button>
+    <button class="rev-mode" data-mode="wrong"><span data-i18n="review.tab.wrong">📕 错题本</span> <span class="rev-badge-count" id="rc-wrong">0</span></button>
+    <button class="rev-mode" data-mode="saved"><span data-i18n="review.tab.saved">⭐ 收藏</span> <span class="rev-badge-count" id="rc-saved">0</span></button>
+  </div>
+
+  <!-- 进度条 -->
+  <div class="rev-progress-top">
+    <div class="rev-progress-top__bar" id="revProgressBar"></div>
+    <div class="rev-progress-top__label" id="revProgressLabel">0 / 0</div>
+  </div>
+
+  <!-- 开始练习（唯一的大按钮） -->
+  <button class="rev-start-btn" id="revStartBtn" data-i18n="review.start">▶ 开始练习</button>
 
   <!-- 单题展示区 -->
   <section class="rev-single" id="revSingle">
@@ -92,7 +117,6 @@
       <span id="revPageInfo">0 / 0</span>
       <div class="rev-progress-bar"><div class="rev-progress-fill" id="revProgressFill"></div></div>
     </div>
-    <button class="rev-pbtn rev-pbtn--random" id="revRandom" data-i18n="review.btn.random">🎲 随机</button>
     <button class="rev-pbtn rev-pbtn--next" id="revNext" disabled="" data-i18n="review.btn.next">下一题 ▶</button>
   </nav>
 
@@ -108,17 +132,8 @@
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=20261207"></script>
-<script src="assets/js/questions/ch01.js?v=20261207"></script>
-<script src="assets/js/questions/ch02.js?v=20261207"></script>
-<script src="assets/js/questions/ch03.js?v=20261207"></script>
-<script src="assets/js/questions/ch04.js?v=20261207"></script>
-<script src="assets/js/questions/ch05.js?v=20261207"></script>
-<script src="assets/js/questions/ch06.js?v=20261207"></script>
-<script src="assets/js/questions/ch07.js?v=20261207"></script>
-<script src="assets/js/questions/ch08.js?v=20261207"></script>
-<script src="assets/js/questions/ch09.js?v=20261207"></script>
-<script src="assets/js/review.js?v=20261207"></script>
+<script src="assets/js/i18n.js?v=20261209"></script>
+<script src="assets/js/review.js?v=20261209"></script>
 
 <div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
 <aside class="drawer" aria-label="全部章节">
@@ -146,16 +161,31 @@
 
 <nav class="hn-tabbar" role="navigation" aria-label="底部导航">
   <a class="hn-tabbar__item" href="index.html">
-    <span class="tbi-emoji">🏠</span><span data-i18n="tab.home">首页</span>
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11.5 12 4l9 7.5"></path>
+      <path d="M5 10.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9.5"></path>
+    </svg><span data-i18n="tab.home">首页</span>
   </a>
   <a class="hn-tabbar__item" href="chapter-01-basic.html">
-    <span class="tbi-emoji">📚</span><span data-i18n="tab.course">课程</span>
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h10a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"></path>
+      <path d="M17 17h3a1 1 0 0 1 1 1v2"></path>
+      <path d="M7 8h7M7 12h5"></path>
+    </svg><span data-i18n="tab.course">课程</span>
   </a>
   <a class="hn-tabbar__item" href="lab.html">
-    <span class="tbi-emoji">🎹</span><span data-i18n="tab.lab">交互</span>
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3v18"></path>
+      <path d="M6 9c3-2 4.5-1 4.5 2s1.5 4 4.5 2V7c-3 2-4.5 1-4.5-2S8 2 6 3"></path>
+      <circle cx="18" cy="15" r="1.5"></circle>
+    </svg><span data-i18n="tab.lab">交互</span>
   </a>
   <a class="hn-tabbar__item is-active" href="review.html">
-    <span class="tbi-emoji">✍️</span><span data-i18n="tab.review">练习</span>
+    <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"></path>
+      <path d="M5 9h14"></path>
+      <path d="M9 13h6"></path>
+    </svg><span data-i18n="tab.review">练习</span>
   </a>
 </nav>
 
@@ -171,6 +201,6 @@
   if(m) m.addEventListener('click', close);
 })();
 </script>
-<script src="assets/js/device-switch.js?v=20261207" defer=""></script>
+<script src="assets/js/device-switch.js?v=20261209" defer=""></script>
 
-<script src="assets/js/i18n-body.js?v=20261207"></script></body></html>
+<script src="assets/js/i18n-body.js?v=20261209"></script></body></html>

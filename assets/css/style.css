@@ -3600,6 +3600,26 @@ html[data-force-device="mobile"] .drawer.is-open { transform: translateX(0); }
 }
 .rev-tab.is-active .rev-badge-count { background: rgba(255,255,255,.3); color: #fff; }
 
+/* ===== 新控制区组件 ===== */
+.rev-source { display:flex; gap:8px; flex-wrap:wrap; margin: 8px 0 4px; max-width: 960px; margin-left:auto; margin-right:auto; padding: 0 8px; }
+.rev-source__opt { display:flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--rule-strong); border-radius:2px; cursor:pointer; font-size:14px; background:var(--card); }
+.rev-source__opt input { accent-color: var(--accent); }
+.rev-source__opt:has(input:checked) { background: var(--accent); color:#fff; border-color: var(--accent); }
+.rev-chapter-select { padding:7px 10px; border:1px solid var(--rule-strong); border-radius:2px; font-size:14px; background:var(--card); min-width: 180px; margin: 4px auto; max-width: 960px; display:block; }
+.rev-random-check { display:flex; align-items:center; gap:6px; font-size:14px; padding:6px 12px; cursor:pointer; max-width: 960px; margin: 2px auto; }
+.rev-random-check input { accent-color: var(--accent); }
+.rev-mode-tabs { display:flex; gap:6px; margin:8px auto; max-width: 960px; padding: 0 8px; flex-wrap: wrap; }
+.rev-mode { padding:6px 14px; border:1px solid var(--rule-strong); background:var(--card); border-radius:2px; font-size:14px; cursor:pointer; }
+.rev-mode.is-active { background: var(--ink); color:var(--rail-ink); border-color: var(--ink); }
+.rev-progress-top { height: 8px; background: var(--rule); border-radius: 2px; position: relative; margin: 10px auto 6px; overflow: hidden; max-width: 960px; }
+.rev-progress-top__bar { height:100%; background: var(--accent); width: 0; transition: width .3s ease; border-radius: 2px; }
+.rev-progress-top__label { position:absolute; top:-18px; right:0; font-size:12px; color: var(--muted); font-family: var(--mono); }
+.rev-start-btn { width:100%; max-width: 960px; margin: 6px auto 16px; padding: 12px; background: var(--accent); color:#fff; border:none; border-radius: 2px; font-size: 15px; font-weight: 500; letter-spacing: .04em; cursor:pointer; display:block; }
+.rev-start-btn:hover { opacity: .92; }
+.rev-loading { padding: 40px; text-align: center; color: var(--muted); }
+.rev-loading__spin { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--rule-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: middle; margin-right: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* 题目卡片 */
 .rev-list {
   max-width: 960px;
@@ -4075,3 +4095,5 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
   .listen-block { padding: 11px 12px; gap: 5px 6px; }
   .listen-block__label { width: 100%; margin: 0 0 2px; }
 }
+
+.en-sub { display:block; font-size:11px; color:var(--muted); margin-top:2px; line-height:1.6; letter-spacing:.01em; }
