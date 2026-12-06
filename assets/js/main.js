@@ -133,7 +133,19 @@
     var quality = info.qualityLabel || info.color || '';
     toast.innerHTML = '<b>' + symbol + '</b><span>' + notesText + '　' + quality + '</span>';
     toast.classList.add('is-show');
-    /* 常驻：不再自动消失，下一次试听覆盖内容 */
+    /* 自动消失：播放完或停止时黑框消失，用 info.duration 推导时长（+0.4s 缓冲），否则默认 2.2s */
+    if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
+    var hideMs = null;
+    if (info && typeof info.duration === 'number') hideMs = Math.round(info.duration * 1000) + 400;
+    if (hideMs === null && window.__lastPlayMs) hideMs = window.__lastPlayMs + 400;
+    if (hideMs === null) hideMs = 2200;
+    toastTimer = window.setTimeout(function () {
+      if (toast) toast.classList.remove('is-show');
+      toastTimer = null;
+    }, hideMs);
+  }
+  function hideToast() {
+    if (toast) toast.classList.remove('is-show');
     if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = null; }
   }
 
@@ -165,6 +177,7 @@
       el._playTimer = window.setTimeout(function () {
         el.classList.remove('is-playing');
         el._playTimer = null;
+        hideToast();   /* 播放完毕黑框消失 */
       }, Math.max(120, ms));
     }
     function isPlaying(el) {
@@ -173,6 +186,7 @@
     function stopLocal(el) {
       if (el._playTimer) { window.clearTimeout(el._playTimer); el._playTimer = null; }
       el.classList.remove('is-playing');
+      hideToast();     /* 手动停止黑框也消失 */
     }
 
     /* 原始 MIDI 音高试听：data-midis="56,60,66"（用于增六和弦等非三度叠置和弦） */
@@ -195,7 +209,8 @@
       showToast({
         symbol: el.textContent.trim() || el.getAttribute('aria-label') || 'MIDI 和弦',
         notes: midis,
-        qualityLabel: '半音 ' + midis.join(' + ')
+        qualityLabel: '半音 ' + midis.join(' + '),
+        duration: res.duration
       });
       el.classList.add('is-playing');
       armRemove(el, Math.min(3200, Math.round((res.duration || 1.6) * 1000)));
@@ -224,14 +239,14 @@
           duration: mode === 'block' ? 2.2 : 1.9,
           gap: 0.08
         });
-        showToast({ symbol: invData.symbol, notes: invData.notes, qualityLabel: chord.qualityLabel });
+        showToast({ symbol: invData.symbol, notes: invData.notes, qualityLabel: chord.qualityLabel, duration: res.duration });
       } else {
         res = HT.playChord(spec, {
           mode: mode,
           duration: mode === 'block' ? 2.2 : 1.9,
           gap: 0.08
         });
-        showToast(chord);
+        showToast(Object.assign({}, chord, { duration: res.duration }));
       }
       el.classList.add('is-playing');
       armRemove(el, Math.min(3200, Math.round((res.duration || 1.6) * 1000)));
@@ -257,7 +272,8 @@
         notes: res.interval.notes.map(function (m) {
           return HT.pcName(m % 12);
         }),
-        qualityLabel: res.interval.color
+        qualityLabel: res.interval.color,
+        duration: res.duration
       });
       el.classList.add('is-playing');
       armRemove(el, Math.min(3000, Math.round((res.duration || 1.8) * 1000)));
@@ -278,6 +294,7 @@
         btn._seq = null;
         btn.classList.remove('is-playing');
         if (btn._label) btn.textContent = btn._label;
+        hideToast();     /* 手动停止进行 → 黑框消失 */
         return;
       }
 
@@ -304,6 +321,7 @@
           btn._seq = null;
           btn.classList.remove('is-playing');
           btn.textContent = btn._label;
+          hideToast();     /* 进行播完 → 黑框消失 */
         }
       });
     });
