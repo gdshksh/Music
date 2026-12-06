@@ -70,11 +70,13 @@
         <div class="rev-source">
           <label class="rev-source__opt">
             <input type="radio" name="revSource" value="chapter" checked>
-            <span data-i18n="review.src.chapter">📖 章节题库</span>
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5 C 3.5 4, 4 4, 4.5 4 L 9 4 L 9 15 L 4.5 15 C 4 15, 3.5 15, 3.5 14.5 Z"/><path d="M16.5 4.5 C 16.5 4, 16 4, 15.5 4 L 11 4 L 11 15 L 15.5 15 C 16 15, 16.5 15, 16.5 14.5 Z"/><path d="M9 5.5 L 11 5.5"/><path d="M5.5 7.5 L 8 7.5"/><path d="M12 7.5 L 14.5 7.5"/><path d="M5.5 9.5 L 8 9.5"/><path d="M12 9.5 L 14.5 9.5"/></svg>
+            <span data-i18n="review.src.chapter">章节题库</span>
           </label>
           <label class="rev-source__opt">
             <input type="radio" name="revSource" value="all">
-            <span data-i18n="review.src.all">🎯 全题库（900 题）</span>
+            <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4.5"/><circle cx="10" cy="10" r="2"/><circle cx="10" cy="10" r="0.7" fill="currentColor"/></svg>
+            <span data-i18n="review.src.all">全题库（900 题）</span>
           </label>
         </div>
       </div>
@@ -94,7 +96,8 @@
         </select>
         <label class="rev-random-check">
           <input type="checkbox" id="revRandomCheck">
-          <span data-i18n="review.random">🎲 随机抽题</span>
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><circle cx="6.5" cy="6.5" r="0.8" fill="currentColor"/><circle cx="13.5" cy="6.5" r="0.8" fill="currentColor"/><circle cx="10" cy="10" r="0.8" fill="currentColor"/><circle cx="6.5" cy="13.5" r="0.8" fill="currentColor"/><circle cx="13.5" cy="13.5" r="0.8" fill="currentColor"/></svg>
+          <span data-i18n="review.random">随机抽题</span>
         </label>
       </div>
 
@@ -111,9 +114,20 @@
 
       <!-- 三个模式：正常 / 错题本 / 收藏 -->
       <div class="rev-mode-tabs">
-        <button class="rev-mode is-active" data-mode="normal" data-i18n="review.mode.normal">✓ 正常练习</button>
-        <button class="rev-mode" data-mode="wrong"><span data-i18n="review.tab.wrong">📕 错题本</span> <span class="rev-badge-count" id="rc-wrong">0</span></button>
-        <button class="rev-mode" data-mode="saved"><span data-i18n="review.tab.saved">⭐ 收藏</span> <span class="rev-badge-count" id="rc-saved">0</span></button>
+        <button class="rev-mode is-active" data-mode="normal" data-i18n="review.mode.normal">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 L 8 14.5 L 16 6.5"/></svg>
+          正常练习
+        </button>
+        <button class="rev-mode" data-mode="wrong">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5 C 3.5 4, 4 4, 4.5 4 L 15.5 4 C 16 4, 16.5 4, 16.5 4.5 L 16.5 14.5 C 16.5 15, 16 15, 15.5 15 L 4.5 15 C 4 15, 3.5 15, 3.5 14.5 Z"/><path d="M3.5 15.5 L 16.5 15.5"/><path d="M8 8 L 12 12"/><path d="M12 8 L 8 12"/></svg>
+          <span data-i18n="review.tab.wrong">错题本</span>
+          <span class="rev-badge-count" id="rc-wrong">0</span>
+        </button>
+        <button class="rev-mode" data-mode="saved">
+          <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 L 12.4 7.8 L 17.5 8.5 L 13.8 11.9 L 14.8 17 L 10 14.3 L 5.2 17 L 6.2 11.9 L 2.5 8.5 L 7.6 7.8 Z"/></svg>
+          <span data-i18n="review.tab.saved">收藏</span>
+          <span class="rev-badge-count" id="rc-saved">0</span>
+        </button>
       </div>
 
       <!-- 说明文字 -->
@@ -127,7 +141,10 @@
   </div>
 
   <!-- 开始练习（唯一的大按钮） -->
-  <button class="rev-start-btn" id="revStartBtn" data-i18n="review.start">▶ 开始练习</button>
+  <button class="rev-start-btn" id="revStartBtn" data-i18n="review.start">
+    <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4 L 16 10 L 6 16 Z" fill="currentColor"/></svg>
+    开始练习
+  </button>
 
   <!-- 单题展示区 -->
   <section class="rev-single" id="revSingle">
@@ -136,12 +153,18 @@
 
   <!-- 翻页栏 -->
   <nav class="rev-pager" id="revPager">
-    <button class="rev-pbtn rev-pbtn--prev" id="revPrev" disabled="" data-i18n="review.btn.prev">◀ 上一题</button>
+    <button class="rev-pbtn rev-pbtn--prev" id="revPrev" disabled="" data-i18n="review.btn.prev">
+      <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 L 6 10 L 12 16"/></svg>
+      <span>上一题</span>
+    </button>
     <div class="rev-progress">
       <span id="revPageInfo">0 / 0</span>
       <div class="rev-progress-bar"><div class="rev-progress-fill" id="revProgressFill"></div></div>
     </div>
-    <button class="rev-pbtn rev-pbtn--next" id="revNext" disabled="" data-i18n="review.btn.next">下一题 ▶</button>
+    <button class="rev-pbtn rev-pbtn--next" id="revNext" disabled="" data-i18n="review.btn.next">
+      <span>下一题</span>
+      <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 L 14 10 L 8 16"/></svg>
+    </button>
   </nav>
 
 </main>
