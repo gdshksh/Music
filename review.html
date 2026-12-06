@@ -58,48 +58,72 @@
     <button class="rev-clear" id="revClear" data-i18n="review.clear">清空错题本</button>
   </section>
 
-  <!-- 题库来源：章节 或 全题库 -->
-  <div class="rev-source">
-    <label class="rev-source__opt">
-      <input type="radio" name="revSource" value="chapter" checked>
-      <span data-i18n="review.src.chapter">📖 章节题库</span>
-    </label>
-    <label class="rev-source__opt">
-      <input type="radio" name="revSource" value="all">
-      <span data-i18n="review.src.all">🎯 全题库（900 题）</span>
-    </label>
-  </div>
+  <!-- Config: 两个卡片分组 -->
+  <div class="rev-config reveal">
 
-  <!-- 章节 select：选了"章节题库"才显示 -->
-  <select class="rev-chapter-select" id="revChapterSelect" aria-label="选择章节">
-    <option value="1" data-i18n="review.chap.01">Ch01 · 基本和弦</option>
-    <option value="2" data-i18n="review.chap.02">Ch02 · 功能体系</option>
-    <option value="3" data-i18n="review.chap.03">Ch03 · 声部写作</option>
-    <option value="4" data-i18n="review.chap.04">Ch04 · 配和声方法论</option>
-    <option value="5" data-i18n="review.chap.05">Ch05 · 离调与半音</option>
-    <option value="6" data-i18n="review.chap.06">Ch06 · 变和弦</option>
-    <option value="7" data-i18n="review.chap.07">Ch07 · 调式与借用</option>
-    <option value="8" data-i18n="review.chap.08">Ch08 · 和弦外音</option>
-    <option value="9" data-i18n="review.chap.09">Ch09 · 转调进阶</option>
-  </select>
+    <!-- 卡片一：来源选择 -->
+    <section class="rev-config-card">
+      <div class="rev-config-card__title" lang="en">· 01 Source</div>
 
-  <!-- 随机练复选框 -->
-  <label class="rev-random-check">
-    <input type="checkbox" id="revRandomCheck">
-    <span data-i18n="review.random">🎲 从对应题库随机抽题</span>
-  </label>
+      <!-- 题库来源：章节 或 全题库 -->
+      <div class="rev-config-row">
+        <div class="rev-source">
+          <label class="rev-source__opt">
+            <input type="radio" name="revSource" value="chapter" checked>
+            <span data-i18n="review.src.chapter">📖 章节题库</span>
+          </label>
+          <label class="rev-source__opt">
+            <input type="radio" name="revSource" value="all">
+            <span data-i18n="review.src.all">🎯 全题库（900 题）</span>
+          </label>
+        </div>
+      </div>
 
-  <!-- 三个模式：正常 / 错题本 / 收藏 -->
-  <div class="rev-mode-tabs">
-    <button class="rev-mode is-active" data-mode="normal" data-i18n="review.mode.normal">✓ 正常练习</button>
-    <button class="rev-mode" data-mode="wrong"><span data-i18n="review.tab.wrong">📕 错题本</span> <span class="rev-badge-count" id="rc-wrong">0</span></button>
-    <button class="rev-mode" data-mode="saved"><span data-i18n="review.tab.saved">⭐ 收藏</span> <span class="rev-badge-count" id="rc-saved">0</span></button>
-  </div>
+      <!-- 章节 select + 随机复选框 -->
+      <div class="rev-config-row">
+        <select class="rev-chapter-select" id="revChapterSelect" aria-label="选择章节">
+          <option value="1" data-i18n="review.chap.01">Ch01 · 基本和弦</option>
+          <option value="2" data-i18n="review.chap.02">Ch02 · 功能体系</option>
+          <option value="3" data-i18n="review.chap.03">Ch03 · 声部写作</option>
+          <option value="4" data-i18n="review.chap.04">Ch04 · 配和声方法论</option>
+          <option value="5" data-i18n="review.chap.05">Ch05 · 离调与半音</option>
+          <option value="6" data-i18n="review.chap.06">Ch06 · 变和弦</option>
+          <option value="7" data-i18n="review.chap.07">Ch07 · 调式与借用</option>
+          <option value="8" data-i18n="review.chap.08">Ch08 · 和弦外音</option>
+          <option value="9" data-i18n="review.chap.09">Ch09 · 转调进阶</option>
+        </select>
+        <label class="rev-random-check">
+          <input type="checkbox" id="revRandomCheck">
+          <span data-i18n="review.random">🎲 随机抽题</span>
+        </label>
+      </div>
 
-  <!-- 进度条 -->
-  <div class="rev-progress-top">
-    <div class="rev-progress-top__bar" id="revProgressBar"></div>
-    <div class="rev-progress-top__label" id="revProgressLabel">0 / 0</div>
+      <!-- 进度条 -->
+      <div class="rev-progress-top">
+        <div class="rev-progress-top__bar" id="revProgressBar"></div>
+        <div class="rev-progress-top__label" id="revProgressLabel">0 / 0</div>
+      </div>
+    </section>
+
+    <!-- 卡片二：练习模式 -->
+    <section class="rev-config-card">
+      <div class="rev-config-card__title" lang="en">· 02 Mode</div>
+
+      <!-- 三个模式：正常 / 错题本 / 收藏 -->
+      <div class="rev-mode-tabs">
+        <button class="rev-mode is-active" data-mode="normal" data-i18n="review.mode.normal">✓ 正常练习</button>
+        <button class="rev-mode" data-mode="wrong"><span data-i18n="review.tab.wrong">📕 错题本</span> <span class="rev-badge-count" id="rc-wrong">0</span></button>
+        <button class="rev-mode" data-mode="saved"><span data-i18n="review.tab.saved">⭐ 收藏</span> <span class="rev-badge-count" id="rc-saved">0</span></button>
+      </div>
+
+      <!-- 说明文字 -->
+      <p style="margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.7;font-family:var(--sans)">
+        练习采用逐题模式：每题点选或填空后立即批改，<br>
+        可收藏、可标记错题。进度保存在本地浏览器。
+        <span lang="en" class="en-sub">One question at a time · auto-correct · local save</span>
+      </p>
+    </section>
+
   </div>
 
   <!-- 开始练习（唯一的大按钮） -->
