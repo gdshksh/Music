@@ -39,141 +39,135 @@
   }
 
   /* ================================================================
-     实验 01 · 和弦构造器 + 音程听辨（共用一个钢琴）
+     实验 01 · 和弦构造器 + 音程构造器（共用一个钢琴）
      ================================================================ */
   (function () {
     var el = document.getElementById('lab-triad');
     if (!el) return;
+
     var QUALITY_MAP = { Maj: 'maj', min: 'min', dim: 'dim', aug: 'aug', '7': 'dom7', maj7: 'maj7' };
     var ROOTS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 
-    var state = { root: 'C', quality: 'maj' };
-    var rootSelect = qs(el, 'select');
-    var segBtns = qsa(el, '.seg > button');
+    var INTERVAL_SEMI = { m2:1, M2:2, m3:3, M3:4, P4:5, TT:6, P5:7, m6:8, M6:9, m7:10, M7:11, P8:12 };
+    var INTERVAL_CN2KEY = { '小二':'m2','大二':'M2','小三':'m3','大三':'M3','纯四':'P4','三全音':'TT','纯五':'P5','小六':'m6','大六':'M6','小七':'m7','大七':'M7','纯八':'P8' };
+    // 反查表给 seg 按钮高亮
+    var KEY2BTN = {};
+
+    // —— 和弦构造 ——
+    var chordState = { root: 'C', quality: 'maj' };
+    var rootSelect = qs(el, 'select');      // 上半和弦根音
+    var segBtns = qsa(el, '.seg:not(.iv-seg) > button');  // 上半性质按钮
     var pianoEl = qs(el, '.piano');
-    var playBtns = qsa(el, '.control-row .play-btn');
+    var chordRow = qsa(el, '.control-row')[1]; // 和弦 play-btn 那行
+    var chordPlayBtns = chordRow ? chordRow.querySelectorAll('button.play-btn') : [];
 
-    // —— 音程听辨状态 & DOM ——
-    var lastInterval = null;
-    var earScore = 0, earTotal = 0;
-    var INTERVALS_IDX = ['m2', 'M2', 'm3', 'M3', 'P4', 'TT', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'];
-    var SEMIS = { m2: 1, M2: 2, m3: 3, M3: 4, P4: 5, TT: 6, P5: 7, m6: 8, M6: 9, m7: 10, M7: 11, P8: 12 };
-    var INTERVAL_NAMES_CN = ['小二度','大二度','小三度','大三度','纯四度','增四/减五','纯五度','小六度','大六度','小七度','大七度','纯八度'];
-    var intervalPlay = qs(el, '.interval-play');
-    var earOpts = qsa(el, '.ear-options > button');
-    var badge = qs(el, '.value-badge');
+    // —— 音程构造 ——
+    var ivState = { root: 'C', interval: 'P5' };
+    var ivSelect = qs(el, '.iv-root');
+    var ivSegBtns = qsa(el, '.iv-seg > button');
+    var ivPlayBtns = qsa(el, '.iv-play');
+    var ivReadout = qs(el, '.iv-readout');
 
-    // 填充根音 select
+    // 填充 select（如果空）
     if (rootSelect && rootSelect.options.length === 0) {
-      ROOTS.forEach(function (r) {
-        var o = document.createElement('option');
-        o.value = r; o.textContent = r;
-        rootSelect.appendChild(o);
-      });
+      ROOTS.forEach(function (r) { var o = document.createElement('option'); o.value = r; o.textContent = r; rootSelect.appendChild(o); });
+    }
+    if (ivSelect && ivSelect.options.length === 0) {
+      ROOTS.forEach(function (r) { var o = document.createElement('option'); o.value = r; o.textContent = r; ivSelect.appendChild(o); });
     }
 
-    // 高亮默认性质
-    segBtns.forEach(function (b) {
-      if (b.textContent.trim() === 'Maj') b.classList.add('is-active');
+    // 高亮默认按钮
+    segBtns.forEach(function (b) { if (b.textContent.trim() === 'Maj') b.classList.add('is-active'); });
+    ivSegBtns.forEach(function (b) { if (b.textContent.trim() === '纯五') b.classList.add('is-active'); });
+
+    // 反查 KEY → 按钮
+    ivSegBtns.forEach(function (b) {
+      var k = INTERVAL_CN2KEY[b.textContent.trim()];
+      if (k) KEY2BTN[k] = b;
     });
 
-    // 创建钢琴：覆盖 C3(48) → B4(71)，buildChord(x, y, 4) 根音在 C4(60)
+    // 钢琴
     var pianoApi = null;
-    if (pianoEl) {
-      pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
-    }
+    if (pianoEl) pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
 
-    // 动态 readout
-    var readout = qs(el, '.readout');
-    if (!readout && pianoEl) {
-      readout = document.createElement('div');
-      readout.className = 'readout';
-      readout.style.cssText = 'font-family:Menlo,monospace;font-size:15px;color:#a17a24;margin:.4rem 0;text-align:center';
-      pianoEl.parentNode.insertBefore(readout, pianoEl.nextSibling);
+    // readout（钢琴下方，和弦用/音程用）
+    var chordReadout = qs(el, '.readout:not(.iv-readout)');
+    if (!chordReadout && pianoEl) {
+      chordReadout = document.createElement('div');
+      chordReadout.className = 'readout';
+      chordReadout.style.cssText = 'font-family:Menlo,monospace;font-size:15px;color:#a17a24;margin:.4rem 0;text-align:center';
+      pianoEl.parentNode.insertBefore(chordReadout, pianoEl.nextSibling);
     }
 
     function renderChord() {
-      var chord = HT.buildChord(state.root, state.quality, 4);
+      var chord = HT.buildChord(chordState.root, chordState.quality, 4);
       if (pianoApi) pianoApi.setHighlight(chord.notes.map(function (n) { return n.midi; }));
-      if (readout) readout.textContent = chord.symbol + '  →  ' + chord.notes.map(function (n) { return n.name; }).join(' · ');
+      if (chordReadout) chordReadout.textContent = chord.symbol + '  →  ' + chord.notes.map(function (n) { return n.name; }).join(' · ');
+      // 同步音程 readout
+      if (ivReadout) ivReadout.textContent = '';
+    }
+    function renderInterval() {
+      var iv = HT.buildInterval(ivState.root, ivState.interval, 4);
+      if (!iv) return;
+      if (pianoApi) pianoApi.setHighlight([iv.root.midi, iv.top.midi]);
+      if (ivReadout) ivReadout.textContent =
+        iv.label + '  →  ' + iv.root.name + '4 · ' + iv.top.name + (iv.top.midi >= 60 ? '4' : '3') +
+        '  (' + iv.color + ')';
+      if (chordReadout) chordReadout.textContent = '';
     }
 
-    // 和弦控件事件
-    if (rootSelect) rootSelect.addEventListener('change', function () { state.root = rootSelect.value; renderChord(); });
+    // —— 和弦事件 ——
+    if (rootSelect) rootSelect.addEventListener('change', function () { chordState.root = rootSelect.value; renderChord(); });
     segBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         segBtns.forEach(function (x) { x.classList.remove('is-active'); });
         b.classList.add('is-active');
-        state.quality = QUALITY_MAP[b.textContent.trim()] || 'maj';
+        chordState.quality = QUALITY_MAP[b.textContent.trim()] || 'maj';
         renderChord();
-      });
-    });
-
-    // 整和弦 / 分解（play-btn 在 .control-row 里，但 interval-play 也用了 play-btn）
-    // 精确选择和弦区域的两个 play-btn（排除音程按钮）
-    var chordPlayRow = qsa(el, '.control-row');
-    var chordPlayBtns = [];
-    chordPlayRow.forEach(function (row) {
-      var pbs = row.querySelectorAll('button.play-btn');
-      pbs.forEach(function (pb) {
-        if (pb !== intervalPlay) chordPlayBtns.push(pb);
       });
     });
     if (chordPlayBtns[0]) chordPlayBtns[0].addEventListener('click', function () {
       HT.stopAll(); HT.unlock();
-      var info = HT.playChord(state.root + ':' + state.quality, { mode: 'block' });
+      var info = HT.playChord(chordState.root + ':' + chordState.quality, { mode: 'block' });
       armRemove(chordPlayBtns[0], (info.duration || 1900) * 1000);
     });
     if (chordPlayBtns[1]) chordPlayBtns[1].addEventListener('click', function () {
       HT.stopAll(); HT.unlock();
-      var info = HT.playChord(state.root + ':' + state.quality, { mode: 'arp' });
+      var info = HT.playChord(chordState.root + ':' + chordState.quality, { mode: 'arp' });
       armRemove(chordPlayBtns[1], (info.duration || 2000) * 1000);
     });
 
-    /* —— 音程听辨 —— */
-    function updateBadge() {
-      if (badge) badge.textContent = '得分：' + earScore + ' / ' + earTotal;
-    }
-    function pickInterval() {
-      lastInterval = HT.randomInterval();
-      HT.stopAll(); HT.unlock();
-      var info = HT.playInterval(lastInterval, { root: 'C', octave: 4, mode: 'melodic', gap: 0.28 });
-      // 钢琴高亮根音 C4(60) + 冠音
-      if (pianoApi) {
-        var top = 60 + (SEMIS[lastInterval] || 7);
-        pianoApi.setHighlight([60, top]);
-      }
-      armRemove(intervalPlay, info.duration * 1000);
-    }
-    if (intervalPlay) intervalPlay.addEventListener('click', pickInterval);
-    earOpts.forEach(function (b, i) {
+    // —— 音程事件 ——
+    if (ivSelect) ivSelect.addEventListener('change', function () { ivState.root = ivSelect.value; renderInterval(); });
+    ivSegBtns.forEach(function (b) {
       b.addEventListener('click', function () {
-        HT.unlock();
-        var chosen = INTERVALS_IDX[i];
-        earTotal++;
-        if (chosen === lastInterval) {
-          earScore++;
-          b.classList.add('is-correct');
-          setTimeout(function () { b.classList.remove('is-correct'); }, 600);
-        } else {
-          b.classList.add('is-wrong');
-          setTimeout(function () { b.classList.remove('is-wrong'); }, 600);
-          earOpts.forEach(function (o, j) {
-            if (INTERVALS_IDX[j] === lastInterval) {
-              o.classList.add('is-correct');
-              setTimeout(function () { o.classList.remove('is-correct'); }, 900);
-            }
-          });
-        }
-        updateBadge();
-        setTimeout(function () { pickInterval(); }, 900);
+        ivSegBtns.forEach(function (x) { x.classList.remove('is-active'); });
+        b.classList.add('is-active');
+        ivState.interval = INTERVAL_CN2KEY[b.textContent.trim()] || 'P5';
+        renderInterval();
       });
     });
+    // 三个试听按钮
+    if (ivPlayBtns[0]) ivPlayBtns[0].addEventListener('click', function () {  // 整音程
+      HT.stopAll(); HT.unlock();
+      var info = HT.playInterval(ivState.interval, { root: ivState.root, octave: 4, mode: 'block', gap: 0.25 });
+      armRemove(ivPlayBtns[0], (info.duration || 1800) * 1000);
+    });
+    if (ivPlayBtns[1]) ivPlayBtns[1].addEventListener('click', function () {  // 上行旋律
+      HT.stopAll(); HT.unlock();
+      var info = HT.playInterval(ivState.interval, { root: ivState.root, octave: 4, mode: 'melodic', gap: 0.28 });
+      armRemove(ivPlayBtns[1], (info.duration || 1700) * 1000);
+    });
+    if (ivPlayBtns[2]) ivPlayBtns[2].addEventListener('click', function () {  // 下行旋律
+      HT.stopAll(); HT.unlock();
+      var info = HT.playInterval(ivState.interval, { root: ivState.root, octave: 4, mode: 'melodic', gap: 0.28, down: true });
+      armRemove(ivPlayBtns[2], (info.duration || 1700) * 1000);
+    });
 
-    // 初始：和弦高亮，同时随机播一个音程让用户听
+    // 初始：和弦高亮（用户打开先看到这个）
     renderChord();
-    // 延迟一下再 pick，避免 renderChord 的高亮被 pickInterval 覆盖
-    setTimeout(pickInterval, 400);
+    // 切换一次音程，让钢琴高亮也演示一下音程
+    setTimeout(renderInterval, 600);
   })();
 
   /* ================================================================

@@ -257,13 +257,16 @@
     var gap = opts.gap || 0.28;
     var dur = opts.duration || (mode === 'block' ? 2.0 : 2.0);
     var v1, v2;
+    // 下行：音符顺序反转（冠音先，根音后）
+    var n1 = opts.down ? iv.notes[1] : iv.notes[0];
+    var n2 = opts.down ? iv.notes[0] : iv.notes[1];
     if (mode === 'melodic') {
-      v1 = playMidi(iv.notes[0], t0, dur, 0.95);
-      v2 = playMidi(iv.notes[1], t0 + gap, Math.max(0.9, dur - gap), 0.92);
+      v1 = playMidi(n1, t0, dur, 0.95);
+      v2 = playMidi(n2, t0 + gap, Math.max(0.9, dur - gap), 0.92);
       dur = dur + gap + 0.2;
     } else {
-      v1 = playMidi(iv.notes[0], t0, dur, 0.95);
-      v2 = playMidi(iv.notes[1], t0, dur, 0.95);
+      v1 = playMidi(n1, t0, dur, 0.95);
+      v2 = playMidi(n2, t0, dur, 0.95);
       dur = dur + 0.2;
     }
     return { duration: dur, notes: iv.notes, rootVoice: v1, topVoice: v2, interval: iv };

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>交互实验中心 | 和声笔记</title>
 <meta name="description" content="8 个可操作的和声实验：音程听辨、和弦构造、四部和声写作、副属构建、罗马数字分析、功能圈可视化、减七等音重解、终止式识别。">
-<link rel="stylesheet" href="assets/css/style.css?v=20261221">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 
@@ -104,26 +104,35 @@
           <!-- 分隔 -->
           <div class="lab-sep"></div>
 
-          <!-- 下半：音程听辨 -->
-          <p class="lab-panel__title">② 音程听辨（点击 ▶ 随机播放，然后选名称）</p>
+          <!-- 下半：音程构造 -->
+          <p class="lab-panel__title">② 音程构造（选根音 + 选音程 → 钢琴高亮根音冠音 + 试听）</p>
           <div class="control-row">
-            <button class="interval-play" type="button">▶ 随机播放音程</button>
-            <span class="value-badge">得分：0 / 0</span>
+            <label>根音</label>
+            <select class="iv-root" aria-label="选择音程根音">
+              <option>C</option><option>Db</option><option>D</option><option>Eb</option><option>E</option>
+              <option>F</option><option>F#</option><option>G</option><option>Ab</option><option>A</option><option>Bb</option><option>B</option>
+            </select>
+            <div class="seg iv-seg" role="group" aria-label="选择音程">
+              <button type="button">小二</button>
+              <button type="button">大二</button>
+              <button type="button">小三</button>
+              <button type="button">大三</button>
+              <button type="button">纯四</button>
+              <button type="button">三全音</button>
+              <button type="button">纯五</button>
+              <button type="button">小六</button>
+              <button type="button">大六</button>
+              <button type="button">小七</button>
+              <button type="button">大七</button>
+              <button type="button">纯八</button>
+            </div>
           </div>
-          <div class="ear-options">
-            <button type="button">小二</button>
-            <button type="button">大二</button>
-            <button type="button">小三</button>
-            <button type="button">大三</button>
-            <button type="button">纯四</button>
-            <button type="button">增四/减五</button>
-            <button type="button">纯五</button>
-            <button type="button">小六</button>
-            <button type="button">大六</button>
-            <button type="button">小七</button>
-            <button type="button">大七</button>
-            <button type="button">纯八</button>
+          <div class="control-row">
+            <button class="iv-play iv-block" type="button">整音程（同时）</button>
+            <button class="iv-play iv-melodic" type="button">旋律（上行）</button>
+            <button class="iv-play iv-down" type="button">旋律（下行）</button>
           </div>
+          <p class="readout iv-readout" style="font-family:Menlo,monospace;font-size:14px;color:#a17a24;margin:.2rem 0;text-align:center"></p>
         </div>
       </div>
     </div>
@@ -440,9 +449,9 @@
   </div>
 </footer>
 
-<script src="assets/js/theory.js?v=20261221"></script>
-<script src="assets/js/main.js?v=20261221"></script>
-<script src="assets/js/device-switch.js?v=20261221" defer=""></script>
+<script src="assets/js/theory.js?v=20261222"></script>
+<script src="assets/js/main.js?v=20261222"></script>
+<script src="assets/js/device-switch.js?v=20261222" defer=""></script>
 
 <div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
 <aside class="drawer" aria-label="全部章节">
@@ -540,7 +549,7 @@
   if(m) m.addEventListener('click', close);
 })();
 </script>
-<script src="assets/js/i18n.js?v=20261221"></script>
-<script src="assets/js/i18n-body.js?v=20261221"></script>
-<script src="assets/js/lab.js?v=20261221" defer></script>
+<script src="assets/js/i18n.js?v=20261222"></script>
+<script src="assets/js/i18n-body.js?v=20261222"></script>
+<script src="assets/js/lab.js?v=20261222" defer></script>
 </body></html>
