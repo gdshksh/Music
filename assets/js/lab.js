@@ -88,7 +88,7 @@
 
     // 钢琴
     var pianoApi = null;
-    if (pianoEl) pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    if (pianoEl) pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 3 });
 
     // readout（钢琴下方，和弦用/音程用）
     var chordReadout = qs(el, '.readout:not(.iv-readout)');
@@ -297,7 +297,7 @@
     // 加钢琴
     var pianoEl = document.createElement('div');
     pianoEl.className = 'piano';
-    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 3 });
     var firstRow = qs(el, '.control-row');
     if (firstRow) firstRow.parentNode.insertBefore(pianoEl, firstRow.nextSibling);
     else if (panel) panel.insertBefore(pianoEl, panel.firstChild);
@@ -371,7 +371,7 @@
     // 加钢琴
     var pianoEl = document.createElement('div');
     pianoEl.className = 'piano';
-    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 3 });
     if (panel) {
       var svgWrap = panel.querySelector('svg');
       if (svgWrap && svgWrap.parentNode) svgWrap.parentNode.insertBefore(pianoEl, svgWrap.nextSibling);
@@ -480,7 +480,7 @@
     // 加钢琴
     var pianoEl = document.createElement('div');
     pianoEl.className = 'piano';
-    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 3 });
     if (panel) panel.insertBefore(pianoEl, panel.firstChild);
 
     var ROOTS = [
@@ -560,7 +560,7 @@
     // 加钢琴
     var pianoEl = document.createElement('div');
     pianoEl.className = 'piano';
-    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 3 });
     if (panel) {
       var title = qs(panel, '.lab-panel__title');
       if (title) title.parentNode.insertBefore(pianoEl, title.nextSibling);
