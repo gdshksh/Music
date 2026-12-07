@@ -410,12 +410,22 @@
   var active = [];
   var MAX_VOICES = 120;
   var unlocked = false;
+  var unlockQueue = null;   // Promise 队列：多个 play 同时等 unlock
 
   function ensureContext() {
-    if (ctx) return ctx;
+    if (ctx) {
+      // iOS 可能会再次挂起，每次拿到 ctx 都试一次 resume
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        try { ctx.resume(); } catch(e) {}
+      }
+      return ctx;
+    }
     var AC = global.AudioContext || global.webkitAudioContext;
     if (!AC) return null;
-    ctx = new AC();
+
+    // iOS 要求 new AudioContext 必须在用户手势里：
+    // 故意先创建，再由 unlock() 在手势里 resume()
+    try { ctx = new AC(); } catch(e) { return null; }
 
     master = ctx.createGain();
     master.gain.value = 0.82;
@@ -430,6 +440,62 @@
     master.connect(comp);
     comp.connect(ctx.destination);
 
+    // 混响 —— 一次性初始化
+    initReverb();
+
+    // 一些旧版 iOS 会在创建后立刻挂起，这里试一次立即 resume
+    if (ctx.state === 'suspended') {
+      try { ctx.resume(); } catch(e) {}
+    }
+    return ctx;
+  }
+
+  /**
+   * 关键修复 — iOS Safari 兼容：
+   * 1) 绑 touchstart + pointerdown + click 三保险（pointerdown 在部分 iOS 版本不触发）
+   * 2) 在手势内 new AudioContext + resume()
+   * 3) resume() 是 Promise，等它 resolve 再让上层 play
+   */
+  function installGestureUnlock() {
+    function onFirstGesture() {
+      // 强制创建 + resume，在用户触摸这个同步调用栈里执行
+      ensureContext();
+      unlock();
+      // 全部移除
+      try { document.removeEventListener('touchstart', onFirstGesture, true); } catch(e) {}
+      try { document.removeEventListener('pointerdown', onFirstGesture, true); } catch(e) {}
+      try { document.removeEventListener('click', onFirstGesture, true); } catch(e) {}
+      try { window.removeEventListener('keydown', onFirstGesture, true); } catch(e) {}
+    }
+    // capture: true —— 在按钮 click 之前先跑到
+    try { document.addEventListener('touchstart', onFirstGesture, { passive: true, capture: true }); } catch(e) {}
+    try { document.addEventListener('pointerdown', onFirstGesture, { passive: true, capture: true }); } catch(e) {}
+    try { document.addEventListener('click', onFirstGesture, { passive: true, capture: true }); } catch(e) {}
+    try { window.addEventListener('keydown', onFirstGesture, { passive: true, capture: true }); } catch(e) {}
+  }
+  // 页面加载立刻绑（不必等 DOMContentLoaded，document 已经存在）
+  installGestureUnlock();
+
+  /**
+   * iOS 后台回来补挂：
+   * 用户切到别的 app 再切回来时，iOS Safari 会把 AudioContext 再次挂起。
+   * visibilitychange + pageshow 双重保险。
+   */
+  function onPageVisible() {
+    var c = ensureContext();
+    if (c && c.state === 'suspended') {
+      try { c.resume(); } catch(e) {}
+    }
+  }
+  try { document.addEventListener('visibilitychange', onPageVisible); } catch(e) {}
+  try { window.addEventListener('pageshow', onPageVisible); } catch(e) {}
+  try { window.addEventListener('focus', onPageVisible); } catch(e) {}
+
+  /**
+   * ensureContext 创建 ctx 时顺带挂混响，一次性初始化
+   */
+  function initReverb() {
+    if (!ctx || wet) return;   // 已初始化过
     var conv = ctx.createConvolver();
     conv.buffer = makeImpulse(2.1, 2.8);
     var wetGain = ctx.createGain();
@@ -437,8 +503,6 @@
     wet = wetGain;
     wet.connect(conv);
     conv.connect(master);
-
-    return ctx;
   }
 
   function makeImpulse(seconds, decay) {
@@ -453,10 +517,36 @@
     return buf;
   }
 
+  /**
+   * 修复版 unlock — iOS Safari 兼容
+   * 
+   * 问题：
+   *   1) iOS Safari Web Audio Context 默认 suspended
+   *   2) resume() 必须在用户手势（touchstart/click）里调用
+   *   3) resume() 是异步的，返回 Promise
+   *   4) pointerdown 在某些 iOS 版本不触发，已由 installGestureUnlock() 三保险覆盖
+   * 
+   * 解决：
+   *   - 同步调用 resume 触发（iOS 允许在手势栈里同步 resume）
+   *   - 同时用 Promise 队列确保异步也能等到
+   */
   function unlock() {
     unlocked = true;
     var c = ensureContext();
-    if (c && c.state === 'suspended') c.resume();
+    if (!c) return Promise.resolve(false);
+
+    if (c.state === 'suspended') {
+      try { c.resume(); } catch(e) {}
+    }
+
+    // 返回 Promise（给以后可能需要 await 的调用方）
+    if (typeof c.resume === 'function') {
+      try {
+        var r = c.resume();
+        if (r && typeof r.then === 'function') return r.then(function() { return true; });
+      } catch(e) {}
+    }
+    return Promise.resolve(c.state !== 'suspended');
   }
 
   function prune(voice) {
