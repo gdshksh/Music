@@ -77,50 +77,59 @@
   }
 
   /**
-   * 核心加载逻辑：
+   * 核心加载逻辑（v4：本地优先，超时 fallback CDN，无 race 污染）：
    *   1) localStorage → 0ms 命中
-   *   2) 本地 fetch .json  vs  jsDelivr CDN  → race，谁先回来用谁
-   *   3) 全败 → 回退 script 注入 .js
+   *   2) 本地 fetch .json（肯定比 CDN 快，同一机器）
+   *   3) 2 秒内没回来/失败 → fetch jsDelivr CDN
+   *   4) 还不行 → script 注入 .js 兜底
    */
   async function fetchJSONWithFallback(chapter) {
     // (1) localStorage 优先
     var cached = cacheGet(chapter);
     if (cached) return cached;
 
-    // (2) 本地 + CDN 并行 race
     var localUrl = LOCAL_BASE + '/' + QUESTION_FILES[chapter];
     var cdnUrl   = CDN_BASE   + '/' + QUESTION_FILES[chapter] + '?v=' + Date.now();
 
-    var tryFetch = function (url, timeout) {
-      return Promise.race([
-        fetch(url, { cache: 'force-cache' })
+    var tryFetch = function (url, timeoutMs, label) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var timer = setTimeout(function () {
+          if (!done) { done = true; reject(new Error(label + ' timeout ' + timeoutMs + 'ms')); }
+        }, timeoutMs);
+        fetch(url, { cache: 'reload' })
           .then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
+            if (done) return;
+            if (!r.ok) { done = true; clearTimeout(timer); reject(new Error(label + ' HTTP ' + r.status)); return; }
             return r.json();
-          }),
-        new Promise(function (_, rej) {
-          setTimeout(function () { rej(new Error('timeout ' + timeout + 'ms')); }, timeout);
-        })
-      ]);
+          })
+          .then(function (arr) {
+            if (done) return;
+            done = true; clearTimeout(timer);
+            if (Array.isArray(arr) && arr.length > 0) resolve(arr);
+            else reject(new Error(label + ' empty array'));
+          })
+          .catch(function (e) {
+            if (done) return;
+            done = true; clearTimeout(timer);
+            reject(new Error(label + ' ' + (e.message || String(e))));
+          });
+      });
     };
 
-    try {
-      var arr = await Promise.race([
-        tryFetch(localUrl, 2500),
-        tryFetch(cdnUrl,   2500)
-      ]);
-      if (Array.isArray(arr) && arr.length > 0) {
-        cacheSet(chapter, arr);
-        return arr;
+    // (2) 本地优先，超时 fallback CDN
+    try { return await tryFetch(localUrl, 2500, 'local'); } catch (e1) {
+      // (3) CDN
+      try { return await tryFetch(cdnUrl, 4000, 'cdn'); } catch (e2) {
+        // (4) 兜底 script 注入
+        console.warn('[review] fetch JSON failed (' + e1.message + ' / ' + e2.message + '), falling back to script');
+        try {
+          var arr2 = await loadByScript(chapter);
+          if (Array.isArray(arr2) && arr2.length > 0) { cacheSet(chapter, arr2); return arr2; }
+        } catch (e3) { console.warn('[review] script fallback failed:', e3.message); }
       }
-      throw new Error('empty array');
-    } catch (e) {
-      // (3) 兜底
-      console.warn('[review] fetch JSON failed, falling back to script:', e.message);
-      var arr2 = await loadByScript(chapter);
-      if (Array.isArray(arr2) && arr2.length > 0) { cacheSet(chapter, arr2); return arr2; }
-      return [];
     }
+    return [];
   }
 
   function loadChapter(chapter) {
