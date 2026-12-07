@@ -2143,6 +2143,12 @@ body.home { background-attachment: fixed; }
   .home-footer__inner { padding: 26px 20px; }
   .home-footer__meta { text-align: left; }
 
+  /* 表格响应式：手机强制铺满，允许纵向滚动 */
+  .table-wrap { margin: 18px -20px; padding: 0 20px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.spec { min-width: 420px; font-size: 12.5px; }
+  table.spec th, table.spec td { padding: 8px 10px; }
+  table.spec .sym { font-size: 15px; }
+
   .chapter-masthead { padding: 46px 0 30px; margin-bottom: 40px; }
   .chapter-masthead h1 { font-size: 38px; }
   .chapter-masthead__lead { font-size: 16px; }
@@ -2188,6 +2194,9 @@ body.home { background-attachment: fixed; }
   .chord-grid { grid-template-columns: 1fr; }
   .degree-row { grid-template-columns: repeat(3, 1fr); }
   .hero__actions .btn { width: 100%; }
+  /* 极小屏：表格再收一点 */
+  table.spec { min-width: 360px; font-size: 12px; }
+  table.spec th, table.spec td { padding: 7px 8px; }
 }
 
 /* ==========================================================================
