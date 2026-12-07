@@ -450,6 +450,14 @@ main { max-width: 980px; margin: 0 auto; padding: 0 60px 40px; }
 }
 .callout p { margin: 0 0 10px; font-size: 14.5px; }
 .callout p:last-child { margin-bottom: 0; }
+/* callout 里的表格容器：小屏横向滚动 */
+.callout .table-wrap {
+  margin: 10px -14px 4px;
+  padding: 0 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.callout table.spec { min-width: 540px; font-size: 13px; }
 .callout--warn { border-left-color: var(--accent); }
 .callout--warn .callout__tag { color: var(--accent); }
 .callout--tip { border-left-color: var(--teal); }
