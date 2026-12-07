@@ -3512,6 +3512,9 @@ html[data-force-device="mobile"] .drawer.is-open { transform: translateX(0); }
   /* 金点 + 底部指示器全部隐藏（只用颜色加深区分 active） */
   .ico-gold { display: none !important; }
   .hn-tabbar__item.is-active::after { display: none; }
+  /* tabbar 图标里所有装饰性 circle（包括不带 .ico-gold 的）全部隐藏 */
+  .hn-tabbar svg circle { display: none !important; }
+  .m-tabbar svg circle { display: none !important; }
 
   .hn-tabbar__item:active { transform: scale(0.95); }
 
