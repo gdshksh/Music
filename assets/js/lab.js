@@ -171,8 +171,7 @@
   })();
 
   /* ================================================================
-     实验 03 · 四部和声写作器（#lab-satb）
-     改成示例模式：4 个预置示例按钮 → 播放 + 分析
+     实验 02 · 四部和声写作器（#lab-satb）—— 示例模式 + 钢琴可视化
      ================================================================ */
   (function () {
     var el = document.getElementById('lab-satb');
@@ -181,23 +180,27 @@
     var fb = qs(el, '.ear-feedback');
     var hint = qs(el, '.lab-panel__title');
 
+    // 加钢琴
+    var pianoEl = document.createElement('div');
+    pianoEl.className = 'piano';
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 3 });
+    if (hint) hint.parentNode.insertBefore(pianoEl, hint.nextSibling);
+    else if (panel) panel.insertBefore(pianoEl, panel.firstChild);
+
     // 动态插入按钮行
     var row = document.createElement('div');
     row.className = 'control-row satb-rows';
     row.innerHTML = '' +
-      '<button class="play-btn" data-satb="good" type="button">✅ 正确示例 I-IV-V-I</button>' +
-      '<button class="play-btn" data-satb="parallel5" type="button">⚠ 平行五度示例</button>' +
-      '<button class="play-btn" data-satb="cross" type="button">⚠ 声部交叉示例</button>' +
-      '<button class="play-btn" data-satb="same-dir" type="button">⚠ 四部同向示例</button>';
-    // 插入到 .lab-panel__title 后面（如果 hint 存在）
-    if (hint) hint.parentNode.insertBefore(row, hint.nextSibling);
+      '<button class="play-btn" data-satb="good" type="button">正确示例 I-IV-V-I</button>' +
+      '<button class="play-btn" data-satb="parallel5" type="button">平行五度示例</button>' +
+      '<button class="play-btn" data-satb="cross" type="button">声部交叉示例</button>' +
+      '<button class="play-btn" data-satb="same-dir" type="button">四部同向示例</button>';
+    if (pianoEl.nextSibling) pianoEl.parentNode.insertBefore(row, pianoEl.nextSibling);
     else if (panel) panel.appendChild(row);
 
-    // 四段 SATB：每段是 [[S,A,T,B], [S,A,T,B], ...]
-    // good: C大调 I-IV-V-I 正确连接
     var SATB_DATA = {
       good: {
-        title: '✅ 和声连接法，允许反向五度',
+        title: '正确：和声连接法，允许反向五度',
         seqs: [
           [72, 67, 64, 60],   // I   C: S C5 A G4 T E4 B C4
           [72, 67, 65, 53],   // IV  F: S C5 A F4 T C4 B F3
@@ -206,24 +209,24 @@
         ]
       },
       parallel5: {
-        title: '❌ 第 1→2 小节 Soprano/Bass 出现平行五度（C5-G3 → F5-C4 即 C-G → F-C）',
+        title: '错误：第 1→2 小节 Soprano/Bass 出现平行五度',
         seqs: [
-          [72, 67, 64, 60],   // I
-          [77, 69, 65, 65]    // IV  但 S=77 F5, B=65 C4 → S从72→77 (C→F +5), B从60→65 (C→F +5) → 平行五度 简化
+          [72, 67, 64, 60],
+          [77, 69, 65, 65]
         ]
       },
       cross: {
-        title: '❌ Alto 超过 Tenor，声部交叉（A > T）',
+        title: '错误：Alto 超过 Tenor，声部交叉（A > T）',
         seqs: [
-          [72, 67, 64, 60],   // I
-          [70, 70, 62, 55]    // 故意让 Alto=70, Tenor=62 → A > T
+          [72, 67, 64, 60],
+          [70, 70, 62, 55]
         ]
       },
       'same-dir': {
-        title: '❌ 四个声部同向跳进（全部向上），违反四部和声规范',
+        title: '错误：四个声部同向跳进（全部向上）',
         seqs: [
           [72, 67, 64, 60],
-          [76, 72, 69, 65]    // 全部向上
+          [76, 72, 69, 65]
         ]
       }
     };
@@ -235,19 +238,20 @@
     }
 
     function playSatbList(list) {
-      // list 是 [[S,A,T,B], ...]，每小节同时响
       HT.unlock();
-      // 用 playSequence，每个 item 用 playMidis 手动拼：传数组的数组 → 需要自定义
-      // 简化：逐次 playMidis + setTimeout，或者用 playSequence 的 onstep 拼 midi 组
-      // playSequence 接受 chord 或 spec，我们手动用 setInterval 方式
       var idx = 0;
-      var gap = 900; // ms per chord
+      var gap = 900;
       function playNext() {
-        if (idx >= list.length) return;
+        if (idx >= list.length) {
+          if (pianoApi) pianoApi.clear();
+          return;
+        }
         var midis = list[idx].slice().sort(function (a, b) { return a - b; });
+        if (pianoApi) pianoApi.setHighlight(midis);
         HT.playMidis(midis, { mode: 'block', duration: 1.2 });
         idx++;
         if (idx < list.length) setTimeout(playNext, gap);
+        else setTimeout(function () { if (pianoApi) pianoApi.clear(); }, 900);
       }
       playNext();
     }
@@ -264,7 +268,6 @@
       });
     });
 
-    // 原 play-btn：直接示例 good
     var legacyBtn = qs(el, '.play-btn');
     if (legacyBtn && legacyBtn !== qsa(row, '[data-satb]')[0]) {
       legacyBtn.addEventListener('click', function () {
@@ -291,16 +294,22 @@
       panel.appendChild(fb);
     }
 
+    // 加钢琴
+    var pianoEl = document.createElement('div');
+    pianoEl.className = 'piano';
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    var firstRow = qs(el, '.control-row');
+    if (firstRow) firstRow.parentNode.insertBefore(pianoEl, firstRow.nextSibling);
+    else if (panel) panel.insertBefore(pianoEl, panel.firstChild);
+
     var KEY = 'C';
     var TONIC_DEGREE = { ii: 2, iii: 3, IV: 4, V: 5, vi: 6 };
-    // C 大调顺阶 7 和弦的根音（字母）
     var SCALE_ROOTS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
     var SCALE_QUALITY = ['maj', 'min', 'min', 'maj', 'maj', 'min', 'dim'];
 
     function qualityOfDegree(d) { return SCALE_QUALITY[d - 1] || 'maj'; }
 
     function buildVofX(tempRoot, tempQuality) {
-      // V/xx 根音 = tempRoot 上方纯五度（+7 semitones）
       var tempChord = HT.buildChord(tempRoot, tempQuality, 4);
       var VrootMidi = tempChord.rootPc + 7;
       var VrootName = HT.pcName(VrootMidi);
@@ -330,72 +339,27 @@
       var tempQuality = qualityOfDegree(degree);
       var sym = buildVofX(tempRoot, tempQuality);
       explain(sym);
-      var info = HT.playSequence([sym.vChord.symbol, sym.tempRoot + ':' + tempQuality], { bpm: 88, beats: 2, mode: 'block' });
+      // 钢琴高亮 V/X 和弦
+      if (pianoApi) {
+        var midis = sym.vChord.notes.map(function (n) { return n.midi; });
+        pianoApi.setHighlight(midis);
+      }
+      HT.playSequence([sym.vChord.symbol, sym.tempRoot + ':' + tempQuality], {
+        bpm: 88, beats: 2, mode: 'block',
+        onstep: function (i) {
+          if (pianoApi) {
+            if (i === 0) pianoApi.setHighlight(sym.vChord.notes.map(function (n) { return n.midi; }));
+            else pianoApi.setHighlight(sym.tempChord.notes.map(function (n) { return n.midi; }));
+          }
+        },
+        onend: function () { if (pianoApi) pianoApi.clear(); }
+      });
       armRemove(btn, 4500);
     });
   })();
 
   /* ================================================================
-     实验 05 · 罗马数字分析器（#lab-rn）
-     ================================================================ */
-  (function () {
-    var el = document.getElementById('lab-rn');
-    if (!el) return;
-    var keySelect = qs(el, 'select');
-    var chordInput = qs(el, 'input');
-    var btn = qs(el, '.play-btn');
-    var fb = qs(el, '.ear-feedback');
-
-    // 调性 select 填充
-    var KEYS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-    if (keySelect && keySelect.options.length === 0) {
-      KEYS.forEach(function (k) {
-        var o = document.createElement('option');
-        o.value = k;
-        o.textContent = k;
-        keySelect.appendChild(o);
-      });
-      keySelect.value = 'C';
-    }
-
-    if (chordInput) chordInput.placeholder = '如 C:maj / G:dom7 / Am';
-    if (chordInput && !chordInput.value) chordInput.value = 'G:maj';
-
-    function analyze(key, chordSpec) {
-      var chord;
-      try { chord = HT.parseSpec(chordSpec); } catch (e) { return '和弦格式无法识别，请输入如 "C:maj"'; }
-      if (!chord) return '和弦格式无法识别';
-      var chords7 = HT.keyChords(key, 'major', true);
-      var match = chords7.find(function (c) {
-        return c.rootPc === chord.rootPc && JSON.stringify(c.intervals) === JSON.stringify(chord.intervals);
-      });
-      if (match) return '在 ' + key + ' 大调中，' + chord.symbol + ' = ' + match.roman + '（' + match.qualityLabel + '）';
-      var chords3 = HT.keyChords(key, 'major', false);
-      match = chords3.find(function (c) {
-        return c.rootPc === chord.rootPc && JSON.stringify(c.intervals) === JSON.stringify(chord.intervals);
-      });
-      if (match) return '在 ' + key + ' 大调中，' + chord.symbol + ' = ' + match.roman + '（' + match.qualityLabel + '，三和弦匹配）';
-      return '未匹配 ' + key + ' 大调顺阶和弦，可能是变化和弦（副属、借用、减七等）';
-    }
-
-    if (btn) btn.addEventListener('click', function () {
-      HT.unlock();
-      var key = keySelect ? keySelect.value : 'C';
-      var input = chordInput ? chordInput.value.trim() : '';
-      if (!input) { if (fb) fb.textContent = '请输入和弦'; return; }
-      var result = analyze(key, input);
-      if (fb) fb.textContent = result;
-      fb.style.color = result.indexOf('未匹配') > -1 ? 'var(--c-error,#b85450)' : 'var(--c-accent,#d8b062)';
-    });
-
-    // 回车分析
-    if (chordInput) chordInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); if (btn) btn.click(); }
-    });
-  })();
-
-  /* ================================================================
-     实验 06 · 和声功能圈（#lab-circle）
+     实验 04 · 和声功能圈（#lab-circle）—— 加钢琴可视化
      ================================================================ */
   (function () {
     var el = document.getElementById('lab-circle');
@@ -404,9 +368,17 @@
     var fb = qs(el, '.ear-feedback');
     var panel = qs(el, '.lab-panel');
 
-    // 三个 circle 元素：按 cx 或 text 找
+    // 加钢琴
+    var pianoEl = document.createElement('div');
+    pianoEl.className = 'piano';
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    if (panel) {
+      var svgWrap = panel.querySelector('svg');
+      if (svgWrap && svgWrap.parentNode) svgWrap.parentNode.insertBefore(pianoEl, svgWrap.nextSibling);
+      else panel.appendChild(pianoEl);
+    }
+
     var circles = svg ? qsa(svg, 'circle') : [];
-    // 跳过大圆（cx=150 cy=150 r=120 带 stroke-dasharray）
     circles = Array.prototype.filter.call(circles, function (c) {
       return !c.getAttribute('stroke-dasharray') && !c.getAttribute('cx') === null;
     });
@@ -425,12 +397,11 @@
       }, 900);
     }
 
-    // 用 text 标签判断哪个是 T / S / D
     var texts = svg ? qsa(svg, 'text') : [];
     var nodeMap = {};
     texts.forEach(function (t) {
       var name = t.textContent.trim();
-      if (CHORD_MAP[name]) nodeMap[name] = t.previousElementSibling; // circle 在 text 前
+      if (CHORD_MAP[name]) nodeMap[name] = t.previousElementSibling;
     });
 
     ['T', 'S', 'D'].forEach(function (name) {
@@ -441,18 +412,19 @@
         HT.stopAll(); HT.unlock();
         highlight(c);
         var spec = CHORD_MAP[name];
+        var chord = HT.buildChord(spec.split(':')[0], spec.split(':')[1], 4);
+        if (pianoApi) pianoApi.setHighlight(chord.notes.map(function (n) { return n.midi; }));
         HT.playChord(spec, { mode: 'block' });
         if (fb) fb.textContent = name + ' 功能 → ' + spec;
       });
     });
 
-    // 动态插入两个按钮
     var row = document.createElement('div');
     row.className = 'control-row';
     row.style.marginTop = '.5rem';
     row.innerHTML = '' +
-      '<button class="play-btn" type="button" data-circle="loop">▶ 播放 T→S→D→T 循环</button>' +
-      '<button class="play-btn" type="button" data-circle="break">⚠ 播放 V→V（打断循环）</button>';
+      '<button class="play-btn" type="button" data-circle="loop">播放 T→S→D→T 循环</button>' +
+      '<button class="play-btn" type="button" data-circle="break">播放 V→V（打断循环）</button>';
     if (panel) panel.appendChild(row);
 
     qsa(row, '[data-circle]').forEach(function (b) {
@@ -461,12 +433,33 @@
         if (b.dataset.circle === 'loop') {
           HT.playSequence(['C:maj', 'F:maj', 'G:maj', 'C:maj'], {
             bpm: 72, beats: 2, mode: 'block',
-            onend: function () { if (fb) fb.textContent = 'T → S → D → T，和声回到"家"'; }
+            onstep: function (i) {
+              var specs = ['C:maj', 'F:maj', 'G:maj', 'C:maj'];
+              var parts = specs[i].split(':');
+              var ch = HT.buildChord(parts[0], parts[1], 4);
+              if (pianoApi) pianoApi.setHighlight(ch.notes.map(function (n) { return n.midi; }));
+              // 同时高亮 svg 圆圈
+              var names = ['T', 'S', 'D', 'T'];
+              var c = nodeMap[names[i]];
+              if (c) highlight(c);
+            },
+            onend: function () {
+              if (fb) fb.textContent = 'T → S → D → T，和声回到家';
+              if (pianoApi) pianoApi.clear();
+            }
           });
           if (fb) fb.textContent = '播放 T → S → D → T 循环...';
           armRemove(b, 6500);
         } else {
-          HT.playSequence(['G:maj', 'G:maj'], { bpm: 72, beats: 2, mode: 'block' });
+          HT.playSequence(['G:maj', 'G:maj'], {
+            bpm: 72, beats: 2, mode: 'block',
+            onstep: function () {
+              var ch = HT.buildChord('G', 'maj', 4);
+              if (pianoApi) pianoApi.setHighlight(ch.notes.map(function (n) { return n.midi; }));
+              if (nodeMap.D) highlight(nodeMap.D);
+            },
+            onend: function () { if (pianoApi) pianoApi.clear(); }
+          });
           if (fb) fb.textContent = 'V→V 连续，和声逻辑断裂';
           armRemove(b, 3500);
         }
@@ -475,7 +468,7 @@
   })();
 
   /* ================================================================
-     实验 07 · 减七等音重解（#lab-dim7）
+     实验 05 · 减七等音重解（#lab-dim7）—— 加钢琴可视化
      ================================================================ */
   (function () {
     var el = document.getElementById('lab-dim7');
@@ -484,7 +477,12 @@
     var panel = qs(el, '.lab-panel');
     var fb = qs(el, '.ear-feedback');
 
-    // 四个等音根音 + 解决目标
+    // 加钢琴
+    var pianoEl = document.createElement('div');
+    pianoEl.className = 'piano';
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    if (panel) panel.insertBefore(pianoEl, panel.firstChild);
+
     var ROOTS = [
       { root: 'B', enharmonic: 'B',  target: 'C',  label: 'Bdim7' },
       { root: 'D', enharmonic: 'D',  target: 'D',  label: 'Ddim7' },
@@ -492,17 +490,22 @@
       { root: 'G#', enharmonic: 'Ab', target: 'Ab', label: 'Abdim7' }
     ];
 
-    // 第一个按钮：播放 Bdim7
+    function showChord(spec) {
+      var parts = spec.split(':');
+      var ch = HT.buildChord(parts[0], parts[1], 4);
+      if (pianoApi) pianoApi.setHighlight(ch.notes.map(function (n) { return n.midi; }));
+    }
+
     if (btns[0]) {
       btns[0].addEventListener('click', function () {
         HT.stopAll(); HT.unlock();
         var info = HT.playChord('B:dim7', { mode: 'block' });
+        showChord('B:dim7');
         if (fb) fb.textContent = 'Bdim7（减七和弦，四个音等距小三度）';
         armRemove(btns[0], (info.duration || 2000) * 1000);
       });
     }
 
-    // 第二个按钮：切换等音拼写（演示）
     var spellIdx = 0;
     if (btns[1]) {
       btns[1].addEventListener('click', function () {
@@ -510,12 +513,12 @@
         spellIdx = (spellIdx + 1) % ROOTS.length;
         var r = ROOTS[spellIdx];
         HT.playChord(r.root + ':dim7', { mode: 'block' });
+        showChord(r.root + ':dim7');
         if (fb) fb.textContent = '等音重排：' + r.label + '（根音 = ' + r.root + '） → 指向 ' + r.target + ' 大调 vii°₇';
         armRemove(btns[1], 2500);
       });
     }
 
-    // 动态插入四个"解决到"按钮（在 ROOTS.forEach 里直接绑定事件避免闭包问题）
     var row = document.createElement('div');
     row.className = 'control-row';
     row.style.marginTop = '.5rem';
@@ -523,13 +526,19 @@
       var b = document.createElement('button');
       b.className = 'play-btn';
       b.type = 'button';
-      b.textContent = '→ 解决到 ' + r.target + ' 大调 vii°₇→I';
+      b.textContent = '解决到 ' + r.target + ' 大调 vii°₇→I';
       row.appendChild(b);
       b.addEventListener('click', function () {
         HT.stopAll(); HT.unlock();
         HT.playSequence([r.root + ':dim7', r.target + ':maj'], {
           bpm: 72, beats: 2, mode: 'block',
-          onend: function () { if (fb) fb.textContent = r.label + ' → ' + r.target + ':maj 解决完成'; }
+          onstep: function (i) {
+            showChord(i === 0 ? r.root + ':dim7' : r.target + ':maj');
+          },
+          onend: function () {
+            if (fb) fb.textContent = r.label + ' → ' + r.target + ':maj 解决完成';
+            if (pianoApi) pianoApi.clear();
+          }
         });
         armRemove(b, 3500);
       });
@@ -538,7 +547,7 @@
   })();
 
   /* ================================================================
-     实验 08 · 终止式识别器（#lab-cadence）
+     实验 06 · 终止式识别器（#lab-cadence）—— 加钢琴可视化
      ================================================================ */
   (function () {
     var el = document.getElementById('lab-cadence');
@@ -546,6 +555,17 @@
     var btnPlay = qs(el, '.play-btn');
     var badge = qs(el, '.value-badge');
     var opts = qsa(el, '.ear-options > button');
+    var panel = qs(el, '.lab-panel');
+
+    // 加钢琴
+    var pianoEl = document.createElement('div');
+    pianoEl.className = 'piano';
+    var pianoApi = HT.createPiano(pianoEl, { start: 48, octaves: 2 });
+    if (panel) {
+      var title = qs(panel, '.lab-panel__title');
+      if (title) title.parentNode.insertBefore(pianoEl, title.nextSibling);
+      else panel.insertBefore(pianoEl, panel.firstChild);
+    }
 
     var state = { score: 0, total: 0, lastCadence: null };
 
@@ -562,13 +582,22 @@
       }
     }
 
+    function showSpec(spec) {
+      var parts = spec.split(':');
+      var ch = HT.buildChord(parts[0], parts[1], 4);
+      if (pianoApi) pianoApi.setHighlight(ch.notes.map(function (n) { return n.midi; }));
+    }
+
     function pick() {
       HT.stopAll(); HT.unlock();
       var k = Math.floor(Math.random() * CADENCES.length);
       state.lastCadence = CADENCES[k].key;
-      var panel = qs(el, '.lab-panel');
       if (panel) toast(panel, '请听 → 然后选终止式');
-      HT.playSequence(CADENCES[k].spec, { bpm: 68, beats: CADENCES[k].beat, mode: 'block' });
+      HT.playSequence(CADENCES[k].spec, {
+        bpm: 68, beats: CADENCES[k].beat, mode: 'block',
+        onstep: function (i) { showSpec(CADENCES[k].spec[i]); },
+        onend: function () { if (pianoApi) pianoApi.clear(); }
+      });
       armRemove(btnPlay, 4500);
     }
 
@@ -613,48 +642,51 @@
      全局：键盘 ESC 停止所有音
      ================================================================ */
   /* ================================================================
-     手机全屏横屏模式：所有 .lab-panel 自动加按钮
+     全屏放大模式：所有含钢琴的 .lab-panel 加按钮
      ================================================================ */
   (function () {
-    if (window.matchMedia && !window.matchMedia('(max-width: 900px)').matches) return;  // 只在移动设备加
+    var SVG_EXPAND = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"/></svg>';
+    var SVG_CLOSE  = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M4 4l12 12M16 4L4 16"/></svg>';
 
-    var panels = document.querySelectorAll('.lab-panel');
-    panels.forEach(function (panel) {
-      // 跳过没钢琴的面板（四部和声等）——这些全屏没意义
+    function enterFs(panel, btn) {
+      panel.classList.add('is-fullscreen');
+      btn.innerHTML = SVG_CLOSE;
+      document.body.style.overflow = 'hidden';
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(function () {});
+      }
+    }
+    function exitFs(panel, btn) {
+      panel.classList.remove('is-fullscreen');
+      btn.innerHTML = SVG_EXPAND;
+      document.body.style.overflow = '';
+      if (screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch(e) {}
+      }
+    }
+
+    document.querySelectorAll('.lab-panel').forEach(function (panel) {
       if (!panel.querySelector('.piano')) return;
-
       var btn = document.createElement('button');
       btn.className = 'lab-fs-btn';
       btn.type = 'button';
-      btn.innerHTML = '⛶';
-      btn.setAttribute('aria-label', '全屏横屏');
-      btn.title = '全屏横屏';
-
-      btn.addEventListener('click', function () {
-        var isFs = panel.classList.toggle('is-fullscreen');
-        btn.textContent = isFs ? '✕' : '⛶';
-        if (isFs) {
-          // 尝试锁方向（iOS 需要用户手势内）
-          if (screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock('landscape').catch(function () { /* 静默 */ });
-          }
-        } else {
-          if (screen.orientation && screen.orientation.unlock) {
-            try { screen.orientation.unlock(); } catch(e) {}
-          }
-        }
+      btn.innerHTML = SVG_EXPAND;
+      btn.setAttribute('aria-label', '全屏放大');
+      btn.title = '全屏放大';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (panel.classList.contains('is-fullscreen')) exitFs(panel, btn);
+        else enterFs(panel, btn);
       });
-
       panel.appendChild(btn);
     });
 
-    // ESC 退出全屏
+    // ESC 退出
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         document.querySelectorAll('.lab-panel.is-fullscreen').forEach(function (p) {
-          p.classList.remove('is-fullscreen');
           var b = p.querySelector('.lab-fs-btn');
-          if (b) b.textContent = '⛶';
+          exitFs(p, b);
         });
       }
     });
