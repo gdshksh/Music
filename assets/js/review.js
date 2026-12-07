@@ -12,18 +12,28 @@
     correct: 'hn-rev-correct'
   };
 
-  /* ---------- 题库动态加载 ---------- */
+  /* ---------- 题库动态加载：CDN + JSON + localStorage 缓存 ----------
+     优先级：localStorage → 本地 fetch .json → jsDelivr CDN → 兜底 script 注入 */
+
+  // 基础 URL
+  var LOCAL_BASE = 'assets/js/questions';
+  var CDN_BASE   = 'https://cdn.jsdelivr.net/gh/gdshksh/Music@main/assets/js/questions';
+  var CACHE_TTL  = 7 * 24 * 60 * 60 * 1000;  // 7 天过期
+
+  // 新 .json 文件名
   var QUESTION_FILES = {
-    0: 'assets/js/questions/ear.js',
-    1: 'assets/js/questions/ch01.js',
-    2: 'assets/js/questions/ch02.js',
-    3: 'assets/js/questions/ch03.js',
-    4: 'assets/js/questions/ch04.js',
-    5: 'assets/js/questions/ch05.js',
-    6: 'assets/js/questions/ch06.js',
-    7: 'assets/js/questions/ch07.js',
-    8: 'assets/js/questions/ch08.js',
-    9: 'assets/js/questions/ch09.js',
+    0:  'ear.json',
+    1:  'ch01.json',  2:  'ch02.json',  3:  'ch03.json',
+    4:  'ch04.json',  5:  'ch05.json',  6:  'ch06.json',
+    7:  'ch07.json',  8:  'ch08.json',  9:  'ch09.json',
+    10: 'build.json'
+  };
+  // 旧 .js 路径（fetch 失败时兜底）
+  var FALLBACK_FILES = {
+    0:  'assets/js/questions/ear.js',
+    1:  'assets/js/questions/ch01.js',  2:  'assets/js/questions/ch02.js',  3:  'assets/js/questions/ch03.js',
+    4:  'assets/js/questions/ch04.js',  5:  'assets/js/questions/ch05.js',  6:  'assets/js/questions/ch06.js',
+    7:  'assets/js/questions/ch07.js',  8:  'assets/js/questions/ch08.js',  9:  'assets/js/questions/ch09.js',
     10: 'assets/js/questions/build.js'
   };
   var WINDOW_KEYS = {
@@ -35,18 +45,87 @@
   };
   var LOADED = {};  // chapter -> Promise<array>
 
-  function loadChapter(chapter) {
-    if (LOADED[chapter]) return LOADED[chapter];
-    LOADED[chapter] = new Promise(function (resolve, reject) {
+  /** localStorage 缓存封装 */
+  function cacheGet(chapter) {
+    try {
+      var raw = localStorage.getItem('qbank_' + chapter);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.data)) return null;
+      if (Date.now() - obj.ts > CACHE_TTL) return null;   // 过期
+      return obj.data;
+    } catch (e) { return null; }
+  }
+  function cacheSet(chapter, data) {
+    try {
+      localStorage.setItem('qbank_' + chapter, JSON.stringify({ ts: Date.now(), data: data }));
+    } catch (e) {}
+  }
+
+  /** 兜底：旧 script 注入方式 */
+  function loadByScript(chapter) {
+    return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = QUESTION_FILES[chapter];
+      s.src = FALLBACK_FILES[chapter];
       s.onload = function () {
         var arr = window[WINDOW_KEYS[chapter]];
         resolve(Array.isArray(arr) ? arr : []);
       };
-      s.onerror = function () { reject(new Error('Failed to load Ch' + chapter)); };
+      s.onerror = function () { reject(new Error('script fallback failed Ch' + chapter)); };
       document.head.appendChild(s);
     });
+  }
+
+  /**
+   * 核心加载逻辑：
+   *   1) localStorage → 0ms 命中
+   *   2) 本地 fetch .json  vs  jsDelivr CDN  → race，谁先回来用谁
+   *   3) 全败 → 回退 script 注入 .js
+   */
+  async function fetchJSONWithFallback(chapter) {
+    // (1) localStorage 优先
+    var cached = cacheGet(chapter);
+    if (cached) return cached;
+
+    // (2) 本地 + CDN 并行 race
+    var localUrl = LOCAL_BASE + '/' + QUESTION_FILES[chapter];
+    var cdnUrl   = CDN_BASE   + '/' + QUESTION_FILES[chapter] + '?v=' + Date.now();
+
+    var tryFetch = function (url, timeout) {
+      return Promise.race([
+        fetch(url, { cache: 'force-cache' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          }),
+        new Promise(function (_, rej) {
+          setTimeout(function () { rej(new Error('timeout ' + timeout + 'ms')); }, timeout);
+        })
+      ]);
+    };
+
+    try {
+      var arr = await Promise.race([
+        tryFetch(localUrl, 2500),
+        tryFetch(cdnUrl,   2500)
+      ]);
+      if (Array.isArray(arr) && arr.length > 0) {
+        cacheSet(chapter, arr);
+        return arr;
+      }
+      throw new Error('empty array');
+    } catch (e) {
+      // (3) 兜底
+      console.warn('[review] fetch JSON failed, falling back to script:', e.message);
+      var arr2 = await loadByScript(chapter);
+      if (Array.isArray(arr2) && arr2.length > 0) { cacheSet(chapter, arr2); return arr2; }
+      return [];
+    }
+  }
+
+  function loadChapter(chapter) {
+    if (LOADED[chapter]) return LOADED[chapter];
+    LOADED[chapter] = fetchJSONWithFallback(chapter);
     return LOADED[chapter];
   }
 
