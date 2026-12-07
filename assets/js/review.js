@@ -206,8 +206,8 @@
       }
       state.questions = filterQuestions(state.allQuestions);
 
-      // Ch0B 构写练习：从题库里随机抽 20 题
-      if (state.chapter === 10 && state.questions.length > 20) {
+      // 所有模块统一抽 20 题（如果题库够大）
+      if (state.questions.length > 20) {
         state.questions = shuffle(state.questions).slice(0, 20);
       }
 
@@ -454,17 +454,15 @@
     updateStats();
     renderQuestion();
 
-    // Ch0B 构写练习：答完最后一题显示结束页
-    if (state.chapter === 10 &&
-        state.currentIdx >= state.questions.length - 1 &&
-        !state.finished) {
+    // 所有模块：答完最后一题显示结束页
+    if (state.currentIdx >= state.questions.length - 1 && !state.finished) {
       state.finished = true;
-      setTimeout(renderFinishPage, 600);  // 让用户看到最后一题的判分
+      setTimeout(renderFinishPage, 600);
     }
   }
 
   /* ---------- 结束页：正确率 + 鼓励/嘲讽 ---------- */
-  var ENCOURAGE = [
+  var ENCOURAGE_CN = [
     { min: 95, msg: "天才！斯波索宾附体？", emoji: "🏆" },
     { min: 80, msg: "非常棒！音程和弦概念已经刻进 DNA 了", emoji: "🌟" },
     { min: 65, msg: "不错，继续巩固转位和七和弦会更稳", emoji: "💪" },
@@ -472,29 +470,44 @@
     { min: 30, msg: "还需要多练——根音都找错怎么行？", emoji: "🤔" },
     { min: 0,  msg: "……确定你看了第一章？建议从头再来", emoji: "💀" }
   ];
+  var ENCOURAGE_EN = [
+    { min: 95, msg: "Genius! Spivakovsky himself would envy you.", emoji: "🏆" },
+    { min: 80, msg: "Excellent! Harmony concepts are etched into your DNA.", emoji: "🌟" },
+    { min: 65, msg: "Good work — drill inversions and seventh chords to level up.", emoji: "💪" },
+    { min: 50, msg: "Passing grade. But don't get cocky, inversions await.", emoji: "📖" },
+    { min: 30, msg: "More practice needed — you're missing roots?", emoji: "🤔" },
+    { min: 0,  msg: "…did you even read Chapter 1? Start over.", emoji: "💀" }
+  ];
   function renderFinishPage() {
     var total = state.questions.length;
     var correctCount = 0;
     for (var qid in state.done) { if (state.done[qid].correct) correctCount++; }
     var pct = total === 0 ? 0 : Math.round(correctCount / total * 100);
 
-    var level = ENCOURAGE[ENCOURAGE.length - 1];
-    for (var i = 0; i < ENCOURAGE.length; i++) { if (pct >= ENCOURAGE[i].min) { level = ENCOURAGE[i]; break; } }
+    var lang = (document.documentElement && document.documentElement.lang === 'en') ? 'en' : 'cn';
+    var bank = lang === 'en' ? ENCOURAGE_EN : ENCOURAGE_CN;
+    var level = bank[bank.length - 1];
+    for (var i = 0; i < bank.length; i++) { if (pct >= bank[i].min) { level = bank[i]; break; } }
+
+    var tTitle = lang === 'en' ? 'Session complete!' : '练习完成！';
+    var tDetail = (lang === 'en' ? '{c} / {t} correct' : '{c} / {t} 正确').replace('{c}', correctCount).replace('{t}', total);
+    var tRetry = lang === 'en' ? 'Draw 20 more' : '再抽 20 题';
+    var tBack = lang === 'en' ? 'Back to practice' : '返回练习';
 
     var container = cardContainer;
     if (!container) return;
     container.innerHTML =
       '<div class="rev-finish">' +
         '<div class="rev-finish__emoji">' + level.emoji + '</div>' +
-        '<h2 class="rev-finish__title">练习完成！</h2>' +
+        '<h2 class="rev-finish__title">' + tTitle + '</h2>' +
         '<div class="rev-finish__score">' +
           '<span class="rev-finish__pct">' + pct + '%</span>' +
-          '<span class="rev-finish__detail">' + correctCount + ' / ' + total + ' 正确</span>' +
+          '<span class="rev-finish__detail">' + esc(tDetail) + '</span>' +
         '</div>' +
         '<p class="rev-finish__msg">' + esc(level.msg) + '</p>' +
         '<div class="rev-finish__actions">' +
-          '<button class="rev-btn rev-btn--primary" id="revRetryBtn">再抽 20 题</button>' +
-          '<button class="rev-btn" id="revBackBtn">返回练习</button>' +
+          '<button class="rev-btn rev-btn--primary" id="revRetryBtn">' + tRetry + '</button>' +
+          '<button class="rev-btn" id="revBackBtn">' + tBack + '</button>' +
         '</div>' +
       '</div>';
 
@@ -502,8 +515,13 @@
     if (retry) retry.addEventListener('click', function () {
       state.finished = false;
       state.currentIdx = 0;
-      state.questions = shuffle(state.questions).slice(0, 20);
-      // 清除这 20 题的 done 记录，让用户重头做
+      // 从当前章节全题库重新抽 20（先恢复全量再 shuffle）
+      var chapterQs = state.allQuestions.filter(function (q) { return q.chapter === state.chapter; });
+      if (chapterQs.length > 20) {
+        state.questions = shuffle(chapterQs).slice(0, 20);
+      } else {
+        state.questions = chapterQs;
+      }
       state.questions.forEach(function (q) { delete state.done[q.id]; });
       setJSON(LS.done, state.done);
       renderQuestion();
@@ -683,6 +701,25 @@
 
       // 事件：开始按钮
       if (startBtn) startBtn.addEventListener('click', loadQuestions);
+
+      // 事件：三模块入口卡片（直接跳转+自动开始）
+      document.querySelectorAll('.rev-entry-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var ch = parseInt(card.getAttribute('data-chapter'), 10);
+          if (isNaN(ch)) return;
+          // 设置 source="chapter"，选章节
+          document.querySelector('input[name="revSource"][value="chapter"]').checked = true;
+          var sel = document.getElementById('revChapterSelect');
+          if (sel) { sel.value = String(ch); }
+          // 自动加载
+          loadQuestions();
+          // 滚动到题目
+          setTimeout(function () {
+            var card = document.getElementById('revSingle');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        });
+      });
 
       // 事件：翻页
       if (prevBtn) prevBtn.addEventListener('click', function () { HN_Review.prev(); });
