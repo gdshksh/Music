@@ -642,54 +642,78 @@
      全局：键盘 ESC 停止所有音
      ================================================================ */
   /* ================================================================
-     全屏放大模式：所有含钢琴的 .lab-panel 加按钮
+     全屏放大模式 v3：URL 跳转 + body.fullscreen-mode
+     - 按钮点击 → 跳转 lab.html?panel=XXX&fullscreen=1
+     - 页面加载时读 URL → 进入全屏模式（隐藏其他章节/导航，手机锁横屏）
+     - 退出按钮/ESC → 跳转回 lab.html
      ================================================================ */
   (function () {
-    var SVG_EXPAND = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"/></svg>';
-    var SVG_CLOSE  = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M4 4l12 12M16 4L4 16"/></svg>';
+    // panel id 映射（lab-triad → .chapter#triad, lab-satb → .chapter#satb-writer, ...）
+    var PANEL_TO_CHAPTER = {
+      'lab-triad': '#triad',
+      'lab-satb': '#satb-writer',
+      'lab-secondary': '#secondary-dom-builder',
+      'lab-circle': '#function-circle',
+      'lab-dim7': '#dim7-reinterpret',
+      'lab-cadence': '#cadence-recog'
+    };
 
-    function enterFs(panel, btn) {
-      panel.classList.add('is-fullscreen');
-      btn.innerHTML = SVG_CLOSE;
-      document.body.style.overflow = 'hidden';
-      if (screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock('landscape').catch(function () {});
-      }
-    }
-    function exitFs(panel, btn) {
-      panel.classList.remove('is-fullscreen');
-      btn.innerHTML = SVG_EXPAND;
-      document.body.style.overflow = '';
-      if (screen.orientation && screen.orientation.unlock) {
-        try { screen.orientation.unlock(); } catch(e) {}
-      }
-    }
+    // —— 初始化：读 URL query → 进入全屏模式 ——
+    var params = new URLSearchParams(window.location.search);
+    var wantFs = params.get('fullscreen') === '1';
+    var panelId = params.get('panel');
 
-    document.querySelectorAll('.lab-panel').forEach(function (panel) {
-      if (!panel.querySelector('.piano')) return;
-      var btn = document.createElement('button');
-      btn.className = 'lab-fs-btn';
-      btn.type = 'button';
-      btn.innerHTML = SVG_EXPAND;
-      btn.setAttribute('aria-label', '全屏放大');
-      btn.title = '全屏放大';
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (panel.classList.contains('is-fullscreen')) exitFs(panel, btn);
-        else enterFs(panel, btn);
-      });
-      panel.appendChild(btn);
-    });
-
-    // ESC 退出
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.lab-panel.is-fullscreen').forEach(function (p) {
-          var b = p.querySelector('.lab-fs-btn');
-          exitFs(p, b);
+    if (wantFs && panelId && PANEL_TO_CHAPTER[panelId]) {
+      var chapterSel = PANEL_TO_CHAPTER[panelId];
+      var targetCh = document.querySelector(chapterSel);
+      if (targetCh) {
+        targetCh.classList.add('fs-target');
+        document.body.classList.add('fullscreen-mode');
+        // 手机锁横屏
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(function () {});
+        }
+        // 加退出按钮
+        var exitBtn = document.createElement('button');
+        exitBtn.className = 'fs-exit-btn';
+        exitBtn.type = 'button';
+        exitBtn.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M14 10H3M7 6L3 10l4 4"/></svg> 退出全屏';
+        exitBtn.addEventListener('click', function () {
+          window.location.href = 'lab.html';
+        });
+        document.body.appendChild(exitBtn);
+        // ESC 也退出
+        document.addEventListener('keydown', function fsEsc(e) {
+          if (e.key === 'Escape') {
+            window.location.href = 'lab.html';
+          }
         });
       }
-    });
+    }
+
+    // —— 给所有含钢琴的 .lab-panel 加放大按钮（非全屏模式下才显示） ——
+    if (!wantFs) {
+      var SVG_EXPAND = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"/></svg>';
+
+      document.querySelectorAll('.lab-panel').forEach(function (panel) {
+        if (!panel.querySelector('.piano')) return;
+        // 找到这个 panel 所在的 .lab 的 id（即 lab-triad 等）
+        var labEl = panel.closest('.lab');
+        if (!labEl || !labEl.id) return;
+
+        var btn = document.createElement('button');
+        btn.className = 'lab-fs-btn';
+        btn.type = 'button';
+        btn.innerHTML = SVG_EXPAND;
+        btn.setAttribute('aria-label', '全屏放大');
+        btn.title = '全屏放大';
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          window.location.href = 'lab.html?panel=' + labEl.id + '&fullscreen=1';
+        });
+        panel.appendChild(btn);
+      });
+    }
   })();
 
   document.addEventListener('keydown', function (e) {
