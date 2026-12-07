@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>基本和弦 · Chapter 01 | 和声笔记</title>
 <meta name="description" content="第一章：音程的度量、五种性质、完整音程表、四种三和弦、五种七和弦、转位与和弦外音初步。">
-<link rel="stylesheet" href="assets/css/style.css?v=20261209">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 
@@ -228,6 +228,31 @@
         </aside>
       </section>
 
+      <!-- 术语速查：根音、冠音、三音、五音、七音 -->
+      <aside class="callout callout--warm reveal">
+        <span class="callout__tag">术语速查</span>
+        <h4>和弦里每个音叫什么？<span class="en-sub">Anatomy of a Chord</span></h4>
+        <p>
+          以 <b>Cmaj7</b>（C-E-G-B）为例：
+        </p>
+        <table class="spec" style="margin:10px 0 4px">
+          <thead>
+            <tr><th>名称</th><th>英文</th><th>定义</th><th>Cmaj7 中的音</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>根音</b></td><td class="mono">Root</td><td>和弦的"主心骨"——决定和弦叫什么名字的那个音，从它往上叠三度</td><td class="mono">C</td></tr>
+            <tr><td><b>冠音</b></td><td class="mono">Soprano</td><td>和弦里"位置最高"的那个音，四部和声里通常写在 Soprano 声部</td><td class="mono">B（在 Cmaj7 里）</td></tr>
+            <tr><td><b>三音</b></td><td class="mono">Third</td><td>根音上方三度叠置的第一个音——决定和弦是"大"还是"小"的关键</td><td class="mono">E</td></tr>
+            <tr><td><b>五音</b></td><td class="mono">Fifth</td><td>根音上方三度叠置的第二个音——三和弦的"最后一块砖"，稳定感主要来自它</td><td class="mono">G</td></tr>
+            <tr><td><b>七音</b></td><td class="mono">Seventh</td><td>五音上方再加一个三度——有七音的和弦就叫"七和弦"，它带来张力和色彩</td><td class="mono">B♭ 或 B</td></tr>
+          </tbody>
+        </table>
+        <p class="dim" style="margin-top:6px">
+          <b>一句话记住：</b>根音决定"和弦是谁"，三音决定"大小"，七音决定"带不带劲"，冠音决定"最上面那个音"。<br>
+          所以 C 大三和弦 = <b>C（根音）-E（三音，大）-G（五音）</b>；Cm7 = <b>C（根音）-E♭（三音，小）-G（五音）-B♭（七音，小）</b>。
+        </p>
+      </aside>
+
       <!-- 04 四种三和弦 -->
       <section class="chapter" id="triads">
         <header class="chapter__head reveal">
@@ -265,6 +290,11 @@
           <button class="chord-chip" type="button" data-chord="C:min" data-mode="block">Cm 小三</button>
           <button class="chord-chip" type="button" data-chord="C:dim" data-mode="block">Cdim 减三</button>
           <button class="chord-chip" type="button" data-chord="C:aug" data-mode="block">Caug 增三</button>
+          <span class="listen-block__label" style="margin-left:12px">换根音 · Different roots</span>
+          <button class="chord-chip" type="button" data-chord="D:maj" data-mode="block">D 大三</button>
+          <button class="chord-chip" type="button" data-chord="D:min" data-mode="block">Dm 小三</button>
+          <button class="chord-chip" type="button" data-chord="E:maj" data-mode="block">E 大三</button>
+          <button class="chord-chip" type="button" data-chord="E:min" data-mode="block">Em 小三</button>
         </div>
 
         <aside class="callout callout--tip reveal">
@@ -337,6 +367,11 @@
           <button class="chord-chip" type="button" data-chord="C:dom7" data-mode="block">C7 属七</button>
           <button class="chord-chip" type="button" data-chord="C:m7b5" data-mode="block">Cm7♭5 半减七</button>
           <button class="chord-chip" type="button" data-chord="C:dim7" data-mode="block">Cdim7 减七</button>
+          <span class="listen-block__label" style="margin-left:12px">换根音 · Different roots</span>
+          <button class="chord-chip" type="button" data-chord="D:dom7" data-mode="block">D7 属七</button>
+          <button class="chord-chip" type="button" data-chord="D:min7" data-mode="block">Dm7 小七</button>
+          <button class="chord-chip" type="button" data-chord="E:min7" data-mode="block">Em7 小七</button>
+          <button class="chord-chip" type="button" data-chord="E:dom7" data-mode="block">E7 属七</button>
         </div>
 
         <aside class="callout callout--tip reveal">
@@ -385,6 +420,11 @@
           <button class="chord-chip" type="button" data-chord="C:maj" data-inv="0" data-mode="block">C 原位</button>
           <button class="chord-chip" type="button" data-chord="C:maj" data-inv="1" data-mode="block">C/E 一转</button>
           <button class="chord-chip" type="button" data-chord="C:maj" data-inv="2" data-mode="block">C/G 二转</button>
+          <span class="listen-block__label" style="margin-left:12px">换根音 · Different roots</span>
+          <button class="chord-chip" type="button" data-chord="D:maj" data-inv="0" data-mode="block">D 原位</button>
+          <button class="chord-chip" type="button" data-chord="D:maj" data-inv="1" data-mode="block">D/F♯ 一转</button>
+          <button class="chord-chip" type="button" data-chord="E:min" data-inv="0" data-mode="block">Em 原位</button>
+          <button class="chord-chip" type="button" data-chord="E:min" data-inv="1" data-mode="block">Em/G 一转</button>
         </div>
 
         <aside class="callout callout--tip reveal">
@@ -473,9 +513,9 @@
   </div>
 </div>
 
-<script src="assets/js/theory.js?v=20261209"></script>
-<script src="assets/js/main.js?v=20261209"></script>
-<script src="assets/js/device-switch.js?v=20261209" defer=""></script>
+<script src="assets/js/theory.js?v=20261210"></script>
+<script src="assets/js/main.js?v=20261210"></script>
+<script src="assets/js/device-switch.js?v=20261210" defer=""></script>
 
 <nav class="hn-tabbar" role="navigation" aria-label="底部导航">
   <a class="hn-tabbar__item" href="index.html">
@@ -550,6 +590,6 @@
 })();
 </script>
 
-<script src="assets/js/i18n.js?v=20261209"></script>
+<script src="assets/js/i18n.js?v=20261210"></script>
 
-<script src="assets/js/i18n-body.js?v=20261209"></script></body></html>
+<script src="assets/js/i18n-body.js?v=20261210"></script></body></html>
