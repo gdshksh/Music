@@ -3504,34 +3504,14 @@ html[data-force-device="mobile"] .drawer.is-open { transform: translateX(0); }
   }
 
   .hn-tabbar__item.is-active {
-    color: var(--accent, #8d2b33);
+    color: #6b1c22;   /* 比默认 accent 更深一点 */
   }
   .hn-tabbar__item.is-active .tbi-ico {
     transform: translateY(-2px);
   }
-  /* 选中态的金色装饰点（从图标中心浮现）*/
-  .hn-tabbar__item.is-active .ico-gold {
-    opacity: 1 !important;
-    transform: scale(1);
-    transition: opacity 0.28s cubic-bezier(.2,.7,.2,1), transform 0.28s cubic-bezier(.2,.7,.2,1);
-  }
-  .ico-gold {
-    opacity: 0;
-    transform: scale(0.3);
-    transform-origin: center;
-    transition: opacity 0.22s ease, transform 0.22s ease;
-  }
-  /* 选中态下方指示器 —— 从 acent 小圆点改成金色 + 酒红双层 */
-  .hn-tabbar__item.is-active::after {
-    content: '';
-    position: absolute;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 2px);
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold-bright, #e4c78a);
-    box-shadow: 0 0 0 2px var(--accent, #8d2b33);
-  }
+  /* 金点 + 底部指示器全部隐藏（只用颜色加深区分 active） */
+  .ico-gold { display: none !important; }
+  .hn-tabbar__item.is-active::after { display: none; }
 
   .hn-tabbar__item:active { transform: scale(0.95); }
 
