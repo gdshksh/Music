@@ -118,18 +118,21 @@
     };
 
     // (2) 本地优先，超时 fallback CDN
-    try { return await tryFetch(localUrl, 2500, 'local'); } catch (e1) {
+    var arr;
+    try { arr = await tryFetch(localUrl, 2500, 'local'); } catch (e1) {
       // (3) CDN
-      try { return await tryFetch(cdnUrl, 4000, 'cdn'); } catch (e2) {
+      try { arr = await tryFetch(cdnUrl, 4000, 'cdn'); } catch (e2) {
         // (4) 兜底 script 注入
         console.warn('[review] fetch JSON failed (' + e1.message + ' / ' + e2.message + '), falling back to script');
         try {
           var arr2 = await loadByScript(chapter);
           if (Array.isArray(arr2) && arr2.length > 0) { cacheSet(chapter, arr2); return arr2; }
         } catch (e3) { console.warn('[review] script fallback failed:', e3.message); }
+        return [];
       }
     }
-    return [];
+    if (Array.isArray(arr) && arr.length > 0) cacheSet(chapter, arr);
+    return arr;
   }
 
   function loadChapter(chapter) {
