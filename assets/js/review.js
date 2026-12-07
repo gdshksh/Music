@@ -392,8 +392,14 @@
       var expected = String(q.answer);
       var parts = expected.split('|').map(function (s) { return s.trim().toLowerCase(); });
       var userLower = userAns.trim().toLowerCase();
-      // 规范化：把所有非字母/数字/升降号字符都当成分隔符
-      function norm(s) { return s.replace(/[\s\-\|,，、\.。·\/\\;:：；]/g, ''); }
+      // 规范化：统一升降号写法 + 忽略分隔符差异
+      function norm(s) {
+        return s
+          .replace(/♯/g, '#').replace(/＃/g, '#')
+          .replace(/♭/g, 'b').replace(/ｂ/g, 'b')
+          .replace(/𝄪/g, 'x')
+          .replace(/[\s\-\|,，、\.。·\/\\;:：；]/g, '');
+      }
       for (var i = 0; i < parts.length; i++) {
         if (userLower === parts[i]) return true;
         if (norm(userLower) === norm(parts[i])) return true;
