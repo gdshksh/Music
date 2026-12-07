@@ -863,6 +863,42 @@ table.spec .dim { color: var(--muted); font-size: 12.5px; }
 }
 .lab__body { padding: 24px 26px 28px; }
 
+/* ============================================================
+   通用 .ico 图标（emoji 替换后的 line-art SVG）
+   —— 统一大小、垂直居中、颜色继承父元素
+   ============================================================ */
+.ico {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.12em;   /* 让 SVG 和文字基线对齐 */
+  margin-right: 0.3em;       /* 图标和文字之间留空 */
+  flex-shrink: 0;
+  color: inherit;            /* 继承父级 color，方便换色 */
+  fill: none;
+  transition: transform 0.15s ease;
+}
+.ico:last-child { margin-right: 0; }
+.ico:hover { transform: scale(1.08); }
+
+/* 内联段落里的 .ico 稍小一点，太大会抢文字风头 */
+.prose .ico, .chapter__lead .ico { width: 0.95em; height: 0.95em; margin-right: 0.25em; }
+
+/* callout 里的 .ico —— 加大一点，吸引注意 */
+.callout .ico { width: 1.2em; height: 1.2em; }
+.callout .ico-warn  { color: #b46a1f; }   /* 警告橙色 */
+.callout .ico-check { color: #4a7c4a; }   /* 成功绿色 */
+.callout .ico { color: var(--accent, #8d2b33); }
+
+/* 按钮里的 .ico —— 保持居中 */
+.btn .ico, button .ico { margin-right: 0.3em; vertical-align: -0.08em; }
+
+/* 深色/暗色主题下（如果有的话） */
+@media (prefers-color-scheme: dark) {
+  .ico-warn  { color: #e8a44a; }
+  .ico-check { color: #7fbf7f; }
+}
+
 .lab-panel {
   border: 1px solid var(--rule);
   background: var(--card);
