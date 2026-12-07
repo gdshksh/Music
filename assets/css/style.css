@@ -4933,3 +4933,100 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
 .rev-config-card .rev-mode-tabs {
   margin: 0;
 }
+
+/* ===== 结束页 ===== */
+.rev-finish {
+  text-align: center;
+  padding: 48px 32px;
+}
+.rev-finish__emoji { font-size: 64px; line-height: 1; margin-bottom: 12px; }
+.rev-finish__title {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+.rev-finish__score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.rev-finish__pct {
+  font-family: var(--display);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.rev-finish__detail {
+  font-size: 14px;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+.rev-finish__msg {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  margin: 0 0 28px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.rev-finish__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.rev-btn {
+  padding: 10px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.rev-btn:hover { border-color: var(--accent); color: var(--accent); }
+.rev-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.rev-btn--primary:hover {
+  background: #6b1c22;
+  border-color: #6b1c22;
+  color: #fff;
+}
+
+/* ===== fill 题型：输入框 + 播放按钮 ===== */
+.rev-input {
+  margin-top: 12px;
+}
+.rev-input input,
+.rev-input textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--card);
+  box-sizing: border-box;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.rev-input input:focus,
+.rev-input textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(141, 43, 51, 0.12);
+}
+
+/* ===== 章节下拉：加 Ch0B 构写练习 ===== */

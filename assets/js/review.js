@@ -23,13 +23,15 @@
     6: 'assets/js/questions/ch06.js',
     7: 'assets/js/questions/ch07.js',
     8: 'assets/js/questions/ch08.js',
-    9: 'assets/js/questions/ch09.js'
+    9: 'assets/js/questions/ch09.js',
+    10: 'assets/js/questions/build.js'
   };
   var WINDOW_KEYS = {
     0: 'QUESTIONS_EAR',
     1: 'QUESTIONS_01', 2: 'QUESTIONS_02', 3: 'QUESTIONS_03',
     4: 'QUESTIONS_04', 5: 'QUESTIONS_05', 6: 'QUESTIONS_06',
-    7: 'QUESTIONS_07', 8: 'QUESTIONS_08', 9: 'QUESTIONS_09'
+    7: 'QUESTIONS_07', 8: 'QUESTIONS_08', 9: 'QUESTIONS_09',
+    10: 'QUESTIONS_BUILD'
   };
   var LOADED = {};  // chapter -> Promise<array>
 
@@ -50,7 +52,7 @@
 
   function getAllChapters() {
     var promises = [];
-    for (var i = 0; i <= 9; i++) promises.push(loadChapter(i));
+    for (var i = 0; i <= 10; i++) promises.push(loadChapter(i));
     return Promise.all(promises).then(function (results) {
       var all = [];
       for (var i = 0; i < results.length; i++) all = all.concat(results[i] || []);
@@ -195,21 +197,25 @@
     }
 
     promise.then(function (qs) {
-      // 更新 allQuestions（如果只加载了一章，需要合并到 allQuestions）
       if (needAll) {
         state.allQuestions = qs;
       } else {
-        // 章节模式：把当前章节的数据合并进 allQuestions（避免 findQ 找不到）
         var keys = {};
         state.allQuestions.forEach(function (q) { keys[q.id] = true; });
         qs.forEach(function (q) { if (!keys[q.id]) state.allQuestions.push(q); });
       }
       state.questions = filterQuestions(state.allQuestions);
+
+      // Ch0B 构写练习：从题库里随机抽 20 题
+      if (state.chapter === 10 && state.questions.length > 20) {
+        state.questions = shuffle(state.questions).slice(0, 20);
+      }
+
       state.currentIdx = 0;
+      state.finished = false;   // 重置结束页标志
       hideLoading();
       updateStats();
       renderQuestion();
-      // 加载成功后隐藏开始按钮
       var sb = document.getElementById('revStartBtn');
       if (sb) sb.classList.add('is-hidden');
     }).catch(function (err) {
@@ -386,9 +392,11 @@
       var expected = String(q.answer);
       var parts = expected.split('|').map(function (s) { return s.trim().toLowerCase(); });
       var userLower = userAns.trim().toLowerCase();
+      // 规范化：把所有非字母/数字/升降号字符都当成分隔符
+      function norm(s) { return s.replace(/[\s\-\|,，、\.。·\/\\;:：；]/g, ''); }
       for (var i = 0; i < parts.length; i++) {
         if (userLower === parts[i]) return true;
-        if (userLower.replace(/\s/g, '') === parts[i].replace(/\s/g, '')) return true;
+        if (norm(userLower) === norm(parts[i])) return true;
       }
       return false;
     }
@@ -439,6 +447,69 @@
     }
     updateStats();
     renderQuestion();
+
+    // Ch0B 构写练习：答完最后一题显示结束页
+    if (state.chapter === 10 &&
+        state.currentIdx >= state.questions.length - 1 &&
+        !state.finished) {
+      state.finished = true;
+      setTimeout(renderFinishPage, 600);  // 让用户看到最后一题的判分
+    }
+  }
+
+  /* ---------- 结束页：正确率 + 鼓励/嘲讽 ---------- */
+  var ENCOURAGE = [
+    { min: 95, msg: "天才！斯波索宾附体？", emoji: "🏆" },
+    { min: 80, msg: "非常棒！音程和弦概念已经刻进 DNA 了", emoji: "🌟" },
+    { min: 65, msg: "不错，继续巩固转位和七和弦会更稳", emoji: "💪" },
+    { min: 50, msg: "及格了。但别骄傲，转位题还在等你", emoji: "📖" },
+    { min: 30, msg: "还需要多练——根音都找错怎么行？", emoji: "🤔" },
+    { min: 0,  msg: "……确定你看了第一章？建议从头再来", emoji: "💀" }
+  ];
+  function renderFinishPage() {
+    var total = state.questions.length;
+    var correctCount = 0;
+    for (var qid in state.done) { if (state.done[qid].correct) correctCount++; }
+    var pct = total === 0 ? 0 : Math.round(correctCount / total * 100);
+
+    var level = ENCOURAGE[ENCOURAGE.length - 1];
+    for (var i = 0; i < ENCOURAGE.length; i++) { if (pct >= ENCOURAGE[i].min) { level = ENCOURAGE[i]; break; } }
+
+    var container = cardContainer;
+    if (!container) return;
+    container.innerHTML =
+      '<div class="rev-finish">' +
+        '<div class="rev-finish__emoji">' + level.emoji + '</div>' +
+        '<h2 class="rev-finish__title">练习完成！</h2>' +
+        '<div class="rev-finish__score">' +
+          '<span class="rev-finish__pct">' + pct + '%</span>' +
+          '<span class="rev-finish__detail">' + correctCount + ' / ' + total + ' 正确</span>' +
+        '</div>' +
+        '<p class="rev-finish__msg">' + esc(level.msg) + '</p>' +
+        '<div class="rev-finish__actions">' +
+          '<button class="rev-btn rev-btn--primary" id="revRetryBtn">再抽 20 题</button>' +
+          '<button class="rev-btn" id="revBackBtn">返回练习</button>' +
+        '</div>' +
+      '</div>';
+
+    var retry = container.querySelector('#revRetryBtn');
+    if (retry) retry.addEventListener('click', function () {
+      state.finished = false;
+      state.currentIdx = 0;
+      state.questions = shuffle(state.questions).slice(0, 20);
+      // 清除这 20 题的 done 记录，让用户重头做
+      state.questions.forEach(function (q) { delete state.done[q.id]; });
+      setJSON(LS.done, state.done);
+      renderQuestion();
+      updatePager();
+    });
+    var back = container.querySelector('#revBackBtn');
+    if (back) back.addEventListener('click', function () {
+      state.finished = false;
+      state.currentIdx = 0;
+      renderQuestion();
+      updatePager();
+    });
   }
 
   /* ---------- 收藏 ---------- */
