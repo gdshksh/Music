@@ -39,19 +39,30 @@
   }
 
   /* ================================================================
-     实验 01 · 音程听辨（#lab-interval）
+     实验 01 · 音程听辨（#lab-interval）—— 加钢琴 + 手机全屏
      ================================================================ */
   (function () {
     var el = document.getElementById('lab-interval');
     if (!el) return;
-    var state = { score: 0, total: 0, lastInterval: null };
+    var state = { score: 0, total: 0, lastInterval: null, pianoApi: null };
     var btnPlay = qs(el, '.play-btn');
     var badge = qs(el, '.value-badge');
     var opts = qsa(el, '.ear-options > button');
     var INTERVALS = ['m2', 'M2', 'm3', 'M3', 'P4', 'TT', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'];
 
+    // —— 加钢琴（如果 lab.html 里没有）——
+    var pianoEl = qs(el, '.piano');
+    if (!pianoEl) {
+      // 动态插在 ear-options 之前
+      var panel = qs(el, '.lab-panel') || el;
+      pianoEl = document.createElement('div');
+      pianoEl.className = 'piano';
+      // 缩小点：音程听辨只需要 1 个八度
+      panel.insertBefore(pianoEl, qs(el, '.ear-options') || panel.firstChild);
+    }
+    state.pianoApi = HT.createPiano(pianoEl, { start: 60, octaves: 1 });  // C4 → B4 一个八度
+
     function updateBadge() {
-      // 不操作 data-i18n 元素，用自定义文本
       if (badge && !badge.hasAttribute('data-i18n')) {
         badge.textContent = '得分：' + state.score + ' / ' + state.total;
       }
@@ -63,6 +74,16 @@
       if (panel) toast(panel, '请听 → 然后选答案');
       HT.unlock();
       var info = HT.playInterval(state.lastInterval, { root: 'C', octave: 4, mode: 'melodic', gap: 0.28 });
+
+      // 钢琴上高亮：根音 C(60) + 音程顶音
+      if (state.pianoApi) {
+        var rootMidi = 60;  // C4
+        // 查表：冠音 midi = root + semitone_distance
+        var SEMIS = { m2: 1, M2: 2, m3: 3, M3: 4, P4: 5, TT: 6, P5: 7, m6: 8, M6: 9, m7: 10, M7: 11, P8: 12 };
+        var topMidi = rootMidi + (SEMIS[state.lastInterval] || 7);
+        state.pianoApi.setHighlight([rootMidi, topMidi]);
+      }
+
       armRemove(btnPlay, info.duration * 1000);
     }
 
@@ -82,7 +103,6 @@
         } else {
           b.classList.add('is-wrong');
           setTimeout(function () { b.classList.remove('is-wrong'); }, 600);
-          // 同时高亮正确答案
           opts.forEach(function (o, j) {
             if (INTERVALS[j] === state.lastInterval) {
               o.classList.add('is-correct');
@@ -91,7 +111,6 @@
           });
         }
         updateBadge();
-        // 连续训练：自动播新题
         setTimeout(function () { pick(); }, 900);
       });
     });
@@ -626,6 +645,54 @@
   /* ================================================================
      全局：键盘 ESC 停止所有音
      ================================================================ */
+  /* ================================================================
+     手机全屏横屏模式：所有 .lab-panel 自动加按钮
+     ================================================================ */
+  (function () {
+    if (window.matchMedia && !window.matchMedia('(max-width: 900px)').matches) return;  // 只在移动设备加
+
+    var panels = document.querySelectorAll('.lab-panel');
+    panels.forEach(function (panel) {
+      // 跳过没钢琴的面板（四部和声等）——这些全屏没意义
+      if (!panel.querySelector('.piano')) return;
+
+      var btn = document.createElement('button');
+      btn.className = 'lab-fs-btn';
+      btn.type = 'button';
+      btn.innerHTML = '⛶';
+      btn.setAttribute('aria-label', '全屏横屏');
+      btn.title = '全屏横屏';
+
+      btn.addEventListener('click', function () {
+        var isFs = panel.classList.toggle('is-fullscreen');
+        btn.textContent = isFs ? '✕' : '⛶';
+        if (isFs) {
+          // 尝试锁方向（iOS 需要用户手势内）
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(function () { /* 静默 */ });
+          }
+        } else {
+          if (screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch(e) {}
+          }
+        }
+      });
+
+      panel.appendChild(btn);
+    });
+
+    // ESC 退出全屏
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.lab-panel.is-fullscreen').forEach(function (p) {
+          p.classList.remove('is-fullscreen');
+          var b = p.querySelector('.lab-fs-btn');
+          if (b) b.textContent = '⛶';
+        });
+      }
+    });
+  })();
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') HT.stopAll();
   });

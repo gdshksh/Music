@@ -784,10 +784,11 @@
     function flash(midi) {
       var k = keyEls[midi];
       if (!k) return;
-      k.classList.add('is-on');
+      // flash 用独立类 .flash-on，不会冲掉 setHighlight 设置的永久 .is-on
+      k.classList.add('flash-on');
       global.clearTimeout(flashTimers[midi]);
       flashTimers[midi] = global.setTimeout(function () {
-        k.classList.remove('is-on');
+        k.classList.remove('flash-on');
       }, 420);
     }
 
