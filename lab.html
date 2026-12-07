@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>交互实验中心 | 和声笔记</title>
 <meta name="description" content="8 个可操作的和声实验：音程听辨、和弦构造、四部和声写作、副属构建、罗马数字分析、功能圈可视化、减七等音重解、终止式识别。">
-<link rel="stylesheet" href="assets/css/style.css?v=20261220">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 
@@ -53,39 +53,62 @@
     </p>
   </section>
 
-  <!-- 实验 01 音程听辨 -->
-  <section class="chapter" id="interval">
+  <!-- 实验 01 和弦构造器（含音程听辨） -->
+  <section class="chapter" id="triad">
     <header class="chapter__head reveal">
       <span class="chapter__num">01</span>
-      <p class="chapter__kicker" data-i18n="lab.ch0.kicker">Interval Ear Trainer</p>
-      <h2 data-i18n="lab.ch0.title">音程听辨器</h2>
-      <p class="chapter__lead" data-i18n="lab.p.4">
-        听一个随机音程，选它的名称和性质。训练你的耳朵，让音程不再是纸上的数字。
+      <p class="chapter__kicker" data-i18n="lab.ch1.kicker">Chord Builder + Interval Ear</p>
+      <h2 data-i18n="lab.ch1.title">和弦构造器 · 音程听辨</h2>
+      <p class="chapter__lead">
+        上半部分构造和弦，下半部分听音程。钢琴一个，两个功能共用。
       </p>
     </header>
 
     <div class="prose reveal">
-      <p data-i18n="lab.p.5">
-        这个实验会随机播放八度内 14 种音程中的一种，
-        你需要从选项中选出正确的音程名称。建议每天做 5-10 分钟，
-        比起一次听二十个，短而频繁的效果好得多。
+      <p>
+        选根音 + 性质 → 钢琴上立刻高亮 + 整和弦/分解试听。
+        下方音程听辨：点 ▶ 随机播放 → 选名称 → 自动播放下一题。
+        两个实验共用同一个钢琴——你构造和弦时用它的音，听辨时它高亮根音和冠音。
       </p>
     </div>
 
-    <div class="lab reveal" id="lab-interval">
+    <div class="lab reveal" id="lab-triad">
       <header class="lab__head">
         <div>
-          <h3 data-i18n="lab.ch0.head.h3">实验 01 · 音程听辨器</h3>
-          <p data-i18n="lab.ch0.head.p">按钮组 + 随机播放 + 选答案 + 计分</p>
+          <h3>实验 01 · 和弦构造器 + 音程听辨</h3>
+          <p>钢琴点击 + 和弦显示 + 音程听辨计分</p>
         </div>
-        <span class="lab__tag" data-i18n="lab.ch0.tag">Interactive · 听力</span>
+        <span class="lab__tag">Interactive · 构造 + 听力</span>
       </header>
       <div class="lab__body">
         <div class="lab-panel">
-          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
+          <!-- 上半：和弦构造 -->
+          <p class="lab-panel__title">① 和弦构造</p>
           <div class="control-row">
-            <button class="play-btn" type="button" data-i18n="lab.ch0.btn">▶ 随机播放音程</button>
-            <span class="value-badge" data-i18n="lab.ch0.score">得分：0 / 0</span>
+            <label>根音</label><select aria-label="选择根音"></select>
+            <div class="seg" role="group" aria-label="选择和弦性质">
+              <button type="button">Maj</button>
+              <button type="button">min</button>
+              <button type="button">dim</button>
+              <button type="button">aug</button>
+              <button type="button">7</button>
+              <button type="button">maj7</button>
+            </div>
+          </div>
+          <div class="piano" aria-label="钢琴键盘"></div>
+          <div class="control-row">
+            <button class="play-btn" type="button">整和弦</button>
+            <button class="play-btn" type="button">分解和弦</button>
+          </div>
+
+          <!-- 分隔 -->
+          <div class="lab-sep"></div>
+
+          <!-- 下半：音程听辨 -->
+          <p class="lab-panel__title">② 音程听辨（点击 ▶ 随机播放，然后选名称）</p>
+          <div class="control-row">
+            <button class="interval-play" type="button">▶ 随机播放音程</button>
+            <span class="value-badge">得分：0 / 0</span>
           </div>
           <div class="ear-options">
             <button type="button">小二</button>
@@ -93,7 +116,7 @@
             <button type="button">小三</button>
             <button type="button">大三</button>
             <button type="button">纯四</button>
-            <button type="button">增四 / 减五</button>
+            <button type="button">增四/减五</button>
             <button type="button">纯五</button>
             <button type="button">小六</button>
             <button type="button">大六</button>
@@ -106,67 +129,12 @@
     </div>
 
     <div class="control-row reveal">
-      <a class="btn btn--ghost" href="chapter-01-basic.html#intervals-measure" data-i18n="lab.back.ch1.int">← 回第一章「音程的度量」</a>
+      <a class="btn btn--ghost" href="chapter-01-basic.html#intervals-measure">← 回第一章「音程的度量」</a>
+      <a class="btn btn--ghost" href="chapter-01-basic.html#triads">← 回第一章「四种三和弦」</a>
     </div>
   </section>
 
-  <!-- 实验 02 和弦构造器 -->
-  <section class="chapter" id="triad">
-    <header class="chapter__head reveal">
-      <span class="chapter__num">02</span>
-      <p class="chapter__kicker" data-i18n="lab.ch1.kicker">Chord Builder</p>
-      <h2 data-i18n="lab.ch1.title">和弦构造器</h2>
-      <p class="chapter__lead" data-i18n="lab.p.8">
-        点击钢琴键，亲手拼出 Cmaj7 / Am / G7 等常见和弦，
-        看看每个音在键盘上的位置。
-      </p>
-    </header>
-
-    <div class="prose reveal">
-      <p data-i18n="lab.p.9">
-        这个实验让你从"音程构造"的角度理解和弦：
-        先选根音，再一个个叠三度，最后点"试听"。
-        你会发现每个和弦都只是几个音程的叠加。
-      </p>
-    </div>
-
-    <div class="lab reveal" id="lab-triad">
-      <header class="lab__head">
-        <div>
-          <h3 data-i18n="lab.ch1.head.h3">实验 02 · 和弦构造器</h3>
-          <p data-i18n="lab.ch1.head.p">钢琴点击 + 和弦显示 + 整和弦 / 分解试听</p>
-        </div>
-        <span class="lab__tag" data-i18n="lab.ch1.tag">Interactive · 构造</span>
-      </header>
-      <div class="lab__body">
-        <div class="lab-panel">
-          <p class="lab-panel__title">（交互组件占位，后续 JS 实现）</p>
-          <div class="control-row">
-            <label data-i18n="lab.ch1.root">根音</label><select aria-label="选择根音"></select>
-            <div class="seg" role="group" aria-label="选择和弦性质">
-              <button type="button">Maj</button>
-              <button type="button">min</button>
-              <button type="button">dim</button>
-              <button type="button">aug</button>
-              <button type="button">7</button>
-              <button type="button">maj7</button>
-            </div>
-          </div>
-          <div class="piano" aria-label="钢琴键盘占位"></div>
-          <div class="control-row">
-            <button class="play-btn" type="button" data-i18n="lab.ch1.block">整和弦</button>
-            <button class="play-btn" type="button" data-i18n="lab.ch1.arp">分解和弦</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="control-row reveal">
-      <a class="btn btn--ghost" href="chapter-01-basic.html#triads" data-i18n="lab.back.ch1.triad">← 回第一章「四种三和弦」</a>
-    </div>
-  </section>
-
-  <!-- 实验 03 四部和声写作器 -->
+  <!-- 实验 02 四部和声写作器 -->
   <section class="chapter" id="satb-writer">
     <header class="chapter__head reveal">
       <span class="chapter__num">03</span>
@@ -472,9 +440,9 @@
   </div>
 </footer>
 
-<script src="assets/js/theory.js?v=20261220"></script>
-<script src="assets/js/main.js?v=20261220"></script>
-<script src="assets/js/device-switch.js?v=20261220" defer=""></script>
+<script src="assets/js/theory.js?v=20261221"></script>
+<script src="assets/js/main.js?v=20261221"></script>
+<script src="assets/js/device-switch.js?v=20261221" defer=""></script>
 
 <div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
 <aside class="drawer" aria-label="全部章节">
@@ -572,7 +540,7 @@
   if(m) m.addEventListener('click', close);
 })();
 </script>
-<script src="assets/js/i18n.js?v=20261220"></script>
-<script src="assets/js/i18n-body.js?v=20261220"></script>
-<script src="assets/js/lab.js?v=20261220" defer></script>
+<script src="assets/js/i18n.js?v=20261221"></script>
+<script src="assets/js/i18n-body.js?v=20261221"></script>
+<script src="assets/js/lab.js?v=20261221" defer></script>
 </body></html>

@@ -2657,6 +2657,13 @@ table.spec .mono { color: #6c6b71; }
 }
 .lab-panel__title { color: var(--gold); }
 
+/* 实验内部分隔线（上半和弦 / 下半音程） */
+.lab-sep {
+  margin: 18px -4px 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule), transparent);
+}
+
 /* ---------- 手机全屏横屏 ---------- */
 .lab-panel { position: relative; }   /* 让全屏按钮相对它定位 */
 .lab-fs-btn {
