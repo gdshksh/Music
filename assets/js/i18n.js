@@ -231,7 +231,7 @@
 
       'lab.ch2.kicker': 'SATB Writer',
       'lab.ch2.title': '四部和声写作器',
-      'lab.ch2.head.h3': '实验 03 · 四部和声写作器',
+      'lab.ch2.head.h3': '实验 02 · 四部和声写作器',
       'lab.ch2.head.p': '输入 SATB → 自动检查禁则 → 建议修正',
       'lab.ch2.tag': 'Interactive · 检查',
       'lab.ch2.btn': '▶ 播放四部和声',
@@ -240,7 +240,7 @@
 
       'lab.ch3.kicker': 'Secondary Dominant Builder',
       'lab.ch3.title': '副属和弦构建器',
-      'lab.ch3.head.h3': '实验 04 · 副属和弦构建器',
+      'lab.ch3.head.h3': '实验 03 · 副属和弦构建器',
       'lab.ch3.head.p': '选临时主 → 生成 V/xx → 听解决',
       'lab.ch3.tag': 'Interactive · 离调',
       'lab.ch3.label': '临时主',
@@ -258,14 +258,14 @@
 
       'lab.ch5.kicker': 'Function Circle',
       'lab.ch5.title': '和声功能圈可视化',
-      'lab.ch5.head.h3': '实验 06 · 和声功能圈可视化',
+      'lab.ch5.head.h3': '实验 04 · 和声功能圈可视化',
       'lab.ch5.head.p': '拖拽功能节点 → 验证循环 → 听每个连接',
       'lab.ch5.tag': 'Visual · 功能',
       'lab.ch5.hint': 'T → S → D → T 是最稳定的循环。试试打断它？',
 
       'lab.ch6.kicker': 'Dim7 Reinterpretation',
       'lab.ch6.title': '减七等音重解演示器',
-      'lab.ch6.head.h3': '实验 07 · 减七等音重解演示器',
+      'lab.ch6.head.h3': '实验 05 · 减七等音重解演示器',
       'lab.ch6.head.p': '动画展示 4 种根音重排 → 听各自解决',
       'lab.ch6.tag': 'Visual · 转调',
       'lab.ch6.btn1': '▶ 播放 Bdim7',
@@ -274,7 +274,7 @@
 
       'lab.ch7.kicker': 'Cadence Recognizer',
       'lab.ch7.title': '终止式识别器',
-      'lab.ch7.head.h3': '实验 08 · 终止式识别器',
+      'lab.ch7.head.h3': '实验 06 · 终止式识别器',
       'lab.ch7.head.p': '随机播放 → 选 PAC / IAC / HC / 变格',
       'lab.ch7.tag': 'Interactive · 听力',
       'lab.ch7.btn': '▶ 播放终止式',
