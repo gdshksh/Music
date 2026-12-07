@@ -4890,3 +4890,66 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
   .rev-ear-bar { flex-wrap: wrap; }
   .rev-ear-hint { width: 100%; margin-top: 2px; }
 }
+
+/* ==========================================================================
+   Bugfix Section — 覆盖旧版残留 + 补缺失样式
+   ========================================================================== */
+
+/* 1. 旧版 .rev-source 残留 max-width: 960px / auto margin 会挤开 config 卡片 */
+.rev-config .rev-source {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* 2. 旧版 .rev-start-btn 残留 width: 100% max-width 960px */
+.rev-start-btn {
+  width: 100%;
+  max-width: none;
+}
+
+/* 3. 点击后隐藏 start 按钮 */
+.rev-start-btn.is-hidden {
+  display: none !important;
+}
+
+/* 4. 进度条 label 裁切修复：改用 bottom 定位 */
+.rev-progress-top {
+  height: 12px;
+  padding-top: 18px;
+}
+.rev-progress-top__label {
+  top: 0;
+  right: 0;
+  position: absolute;
+}
+.rev-progress-top__bar {
+  position: relative;
+  top: 6px;
+}
+
+/* 5. 答案解析区：补视觉样式 */
+.rev-explain {
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 3px solid var(--cobalt);
+  background: var(--cobalt-soft);
+  border-radius: 0 4px 4px 0;
+  margin-top: var(--sp-3);
+}
+
+/* 6. 题干字体放大 + 更明显的 accent 线 */
+.rev-stem {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* 7. 旧版 rev-chapter-select / rev-random-check 残留 auto margin */
+.rev-config-card .rev-chapter-select {
+  margin: 0;
+  display: inline-block;
+}
+.rev-config-card .rev-random-check {
+  margin: 0;
+}
+.rev-config-card .rev-mode-tabs {
+  margin: 0;
+}

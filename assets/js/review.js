@@ -209,6 +209,9 @@
       hideLoading();
       updateStats();
       renderQuestion();
+      // 加载成功后隐藏开始按钮
+      var sb = document.getElementById('revStartBtn');
+      if (sb) sb.classList.add('is-hidden');
     }).catch(function (err) {
       hideLoading();
       if (cardContainer) cardContainer.innerHTML = '<p class="rev-empty">加载失败：' + esc(err.message) + '</p>';
@@ -581,7 +584,23 @@
           modeBtns.forEach(function (x) { x.classList.remove('is-active'); });
           b.classList.add('is-active');
           state.mode = b.getAttribute('data-mode');
-          loadQuestions();  // 模式切换立即重新加载
+          // 切换模式时重新显示开始按钮
+          var sb = document.getElementById('revStartBtn');
+          if (sb) sb.classList.remove('is-hidden');
+        });
+      });
+
+      // 事件：章节下拉改变时也显示开始按钮
+      var chapterSelect = document.getElementById('revChapterSelect');
+      if (chapterSelect) chapterSelect.addEventListener('change', function () {
+        var sb = document.getElementById('revStartBtn');
+        if (sb) sb.classList.remove('is-hidden');
+      });
+      // 事件：source 单选改变
+      document.querySelectorAll('input[name="revSource"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          var sb = document.getElementById('revStartBtn');
+          if (sb) sb.classList.remove('is-hidden');
         });
       });
 
