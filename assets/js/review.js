@@ -697,7 +697,25 @@
     });
     var revealBtn = card.querySelector('.rev-reveal');
     if (revealBtn) revealBtn.addEventListener('click', function () {
-      showAnswer(card, null, true);
+      var q = state.questions[state.currentIdx];
+      if (q) {
+        // 判为跳过 = 做错：done 标记 skipped，加错题本
+        var prev = state.done[q.id];
+        if (!prev) {
+          state.done[q.id] = { ans: '', correct: false, skipped: true };
+          setJSON(LS.done, state.done);
+          if (state.wrong.indexOf(q.id) === -1) {
+            state.wrong.push(q.id);
+            setJSON(LS.wrong, state.wrong);
+          }
+          updateStats();
+        }
+      }
+      showAnswer(card, false, true);   // forceReveal=true, 但 result 显示"跳过"
+      card.classList.add('is-skipped');
+      // 按钮禁用，防止再点
+      revealBtn.disabled = true;
+      revealBtn.textContent = (getCurrentLang() === 'en') ? 'Skipped' : '已跳过';
     });
     var inp = card.querySelector('input, textarea');
     if (inp) {
