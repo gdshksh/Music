@@ -672,14 +672,40 @@
               mode: q.audio.mode || 'block',
               duration: q.audio.duration || 1.2
             });
+            dur = (q.audio.duration || 1.5) * 1000 + 200;
           } else if (q.audio.kind === 'chord') {
             HT.playChord(q.audio.spec, {
               mode: q.audio.mode || 'block',
               duration: q.audio.duration || 1.8
             });
+            dur = (q.audio.duration || 1.8) * 1000 + 200;
+          } else if (q.audio.kind === 'chord_inv') {
+            // 转位和弦：audio.spec + audio.inv（0=原位,1=一转,2=二转,3=三转）
+            var invN = q.audio.inv || 0;
+            var chordObj = HT.parseSpec(q.audio.spec);
+            if (invN > 0 && typeof HT.invert === 'function') {
+              var invResult = HT.invert(q.audio.spec, invN);
+              var invMidis = invResult.notes.map(function (n) { return n.midi; });
+              HT.playMidis(invMidis, {
+                mode: q.audio.mode || 'block',
+                duration: q.audio.duration || 1.8
+              });
+            } else {
+              HT.playChord(q.audio.spec, { mode: q.audio.mode || 'block', duration: q.audio.duration || 1.8 });
+            }
+            dur = (q.audio.duration || 1.8) * 1000 + 200;
+          } else if (q.audio.kind === 'sequence') {
+            // 和弦连接：audio.chords = ['C:maj','F:maj',...], audio.bpm, audio.beats
+            var bpm = q.audio.bpm || 80;
+            var beats = q.audio.beats || 2;
+            HT.playSequence(q.audio.chords, {
+              bpm: bpm,
+              beats: beats,
+              mode: q.audio.mode || 'block'
+            });
+            dur = q.audio.chords.length * (60 / bpm) * beats * 1000 + 400;
           }
         } catch (e) { console.warn('Ear play error:', e); }
-        var dur = (q.audio.duration || 1.5) * 1000 + 200;
         setTimeout(function () {
           playBtn.classList.remove('is-playing');
           playBtn.disabled = false;
