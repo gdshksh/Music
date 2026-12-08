@@ -193,7 +193,8 @@
   /* ---------- 状态 ---------- */
   var state = {
     source: 'chapter',       // 'chapter' | 'all'
-    chapter: 1,              // 1-9
+    chapter: 1,              // 0=ear, 1-9=theory, 10=build
+    level: 'all',            // 'all' | 1 | 2 | 3  难度筛选（only 听音）
     random: false,
     mode: 'normal',          // 'normal' | 'wrong' | 'saved'
     questions: [],           // 当前题目列表（已过滤+随机）
@@ -248,6 +249,10 @@
       // normal: 根据 source / chapter 过滤
       if (state.source === 'chapter') {
         f = f.filter(function (q) { return q.chapter === state.chapter; });
+        // 难度筛选（只有听音章节才有 level 字段，理论/构写章节没有，跳过）
+        if (state.chapter === 0 && state.level !== 'all') {
+          f = f.filter(function (q) { return q.level === state.level; });
+        }
       }
       // source === 'all' 则不过滤
     }
@@ -833,8 +838,23 @@
       if (chapterSelect) {
         chapterSelect.addEventListener('change', function () {
           state.chapter = parseInt(this.value, 10);
+          // 只有听音章节(0)才显示难度筛选
+          var lvlSelect = $('revLevelSelect');
+          if (lvlSelect) {
+            lvlSelect.style.display = (state.source === 'chapter' && state.chapter === 0) ? '' : 'none';
+          }
         });
       }
+
+      // 事件：难度 select（only 听音）
+      var levelSelect = $('revLevelSelect');
+      if (levelSelect) {
+        levelSelect.addEventListener('change', function () {
+          state.level = (this.value === 'all') ? 'all' : parseInt(this.value, 10);
+        });
+      }
+      // 初始隐藏（默认选的是 Ch01，不是听音）
+      if (levelSelect) levelSelect.style.display = 'none';
 
       // 事件：随机复选框
       if (randomCheck) {
@@ -883,6 +903,13 @@
           document.querySelector('input[name="revSource"][value="chapter"]').checked = true;
           var sel = document.getElementById('revChapterSelect');
           if (sel) { sel.value = String(ch); }
+          // 同步难度 select 显示（听音章节才显示）
+          var lvlSel = document.getElementById('revLevelSelect');
+          if (lvlSel) {
+            lvlSel.style.display = (ch === 0) ? '' : 'none';
+            lvlSel.value = 'all';
+            state.level = 'all';
+          }
           // 自动加载
           loadQuestions();
           // 滚动到题目

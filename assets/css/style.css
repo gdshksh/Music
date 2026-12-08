@@ -4490,6 +4490,27 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+.rev-level-select {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--ink);
+  margin: 0;
+  display: inline-block;
+  min-width: 220px;
+  font-family: var(--sans);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.rev-level-select:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(102,80,142,.15);
+}
+.rev-config-row .rev-level-select {
+  color: var(--violet);
+}
 
 /* Random checkbox */
 .rev-random-check {
