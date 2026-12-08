@@ -817,6 +817,8 @@
           var ch = parseInt(card.getAttribute('data-chapter'), 10);
           if (isNaN(ch)) return;
           // 设置 source="chapter"，选章节
+          state.source = 'chapter';
+          state.chapter = ch;   // ← 关键：同步 state！之前只改了 DOM 没改 state
           document.querySelector('input[name="revSource"][value="chapter"]').checked = true;
           var sel = document.getElementById('revChapterSelect');
           if (sel) { sel.value = String(ch); }
