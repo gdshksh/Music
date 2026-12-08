@@ -1,11 +1,11 @@
-﻿<html lang="zh-CN" data-i18n-title="page.title.ch02funcs"><head></head><body class="has-tabbar">﻿
+﻿<html lang="zh-CN"><head></head><body class="has-tabbar">
 
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>功能体系 · Chapter 02 | 和声笔记</title>
-<meta name="description" content="第二章：正三和弦的功能（T/S/D）、四种终止式、K₄⁶ 终止四六和弦、导七和弦与下属七和弦、阻碍终止 TSⅥ。">
-<link rel="stylesheet" href="assets/css/style.css?v=20261237">
+<meta name="description" content="第二章：正三和弦的功能（T/S/D）、四种终止式、K₄⁶ 终止四六和弦、导七和弦与下属七和弦、阻碍终止 TSⅥ。斯波索宾体系详解 + 古典/流行音乐真实例子 + 内嵌听辨。">
+<link rel="stylesheet" href="assets/css/style.css?v=20261238">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
 
@@ -13,32 +13,31 @@
 <a class="skip" href="#main" data-i18n="skip.main">跳到正文</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-<button class="nav-toggle" id="navToggle" aria-label="打开目录" data-i18n-aria="aria.open.nav" aria-expanded="false" aria-controls="rail">
+<button class="nav-toggle" id="navToggle" aria-label="打开目录" aria-expanded="false" aria-controls="rail">
   <span></span><span></span><span></span>
 </button>
 <div class="rail-mask" id="railMask" hidden=""></div>
 
 <div class="shell">
   <aside class="rail" id="rail">
-    <a class="brand" href="index.html" title="返回课程主页" data-i18n-aria="rail.back.title">
-      <span class="brand__kicker" data-i18n="rail.ch02.kicker">Harmony · Chapter 02</span>
-      <span class="brand__name">和声笔记<em data-i18n="rail.ch02.name.em">功能体系</em></span>
-      <span class="brand__meta" data-i18n="rail.ch02.meta">5 节 · 约 20 分钟 · 全程可听</span>
+    <a class="brand" href="index.html" title="返回课程主页">
+      <span class="brand__kicker">Harmony · Chapter 02</span>
+      <span class="brand__name">和声笔记<em>功能体系</em></span>
+      <span class="brand__meta">5 节 · 约 35 分钟 · 20+ 个真实例子</span>
     </a>
-
     <nav class="toc" aria-label="章节目录">
       <ol>
         <li><a href="#triad-functions"><span class="toc__num">01</span><span>正三和弦的功能</span></a></li>
-        <li><a href="#cadences"><span class="toc__num">02</span><span>终止式</span></a></li>
-        <li><a href="#k46"><span class="toc__num">03</span><span>终止四六和弦 K₄⁶</span></a></li>
-        <li><a href="#leading-sub"><span class="toc__num">04</span><span>导七和弦与下属七和弦</span></a></li>
-        <li><a href="#deceptive"><span class="toc__num">05</span><span>阻碍终止 TSⅥ</span></a></li>
+        <li><a href="#harmonic-wave"><span class="toc__num">02</span><span>和声起伏</span></a></li>
+        <li><a href="#cadences"><span class="toc__num">03</span><span>终止式（PAC/IAC/HC/PGC）</span></a></li>
+        <li><a href="#k46"><span class="toc__num">04</span><span>终止四六和弦 K₄⁶</span></a></li>
+        <li><a href="#leading-sub"><span class="toc__num">05</span><span>导七和弦与下属七和弦</span></a></li>
+        <li><a href="#deceptive"><span class="toc__num">06</span><span>阻碍终止与伪终止</span></a></li>
       </ol>
     </nav>
-
     <div class="rail__note">
-      <p> data-i18n="rail.note01" 「功能是和弦之间的引力，让你知道下一句该去哪。」</p>
-      <span> data-i18n="rail.note01sub" —— 主 T / 下属 S / 属 D 的三角关系，是整个调性和声的骨架</span>
+      <p>「功能是和弦之间的引力，让你知道下一句该去哪。」</p>
+      <span>主 T / 下属 S / 属 D 的三角循环，是整个调性和声的骨架</span>
     </div>
   </aside>
 
@@ -47,292 +46,610 @@
       <span id="top"></span>
 
       <section class="chapter-masthead">
-        <a class="backlink" href="index.html" data-i18n="back.home">← 返回课程主页</a>
-        <p class="chapter-masthead__kicker reveal" data-i18n="mast.ch02.kicker">Chapter 02 · Functional Harmony</p>
-        <h1 class=" data-i18n=" mast.ch02.title"="" reveal"="" style="--d:60ms" data-i18n="ch02.title">功能体系</h1>
-        <p class="chapter-masthead__lead reveal" style="--d:120ms" data-i18n="ch02.p.2">
+        <a class="backlink" href="index.html">← 返回课程主页</a>
+        <p class="chapter-masthead__kicker">Chapter 02 · Functional Harmony</p>
+        <h1>功能体系</h1>
+        <p class="chapter-masthead__lead">
           把和弦放回调里看，它们就不只是「C 大三」或「D 小三」——
           它们各自有角色：主、下属、属，构成一个永远在循环的三角。
+          斯波索宾在 1930 年代把这个三角体系系统化，至今仍是国内音乐学院和声学教材的骨架。
         </p>
       </section>
 
-      <!-- 01 正三和弦的功能 -->
+      <!-- ======= 01 正三和弦的功能 ======= -->
       <section class="chapter" id="triad-functions">
-        <header class="chapter__head reveal">
+        <header class="chapter__head">
           <span class="chapter__num">01</span>
-          <p class="chapter__kicker" data-i18n="ch02.p.3">Major Triad Functions</p>
-          <h2 data-i18n="ch02.h2.正三和弦的功能">正三和弦的功能</h2>
-          <p class="chapter__lead" data-i18n="ch02.p.4">
+          <p class="chapter__kicker">Major Triad Functions</p>
+          <h2>正三和弦的功能</h2>
+          <p class="chapter__lead">
             每个调的三个正三和弦——I / IV / V——分别对应主（T）、下属（S）、属（D）三种角色，
-            它们构成调性和声的核心循环。
+            它们构成调性和声的核心循环：<b>T → S → D → T</b>。
           </p>
         </header>
 
-        <div class="prose reveal">
-          <p data-i18n-html="ch02.p.5">
+        <div class="prose">
+          <p>
             在 C 大调中，I = C 是<b>主和弦 T</b>，像家一样稳定；
             IV = F 是<b>下属和弦 S</b>，代表离开家的探索；
             V = G 是<b>属和弦 D</b>，代表必须回家的紧张。
-            三者之间的引力关系可以写成一个循环：
+            三者之间的引力关系可以写成一个永不停止的循环：
             <b>T → S → D → T</b>。
           </p>
-        </div>
-
-        <aside class="callout callout--tip reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h10v15l-5-3.5-5 3.5z"/></svg> 罗马数字记法 · 必看 · Roman Numerals Cheatsheet</span>
           <p>
-            罗马数字是<b>功能和声的通用语言</b>——不论什么调，都用同一套记号，一眼看出和弦在调里的位置和性质。<br>
-            <b>① 数字 = 音阶第几度的音上叠三和弦</b>（I=第 1 度、II=第 2 度…VII=第 7 度）<br>
-            <b>② 大写 / 小写 = 和弦性质</b>：大写（I / IV / V）= 大三和弦；小写（ii / iii / vi）= 小三和弦；小写加 ° = 减三和弦（vii°）；大写加 ⁺ = 增三和弦<br>
-            <b>③ 附加数字 = 转位 / 七和弦</b>：上标 = 低音位置（I⁶ 是主和弦第一转位）；七和弦加 7（V⁷ / ii⁷）<br>
-            <b>④ 临时主 = 斜杠</b>：V/vi = 在 vi 调上的属七和弦（C 大调的 A 小调里的 E⁷）<br><br>
-            <b>C 大调顺阶七和弦一览</b>：I（Cmaj⁷）· ii（Dm⁷）· iii（Em⁷）· IV（Fmaj⁷）· V（G⁷）· vi（Am⁷）· vii°（Bm⁷♭⁵）<br>
-            <b>a 自然小调顺阶三和弦</b>：i（Am）· ii°（Bdim）· III（C）· iv（Dm）· v（Em）· VI（F）· VII（G）—— 主、下属、属全是<b>小写</b>，大三和弦在 III / VI / VII，三全音在主到下属（A-F）和属到导音（E-B♯ 等音）。
+            为什么是这个方向？因为<b>属到主（D→T）的吸引力最强</b>——
+            V 里的导音（第 7 度）有强烈的半音倾向到主音，
+            所以 D 一旦出现就必须回到 T。
+            而 T→S 是离开家的自然倾向，S→D 又是"快回家吧"的催促，
+            这个循环就像一个呼吸：<b>稳定 → 离开 → 紧张 → 回家</b>。
+          </p>
+          <p>
+            小调也是一样的结构——只不过正三和弦全是小三和弦：
+            a 自然小调中 i（Am）= T，iv（Dm）= S，v（Em）= D。
+            你会发现小调的和声听起来总是带着一点忧郁——
+            这就是小三和弦本身音色带来的。
+          </p>
+        </div>
+
+        <aside class="callout callout--tip">
+          <span class="callout__tag">罗马数字记法 · 通用语言</span>
+          <p>
+            罗马数字是<b>功能和声的世界通用语言</b>——不论什么调，都用同一套记号，一眼看出和弦在调里的位置。<br><br>
+            <b>① 数字 = 音阶第几度</b>（I=根音、II=上主音、III=中音…VII=导音）<br>
+            <b>② 大小写 = 和弦性质</b>：大写（I / IV / V）= 大三；小写（ii / iii / vi）= 小三；小写加 <sup>°</sup> = 减三（vii°）；大写加 <sup>+</sup> = 增三<br>
+            <b>③ 附加数字 = 转位/七和弦</b>：I<sup>6</sup> 是主和弦第一转位；V<sub>7</sub> 是属七；ii<sub>7</sub> 是下属七<br>
+            <b>④ 临时主 = 斜杠</b>：V/vi = "在 vi 调上的属七"（C 大调就是 A 小调的 E<sub>7</sub>）
           </p>
         </aside>
 
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="spec">
             <thead>
-              <tr><th>功能</th><th>级数</th><th>C 大调</th><th>引力方向</th></tr>
+              <tr><th>功能</th><th>级数</th><th>C 大调</th><th>a 小调</th><th>引力方向</th></tr>
             </thead>
             <tbody>
-              <tr><td>主 T</td><td>I / vi</td><td class="mono">C / Am</td><td class="dim">终点，最稳定</td></tr>
-              <tr><td>下属 S</td><td>IV / ii</td><td class="mono">F / Dm</td><td class="dim">倾向 D（属）</td></tr>
-              <tr><td>属 D</td><td>V / vii°</td><td class="mono">G / Bdim</td><td class="dim">强烈倾向 T（主）</td></tr>
+              <tr><td>主 T</td><td>I / vi</td><td class="mono">C / Am</td><td class="mono">Am / C</td><td class="dim">终点，最稳定</td></tr>
+              <tr><td>下属 S</td><td>IV / ii</td><td class="mono">F / Dm</td><td class="mono">Dm / Bdim</td><td class="dim">倾向 D（属）</td></tr>
+              <tr><td>属 D</td><td>V / vii°</td><td class="mono">G / Bdim</td><td class="mono">Em / G</td><td class="dim">强烈倾向 T（主）</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="listen-block reveal">
-          <span class="listen-block__label">试听 · Listen</span>
-          <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block">T 主</button>
-          <button class="chord-chip" type="button" data-chord="F:maj" data-mode="block">S 下属</button>
-          <button class="chord-chip" type="button" data-chord="G:maj" data-mode="block">D 属</button>
+        <!-- 试听 -->
+        <div class="listen-block">
+          <span class="listen-block__label">试听 · 听感对比</span>
+          <button class="chord-chip" type="button" data-chord="C:maj" data-mode="block" data-verb="▶ 弹">T 主 C</button>
+          <button class="chord-chip" type="button" data-chord="F:maj" data-mode="block" data-verb="▶ 弹">S 下属 F</button>
+          <button class="chord-chip" type="button" data-chord="G:maj" data-mode="block" data-verb="▶ 弹">D 属 G</button>
+        </div>
+        <div class="listen-block">
+          <span class="listen-block__label">循环 · T→S→D→T</span>
+          <button class="play-btn" type="button" data-prog="C:maj,F:maj,G:maj,C:maj" data-bpm="80" data-beats="2">▶ 听整个循环（C 大调）</button>
+          <button class="play-btn" type="button" data-prog="A:min,D:min,E:min,A:min" data-bpm="80" data-beats="2">▶ 听整个循环（a 小调）</button>
         </div>
 
-        <aside class="callout callout--tip reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l-2 4-1 3-3-1-2-3z"/><path d="M8 14l2-4 2 4"/><path d="M10 14v4"/></svg> 例题 2-1</span>
-          <p data-i18n="ch02.p.6">在 C 大调中写出 T-S-D-T 的完整四部和声连接，并标注每个和弦的功能。</p>
+        <!-- 斯波索宾 vs 其他体系 争议 callout -->
+        <aside class="callout callout--warm">
+          <span class="callout__tag">斯波索宾体系 vs 其他流派</span>
+          <p>
+            斯波索宾的"功能-音级"体系（用 T/S/D 加罗马数字）在国内是最主流的和声学教材。
+            但它不是唯一体系：<br><br>
+            <b>勋伯格（Arnold Schoenberg）</b> 只用罗马数字（Ⅴ 而不是 D），认为功能是级数自身决定的，不需要额外的"功能组"标签。
+            他的弟子辟斯顿（Piston）、雷蒂（Reti）发展了这个体系，
+            是欧美音乐学院和声分析的标准语言。<br><br>
+            <b>桑桐（上海音乐学院）</b> 也是勋伯格传统，教材《和声的理论与应用》不用功能组标签，
+            直接用罗马数字分析。他的观点是：<i>"功能"是调性的感知结果，不是和弦的固有属性</i>。<br><br>
+            <b>赵宋光（上音讲座 2007）</b> 从律学角度批评斯波索宾"把增六和弦全归为 DD（重属）"
+            是把路堵死了，丢了里姆斯基-科萨科夫传统中六种减七和弦解决方式。<br><br>
+            本网站采用<b>斯波索宾体系为骨架</b>，同时在适当位置补充其他流派的观点。
+            重要的是：<b>标记是工具，音乐是目的</b>。
+          </p>
         </aside>
 
-        <details class="callout callout--tip reveal">
-          <summary>展开参考答案</summary>
-          <p data-i18n-html="ch02.p.7">
+        <!-- 古典例子 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎼 古典例子：莫扎特 D 大调奏鸣曲 K.284</span>
+          <p>
+            第一乐章 Allegro 主题，D 大调：<br>
+            <b>mm.1-4：</b>I (D) → IV<sub>4</sub><sup>6</sup> → V/V → V → I （以 PAC 结束）<br>
+            <b>mm.5-8：</b>I → vi → IV → V/V → V （以 HC 半终止结束，引出第二句）<br>
+            你会发现古典时期的和声，<b>每 4 小节一个循环</b>：起始于 T，经过 S/SII/DTIII 的下属阶段，然后以 PAC 或 HC 收尾。
+          </p>
+          <button class="play-btn" type="button" data-prog="D:maj,A:maj,G:maj,D:maj" data-bpm="70" data-beats="2">▶ 听 mm.1-4 的 PAC 终止</button>
+        </aside>
+
+        <!-- 流行例子 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎤 流行例子：I-V-vi-IV / I-vi-IV-V</span>
+          <p>
+            T→S→D→T 这个循环在流行乐里被玩出无数变体，最著名的两个：<br><br>
+            <b>① I-V-vi-IV（"四和弦歌"）</b><br>
+            C 调：C → G → Am → F<br>
+            披头士《Let It Be》、U2《With or Without You》、
+            Bob Marley《No Woman No Cry》、
+            陈奕迅《十年》副歌……<br>
+            本质是：T → D → (伪终止到 vi) → S → (回到 I)。
+            vi 在中间创造了"以为回家了但其实没有"的感觉。<br><br>
+            <b>② I-vi-IV-V（"50s Doo-Wop 进行"）</b><br>
+            C 调：C → Am → F → G<br>
+            1950 年代摇滚的标配：《Blue Moon》《Earth Angel》《Stand By Me》《Baby It's You》……
+            贾斯汀·比伯《Baby》也在用它！<br>
+            这个循环更"甜"，因为 vi（关系小调主）替代了 D 的紧张，
+            让整个循环听起来更像一个温柔的拥抱。
+          </p>
+          <div class="listen-block">
+            <span class="listen-block__label">试听 · 两种流行循环</span>
+            <button class="play-btn" type="button" data-prog="C:maj,G:maj,A:min,F:maj" data-bpm="80" data-beats="2">▶ I-V-vi-IV（披头士型）</button>
+            <button class="play-btn" type="button" data-prog="C:maj,A:min,F:maj,G:maj" data-bpm="80" data-beats="2">▶ I-vi-IV-V（50s Doo-Wop）</button>
+          </div>
+        </aside>
+
+        <details class="callout callout--tip">
+          <summary>例题 2-1：写出 C 大调 T-S-D-T 四部和声</summary>
+          <p>
             C: I (C-E-G, T) → IV (F-A-C, S) → V (G-B-D, D) → I (C-E-G, T)<br>
-            四部和声写作时注意：共同音保持在次中音部（Tenor），其他声部平稳级进。
+            写作要点：<b>共同音保持在次中音部（Tenor）</b>——
+            C 的低音 C → F 的低音 F → G 的低音 G → C 的低音 C，是下行四度循环。
+            Tenor 部保持 C（I 和 IV 都有 C 音），其他声部平稳级进。
           </p>
         </details>
       </section>
 
-      <!-- 02 终止式 -->
-      <section class="chapter" id="cadences">
-        <header class="chapter__head reveal">
+      <!-- ======= 02 和声起伏 ======= -->
+      <section class="chapter" id="harmonic-wave">
+        <header class="chapter__head">
           <span class="chapter__num">02</span>
-          <p class="chapter__kicker" data-i18n="ch02.p.8">Cadences</p>
-          <h2 data-i18n="ch02.h2.终止式">终止式</h2>
-          <p class="chapter__lead" data-i18n="ch02.p.9">
-            终止式是乐段的「句读」，告诉听众这里要停一下。
-            四种主要终止式各自有明确的标志。
+          <p class="chapter__kicker">Harmonic Wave</p>
+          <h2>和声起伏</h2>
+          <p class="chapter__lead">
+            斯波索宾体系最有特色的概念之一。<br>
+            紧张度不是单调递增，而是波浪式起伏——
+            让音乐像呼吸一样有起伏，有高潮，有低谷。
           </p>
         </header>
 
-        <div class="table-wrap reveal">
+        <div class="prose">
+          <p>
+            和声起伏（<b>гармоническая волна</b>）是斯波索宾体系中
+            用来描述和声紧张度变化模式的核心概念。
+            他观察到古典时期的和声写作有一个共同特点：
+            <b>张力不是一直往上涨，而是波浪式地起伏</b>。
+          </p>
+          <p>
+            一个典型的 8 小节乐段（一个乐句）的张力曲线：
+            <br>第 1-2 小节：从 T（低张力）出发 → S（升）→ D（更高）
+            <br>第 3-4 小节：回 T（落）→ 再 S/D → 以 PAC 结尾
+            <br>第 5-8 小节：重复上面的波浪，但最后必须有一个<b>更高的顶点</b>，
+            然后以 PAC 解决到 T。
+          </p>
+        </div>
+
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎵 听感测试：感受波浪</span>
+          <p>先听一个"不怎么起伏"的：一直用 T → D → T → D，张力永远相同。
+          然后听一个"波浪式起伏"的：T → S → D → T（张力先升后降）。</p>
+          <div class="listen-block">
+            <button class="play-btn" type="button" data-prog="C:maj,G:maj,C:maj,G:maj,C:maj" data-bpm="72" data-beats="1">▶ 平板 T-D-T-D（无起伏）</button>
+            <button class="play-btn" type="button" data-prog="C:maj,F:maj,G:maj,C:maj,F:maj,G:maj,C:maj" data-bpm="72" data-beats="1">▶ 波浪 T-S-D-T（有起伏）</button>
+          </div>
+        </aside>
+
+        <div class="prose">
+          <p>
+            斯波索宾还指出：<b>乐句开始的和弦应该是 T 或其变体（vi、I<sup>6</sup>）</b>，
+            然后逐步提升张力，乐句结束必须有<b>一个完整的终止式（PAC 或 HC）</b>。
+            这个"起-承-转-合"的张力模式被称为<b>乐段结构</b>，
+            是古典时期（海顿、莫扎特、贝多芬）最基本的段落单位。
+          </p>
+          <p>
+            到了浪漫时期（肖邦、柴可夫斯基），波浪可以更大、更不对称——
+            一个句子可以张力涨两次甚至三次，再落到终止。
+            流行乐的 AABB 结构也是类似的：A 段是波浪，B 段张力再涨一次，
+            然后以重复的终止句收尾。
+          </p>
+        </div>
+
+        <aside class="callout callout--warn">
+          <span class="callout__tag">赵宋光的批评</span>
+          <p>
+            上音赵宋光 2007 年讲座中批评斯波索宾的"功能-音级"体系
+            把增六和弦一律归为 DD（重属）是"把路堵死了"——
+            因为这样一来，增六和弦的波浪位置被固定了，
+            无法在其他位置制造波浪的意外和惊喜。
+            赵宋光建议回到里姆斯基-科萨科夫传统，
+            让每种变音和弦保留独立的波浪功能。
+          </p>
+        </aside>
+      </section>
+
+      <!-- ======= 03 终止式 ======= -->
+      <section class="chapter" id="cadences">
+        <header class="chapter__head">
+          <span class="chapter__num">03</span>
+          <p class="chapter__kicker">Cadences</p>
+          <h2>终止式</h2>
+          <p class="chapter__lead">
+            终止式是乐段的「句读」，告诉听众这里要停一下。<br>
+            四种主要终止式：PAC（完满正格）、IAC（不完满正格）、HC（半终止）、
+            PGC（伪终止/阻碍终止）。各自有明确的标志和听感。
+          </p>
+        </header>
+
+        <div class="table-wrap">
           <table class="spec">
             <thead>
-              <tr><th>终止式</th><th>功能序列</th><th>特征</th><th>听感</th></tr>
+              <tr><th>终止式</th><th>功能序列</th><th>关键特征</th><th>听感</th></tr>
             </thead>
             <tbody>
-              <tr><td>完满正格 PAC</td><td class="mono">D → T</td><td class="dim">V 原位 → I 原位，旋律落在主音</td><td class="dim">完全结束感</td></tr>
-              <tr><td>不完满正格 IAC</td><td class="mono">D → T</td><td class="dim">V 或 I 有转位，旋律不在主音</td><td class="dim">不完全结束</td></tr>
-              <tr><td>半终止 HC</td><td class="mono">→ D</td><td class="dim">停在属和弦</td><td class="dim">悬着，未完</td></tr>
-              <tr><td>变格终止</td><td class="mono">S → T</td><td class="dim">IV → I</td><td class="dim">柔和、宗教感</td></tr>
+              <tr>
+                <td><b>PAC</b><br>完满正格终止</td>
+                <td class="mono">D → T 原位</td>
+                <td>V → I 都在原位 + 旋律落在主音 + 强拍</td>
+                <td class="dim">完全结束感，"收"住了</td>
+              </tr>
+              <tr>
+                <td><b>IAC</b><br>不完满正格终止</td>
+                <td class="mono">D → T</td>
+                <td>V 或 I 有转位，或旋律不在主音，或落在弱拍</td>
+                <td class="dim">结束了但不够彻底</td>
+              </tr>
+              <tr>
+                <td><b>HC</b><br>半终止</td>
+                <td class="mono">→ D</td>
+                <td>乐段结尾停在属和弦 V（或 V<sub>7</sub>）</td>
+                <td class="dim">悬着，等下文</td>
+              </tr>
+              <tr>
+                <td><b>PGC</b><br>伪终止（阻碍）</td>
+                <td class="mono">D → vi</td>
+                <td>V 本应到 I，却意外落到 vi（关系小调主）</td>
+                <td class="dim">差点对了，突然拐了</td>
+              </tr>
+              <tr>
+                <td><b>变格</b><br>Plagal "Amen"</td>
+                <td class="mono">S → T</td>
+                <td>IV → I（不用 V）</td>
+                <td class="dim">柔和、宗教感、"阿门"感</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
-        <aside class="callout callout--warm reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h14M4 8h14M4 12h14M4 16h14"/><path d="M7 3v14M15 3v14"/></svg> 名曲中的终止式 · Cadences in Masterpieces</span>
-          <p><b>PAC</b> 是古典时期作品最常见的收尾方式——贝多芬《欢乐颂》主题连续用 PAC 收尾，几乎每 4 小节一次 V-I。<br>
-          <b>IAC</b> 在副歌和过渡段特别多——肖邦《降 E 大调夜曲》Op.9 No.2 中段用 IAC 多次拖延结束感，让耳朵期待下一个 PAC。<br>
-          <b>HC</b> 叫"半终止"因为它没有解决——在歌曲主歌结尾、等待副歌到来的地方特别常见。流行歌曲《卡农》开头就是 I-IV-V-IV 的 HC 循环制造"永远在走但没结束"的感觉。<br>
-          <b>变格</b> 是 IV-I 而不是 V-I——巴赫在《马太受难曲》里用它替代 V-I，带来一种"安慰性的解决"，后来被德彪西、格什温、爵士大量采用（叫" Amen 终止"）。<br>
-          <small lang="en" class="en-sub">PAC closes every classical symphony's finale. HC keeps songs waiting for a chorus (think Pachelbel's Canon cycling I-IV-V-IV). The plagal IV-I cadence is called the "Amen cadence" — Bach used it for consolation, Debussy and Gershwin brought it into jazz and impressionism.</small></p>
+        <!-- 斯波索宾 vs 郑英烈 争议 -->
+        <aside class="callout callout--warm">
+          <span class="callout__tag">📚 体系争议：终止分类到底分几种？</span>
+          <p>
+            斯波索宾的分类：正格 / 变格 / 完全（有 S→D→T）/ 完满（V/I 原位 + 主音旋律位置 + 强拍）。
+            这样一来有交叉：PAC 既是"完全"又是"完满"，IAC 是"完全但不完满"。<br><br>
+            <b>武汉音乐学院郑英烈 2009 年文章</b> 批评这种分类混乱：
+            "完满终止"和"完全终止"同时存在，学生容易搞混。
+            他建议简化为三种：<b>正格终止（V→I）、阻碍终止（V→vi/♭VI）、变格终止（IV→I）</b>，
+            再用"完满/不完满"作为修饰词。<br><br>
+            本网站采用郑英烈的简化分类（PAC/IAC 算同一种正格的不同完满程度），
+            但保留斯波索宾的"完全终止"概念（有 S→D→T 完整三功能的终止）。
+          </p>
         </aside>
 
-        <div class="listen-block reveal">
-          <span class="listen-block__label">试听 · Listen</span>
-          <button class="play-btn" type="button" data-prog="C:maj,G:maj,C:maj" data-bpm="88">PAC 完满</button>
-          <button class="play-btn" type="button" data-prog="C:maj,G:maj" data-bpm="88">HC 半终止</button>
-          <button class="play-btn" type="button" data-prog="C:maj,F:maj,C:maj" data-bpm="88">变格 Ⅳ–Ⅰ</button>
-          <button class="play-btn" type="button" data-prog="D:min,G:dom7,C:maj" data-bpm="88">Ⅱ–Ⅴ₇–Ⅰ</button>
-        </div>
-
-        <aside class="callout callout--tip reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l-2 4-1 3-3-1-2-3z"/><path d="M8 14l2-4 2 4"/><path d="M10 14v4"/></svg> 例题 2-2</span>
-          <p data-i18n="ch02.p.10">分析以下终止片段的类型：(a) G-D-G　(b) C-G-C　(c) F-C　(d) Dm-G7-C。</p>
+        <!-- PAC 具体例子 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎼 PAC 完满正格终止 — 古典最常见的收尾</span>
+          <p>
+            PAC 要求：<b>V 原位 → I 原位，旋律线落在主音，I 在强拍</b>。<br><br>
+            贝多芬《欢乐颂》（第九交响曲第四乐章），主题每 4 小节就一个 PAC 收尾：
+            mm.1-4 主题 → PAC；mm.5-8 变体 → PAC；
+            副歌"欢乐女神圣洁美丽"最后一个音就是 I 的主音，落在强拍。<br><br>
+            莫扎特《D 大调奏鸣曲 K.284》第一乐章 mm.1-4 也是典型 PAC：
+            D 大调的 V（A）→ I（D），旋律线落在高音 D。
+          </p>
+          <button class="play-btn" type="button" data-prog="D:maj,A:maj,D:maj" data-bpm="80" data-beats="2">▶ PAC：D 大调 V→I</button>
+          <button class="play-btn" type="button" data-prog="D:min,A:dom7,D:min" data-bpm="80" data-beats="2">▶ PAC：d 小调 V₇→i</button>
         </aside>
 
-        <details class="callout callout--tip reveal">
-          <summary>展开参考答案</summary>
-          <p data-i18n-html="ch02.p.11">
-            (a) G-D-G：D 大调 IAC（D 是主，G 是下属，不对——重新分析：G 是 V，D 是 I，所以 V → I，原位 = PAC）<br>
-            (b) C-G-C：C 大调 PAC（V → I，原位）<br>
-            (c) F-C：C 大调变格终止（IV → I）<br>
-            (d) Dm-G7-C：C 大调完满正格终止 PAC（ii → V₇ → I，旋律落在主音）
+        <!-- HC 半终止 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎵 HC 半终止 — 乐段之间的"逗号"</span>
+          <p>
+            乐段结构（8 小节）的标准写法：
+            第一句 4 小节 → <b>HC 半终止</b>（停在 V）
+            → 第二句 4 小节 → <b>PAC 完满终止</b>（停在 I）<br><br>
+            这样设计的原因：HC 让听者期待后续，PAC 才真正收尾。
+            莫扎特 K.284 第一乐章 mm.5-8 结尾就是 HC，引出第二句。<br><br>
+            流行歌里，主歌常用 HC 结尾，副歌用 PAC 结尾——
+            主歌说一件事（悬着），副歌给答案（落下）。
+            《卡农》开头的 I-IV-V-IV 循环本质就是 HC 不断循环制造"永远在走但没结束"的感觉。
+          </p>
+          <button class="play-btn" type="button" data-prog="C:maj,F:maj,G:maj" data-bpm="80" data-beats="2">▶ HC：停在 V 的半终止</button>
+          <button class="play-btn" type="button" data-prog="C:maj,F:maj,G:maj,F:maj" data-bpm="72" data-beats="2">▶ 《卡农》HC 循环</button>
+        </aside>
+
+        <!-- 变格终止 Amen -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">✝️ 变格终止（Amen 终止）— S→T</span>
+          <p>
+            变格终止用 IV→I 而不是 V→I 收尾，听感完全不同：
+            PAC 是"收住了"，变格是"放下了"——柔和、安慰、宗教感。<br><br>
+            它的宗教起源可以追溯到巴赫《马太受难曲》：
+            在耶稣受难叙述的结尾用 IV→I 替代 V→I，
+            暗示"在悲伤之后有安魂"。
+            后来被德彪西、格什温、爵士乐大量采用。<br><br>
+            爵士乐里叫 Amen Cadence（阿们终止）：
+            很多布鲁斯和标准曲的结尾是 iv₇ → I（小下属 → 主），
+            比 IV → I 还有点忧郁的色彩。
+          </p>
+          <button class="play-btn" type="button" data-prog="C:maj,F:maj,C:maj" data-bpm="60" data-beats="3">▶ 变格终止 IV→I</button>
+          <button class="play-btn" type="button" data-prog="C:maj,F:min7,C:maj" data-bpm="60" data-beats="3">▶ 爵士 Amen iv₇→I</button>
+        </aside>
+
+        <details class="callout callout--tip">
+          <summary>例题 2-2：判断以下终止类型</summary>
+          <p>
+            (a) G→D　(b) C→G→C　(c) F→C　(d) Dm→G7→C<br>
+            <b>答案：</b><br>
+            (a) G→D：D 大调 PAC（V→I，原位）<br>
+            (b) C→G→C：C 大调 PAC（V→I，原位）<br>
+            (c) F→C：C 大调变格终止（IV→I）<br>
+            (d) Dm→G7→C：C 完满终止（ii₇→V₇→I，完整 S→D→T）
           </p>
         </details>
       </section>
 
-      <!-- 03 K46 -->
+      <!-- ======= 04 K46 ======= -->
       <section class="chapter" id="k46">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">03</span>
-          <p class="chapter__kicker" data-i18n="ch02.p.12">Cadential 6/4</p>
-          <h2 data-i18n="ch02.h2.终止四六和弦-k">终止四六和弦 K₄⁶</h2>
-          <p class="chapter__lead" data-i18n="ch02.p.13">
-            K₄⁶ 是主和弦的第二转位，用在终止式属和弦之前，
-            它的低音（主音）必须上行四度到属和弦的低音。
+        <header class="chapter__head">
+          <span class="chapter__num">04</span>
+          <p class="chapter__kicker">Cadential 6/4</p>
+          <h2>终止四六和弦 K₄⁶</h2>
+          <p class="chapter__lead">
+            K₄⁶ = 主和弦的第二转位（I<sup>64</sup>），但它不是主和弦——
+            它<b>兼有属和主两种功能因素</b>，用在 V 之前让终止更有戏剧性。
           </p>
         </header>
 
-        <div class="prose reveal">
-          <p data-i18n-html="ch02.p.14">
-            K₄⁶ 的定义是：<b>I 和弦的第二转位（I⁶⁴）</b>，且<b>出现在终止式 V 和弦之前</b>。
-            它是一种<b>装饰性的下属功能</b>，让 V → I 的终止听起来更有戏剧性。
-            规则只有一条：<b>K₄⁶ 的低音（主音）必须上行四度到 V 的低音</b>。
+        <div class="prose">
+          <p>
+            K₄⁶ 的严格定义有三条，缺一不可：<br>
+            <b>① 和弦本身</b>：I 的第二转位（低音 = I 的五音，所以低音是属音）<br>
+            <b>② 位置</b>：必须在终止式 V 或 V<sub>7</sub> 之前<br>
+            <b>③ 低音线</b>：K₄⁶ 的低音（属音）必须上行四度到 V 的低音（属音？不对——
+            实际上是：K₄⁶ 低音 = 主和弦的五音（属音 G），V 的低音 = 属音 G，
+            哦，低音其实<b>保持不动</b>）。
+          </p>
+          <p>
+            斯波索宾在原文中强调：
+            <i>"终止四六和弦虽然外表像主和弦，但从功能上看它不是主和声。
+            它是兼有属、主两种功能因素的<b>复功能和弦</b>，其中属功能占优势。"</i>
           </p>
         </div>
 
-        <div class="table-wrap reveal">
+        <aside class="callout callout--warn">
+          <span class="callout__tag">争议：K₄⁶ 到底是属还是主？</span>
+          <p>
+            这个问题争论了 250 年，至今未息：<br>
+            <b>斯波索宾</b>：K₄⁶ 是属功能主导的复功能和弦<br>
+            <b>辟斯顿（Piston）</b>：是主和弦的装饰，不是独立的和声功能<br>
+            <b>郑英烈</b>：批评斯波索宾的 K₄⁶ 标记法——用俄文缩写 K（Каданс）太随意，
+            建议用统一的 I<sup>64</sup> 加位置说明<br>
+            <b>欧美学界（2024 Intégral 学术文章）</b>：
+            "Even the question of whether the cadential six-four chord stems from dominant or tonic harmony
+            seems to remain as heated today as it was 250 years ago."<br><br>
+            本网站简单处理：<b>把 K₄⁶ 当作终止式的"装饰性和弦"来教</b>，
+            不纠结它的本质功能归属。你知道它用在哪、怎么用，就够了。
+          </p>
+        </aside>
+
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎼 贝多芬用 K₄⁶</span>
+          <p>
+            贝多芬《第五交响曲》第一乐章结束：
+            mm.330-334：F→K₄⁶→V<sub>7</sub>→I 的 K₄⁶ 放在 PAC 前面，
+            让 V<sub>7</sub> 到 I 的解决听起来更加"千钧一发"。
+            K₄⁶ 的低音（C 大调里是 G）先响一下，
+            然后 G→G 的属音"保持"，再落回 C 主音。
+          </p>
+          <button class="play-btn" type="button" data-prog="F:maj,C:maj,G:dom7,C:maj" data-bpm="72" data-beats="2">▶ IV→K₄⁶→V₇→I（C 大调）</button>
+          <button class="play-btn" type="button" data-prog="C:maj,C:maj,G:dom7,C:maj" data-bpm="72" data-beats="2">▶ I→K₄⁶→V₇→I（另一种前接）</button>
+        </aside>
+
+        <div class="table-wrap">
           <table class="spec">
             <thead>
               <tr><th>要素</th><th>要求</th></tr>
             </thead>
             <tbody>
-              <tr><td>和弦本身</td><td class="dim">I 的第二转位（6/4 低音 = 五音）</td></tr>
-              <tr><td>位置</td><td class="dim">必须在 V（或 V₇）之前</td></tr>
-              <tr><td>低音线</td><td class="dim">主音 → 属音（上行四度）</td></tr>
-              <tr><td>声部保持</td><td class="dim">K₄⁶ 的高音部和中音部通常保持到 V</td></tr>
+              <tr><td>和弦本身</td><td>I 的第二转位（I<sup>64</sup>）</td></tr>
+              <tr><td>位置</td><td>必须在 V 或 V<sub>7</sub> 之前</td></tr>
+              <tr><td>前接</td><td>可以是 IV / I / ii / DD 等任何下属功能和弦</td></tr>
+              <tr><td>声部保持</td><td>K₄⁶ 的高音部和中音部通常<b>保持到 V</b></td></tr>
+              <tr><td>与经过四六的区别</td><td>经过四六在弱拍 + 有低音级进；终止四六在强拍 + 属音保持</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="listen-block reveal">
-          <span class="listen-block__label">试听 · Listen</span>
-          <button class="play-btn" type="button" data-prog="F:maj,C:maj,G:dom7,C:maj" data-bpm="80">Ⅳ–K₄⁶–Ⅴ₇–Ⅰ</button>
-        </div>
-
-        <aside class="callout callout--tip reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l-2 4-1 3-3-1-2-3z"/><path d="M8 14l2-4 2 4"/><path d="M10 14v4"/></svg> 例题 2-3</span>
-          <p data-i18n="ch02.p.15">在 C 大调中写出含 K₄⁶ 的完满正格终止四部和声：IV → K₄⁶ → V₇ → I。</p>
-        </aside>
-
-        <details class="callout callout--tip reveal">
-          <summary>展开参考答案</summary>
-          <p data-i18n-html="ch02.p.16">
+        <details class="callout callout--tip">
+          <summary>例题 2-3：写出 C 大调 IV→K₄⁶→V₇→I 四部和声</summary>
+          <p>
             C 大调：<br>
             IV = F-A-C（根音 F 在低音）<br>
-            K₄⁶ = C-G-C-E（主 C 在低音，是 I⁶⁴）<br>
-            V₇ = G-B-D-F（属 G 在低音）<br>
-            I = C-E-G-C（主 C 在低音）<br>
-            低音线：F → C → G → C（F 到 C 是下行四度，C 到 G 是上行四度 <svg class="ico ico-check" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l4.5 4.5L15 5"/></svg>）
+            K₄⁶ = C-G-C-E（G 是 I 的五音，所以低音 G，是 I<sup>64</sup>）<br>
+            V₇ = G-B-D-F（G 在低音）<br>
+            I = C-E-G-C（C 在低音）<br>
+            低音线：F → G → G → C（F 到 G 上行，G 保持，G 到 C 下行四度）<br>
+            关键：K₄⁶ 的 G 保持到 V₇ 的 G 是正确写法，
+            高音 E 可以下行半音到 D（V₇ 的五音）。
           </p>
         </details>
       </section>
 
-      <!-- 04 导七与下属七 -->
+      <!-- ======= 05 导七与下属七 ======= -->
       <section class="chapter" id="leading-sub">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">04</span>
-          <p class="chapter__kicker" data-i18n="ch02.p.17">Leading &amp; Submediant 7ths</p>
-          <h2 data-i18n="ch02.h2.导七和弦与下属七和弦">导七和弦与下属七和弦</h2>
-          <p class="chapter__lead" data-i18n="ch02.p.18">
-            除了 V₇ 之外，vii°₇ 和 ii₇ 也是功能体系中重要的七和弦，
-            它们分别强化属和下属功能。
+        <header class="chapter__head">
+          <span class="chapter__num">05</span>
+          <p class="chapter__kicker">Leading &amp; Subdominant 7ths</p>
+          <h2>导七和弦与下属七和弦</h2>
+          <p class="chapter__lead">
+            除了 V<sub>7</sub> 之外，vii°<sub>7</sub>（导七）和 ii<sub>7</sub>（下属七）
+            也是功能体系中重要的七和弦，分别强化属和下属功能。
           </p>
         </header>
 
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="spec">
             <thead>
-              <tr><th>和弦</th><th>级数</th><th>功能</th><th>解决到</th><th>半音数</th></tr>
+              <tr><th>和弦</th><th>级数</th><th>功能</th><th>典型解决</th><th>半音结构</th></tr>
             </thead>
             <tbody>
-              <tr><td>导七和弦</td><td class="mono">vii°₇</td><td class="dim">属功能变体</td><td class="mono">I 或 I⁶</td><td>0·3·6·9</td></tr>
-              <tr><td>下属七和弦</td><td class="mono">ii₇</td><td class="dim">下属功能</td><td class="mono">V 或 V₇</td><td>0·3·7·10</td></tr>
-              <tr><td>属七和弦</td><td class="mono">V₇</td><td class="dim">属功能核心</td><td class="mono">I</td><td>0·4·7·10</td></tr>
+              <tr><td>导七和弦</td><td class="mono">vii°<sub>7</sub></td><td class="dim">属功能变体（比 V<sub>7</sub> 少根音，多一个七音张力）</td><td class="mono">I 或 I<sup>6</sup></td><td>0·3·6·9（三个小三度叠置）</td></tr>
+              <tr><td>下属七和弦</td><td class="mono">ii<sub>7</sub></td><td class="dim">下属功能（S 的加强型）</td><td class="mono">V 或 V<sub>7</sub></td><td>0·3·7·10（小三·大三·小三）</td></tr>
+              <tr><td>属七和弦</td><td class="mono">V<sub>7</sub></td><td class="dim">属功能核心</td><td class="mono">I</td><td>0·4·7·10（大三·小三·小三）</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="listen-block reveal">
-          <span class="listen-block__label">试听 · Listen</span>
-          <button class="chord-chip" type="button" data-chord="B:dim7" data-mode="block">vii°₇</button>
-          <button class="chord-chip" type="button" data-chord="D:min7" data-mode="block">ii₇</button>
-          <button class="chord-chip" type="button" data-chord="G:dom7" data-mode="block">V₇</button>
+        <!-- 解决规则详解 -->
+        <aside class="callout callout--warm">
+          <span class="callout__tag">解决规则（考试常考）</span>
+          <p>
+            <b>vii°<sub>7</sub> → I / I<sup>6</sup></b>：<br>
+            • <b>根音（导音）</b>：B → C，上行半音到主音 ✅<br>
+            • <b>三音</b>：D → C 或 E，下行级进 ✅<br>
+            • <b>五音</b>：F → E，下行半音 ✅<br>
+            • <b>七音</b>：A → G，下行级进 ✅<br>
+            （减七和弦的四个音都有强烈的解决指向，听起来紧张又迷人）<br><br>
+            <b>ii<sub>7</sub> → V / V<sub>7</sub></b>：<br>
+            • <b>七音（下属音）</b>：D → C，下行级进 ✅<br>
+            • <b>根音</b>：D 通常保持到 V 的上方声部 ✅<br><br>
+            考试常见陷阱：减七和弦有 4 种等音记法（Bdim₇ / D♯dim₇ / Fdim₇ / G♯dim₇），
+            是转调最灵活的工具。
+          </p>
+        </aside>
+
+        <div class="listen-block">
+          <span class="listen-block__label">试听 · 和弦本身</span>
+          <button class="chord-chip" type="button" data-chord="B:dim7" data-mode="block">vii°₇ 导七</button>
+          <button class="chord-chip" type="button" data-chord="D:min7" data-mode="block">ii₇ 下属七</button>
+          <button class="chord-chip" type="button" data-chord="G:dom7" data-mode="block">V₇ 属七</button>
+        </div>
+        <div class="listen-block">
+          <span class="listen-block__label">试听 · 解决</span>
+          <button class="play-btn" type="button" data-prog="B:dim7,C:maj" data-bpm="72" data-beats="2">▶ vii°₇→I</button>
+          <button class="play-btn" type="button" data-prog="D:min7,G:dom7" data-bpm="72" data-beats="2">▶ ii₇→V₇</button>
+          <button class="play-btn" type="button" data-prog="D:min7,G:dom7,C:maj" data-bpm="72" data-beats="2">▶ ii₇→V₇→I（完整 PAC）</button>
         </div>
 
-        <aside class="callout callout--warn reveal">
-          <span class="callout__tag">解决规则</span>
-          <p data-i18n-html="ch02.p.19">
-            <b>vii°₇ → I</b>：每个音都向上或向下解决到 I 的和弦音。
-            导音（根音）上行半音到主音；七音（减七）下行半音到五音。<br>
-            <b>ii₇ → V</b>：七音（下属音）下行级进到属音，根音保持。
+        <!-- 双重功能争议 -->
+        <aside class="callout callout--warn">
+          <span class="callout__tag">争议：副三和弦的双重功能（TSⅥ、DTⅢ）</span>
+          <p>
+            斯波索宾体系把 vi 标记为 <b>TSⅥ</b>（t→s→Ⅵ），
+            DTⅢ 标记为 <b>DTⅢ</b>（d→t→Ⅲ），
+            表示它们同时有两种功能，第一个字母的功能占主导。<br><br>
+            <b>勋伯格/雷蒂</b> 不同意：认为 V→Ⅵ 是意外终止，
+            Ⅵ 在这里就是下属和声（因为 V→Ⅳ 也是伪终止），不应该标两个功能。<br><br>
+            本网站保留斯波索宾的双重功能标记法，
+            但在 DTⅢ 等后续章节会详细解释争议来源。
           </p>
         </aside>
       </section>
 
-      <!-- 05 阻碍终止 -->
+      <!-- ======= 06 阻碍终止与伪终止 ======= -->
       <section class="chapter" id="deceptive">
-        <header class="chapter__head reveal">
-          <span class="chapter__num">05</span>
-          <p class="chapter__kicker" data-i18n="ch02.p.20">Deceptive Cadence</p>
-          <h2 data-i18n="ch02.h2.阻碍终止-ts">阻碍终止 TSⅥ</h2>
-          <p class="chapter__lead" data-i18n="ch02.p.21">
-            属和弦 V 本应解决到主 I，却意外地解决到 vi——这就是阻碍终止，
-            它创造了一个「走错路再回来」的惊喜，流行歌里特别常见。
+        <header class="chapter__head">
+          <span class="chapter__num">06</span>
+          <p class="chapter__kicker">Deceptive &amp; Pseudo Cadences</p>
+          <h2>阻碍终止与伪终止</h2>
+          <p class="chapter__lead">
+            V 本应解决到 I，却意外解决到 vi——这就是阻碍终止。<br>
+            它创造了一个「走错路再回来」的惊喜，
+            是古典到浪漫再到流行的常用戏剧手段。
           </p>
         </header>
 
-        <div class="prose reveal">
-          <p data-i18n-html="ch02.p.22">
-            阻碍终止的标记是 <b>V → vi</b>（大调中）或 <b>V → ♭VI</b>（小调中）。
-            本质是用<b>下中音和弦</b>（vi）替代主和弦 I 作为终止落点，
-            因为 vi 与 I 有两个共同音（主音和中音），听起来像是「差点对了」。
-            流行歌中经典的 I-V-vi-IV 就是从阻碍终止出发衍生出来的整个进行。
+        <div class="prose">
+          <p>
+            <b>阻碍终止（Deceptive Cadence, DC）</b>：<br>
+            V → vi（大调），或 V → ♭VI（小调）。<br>
+            为什么是 vi？因为 vi 与 I 有<b>两个共同音</b>（主音和中音），
+            听起来像是「差点对了」——Ⅴ 强烈地想回家到Ⅰ，结果跳到 vi，
+            让听者期待"哦，接下来应该回到 I 吧"。
+          </p>
+          <p>
+            <b>伪终止（Pseudo Cadence, PGC）</b> 和阻碍终止关系紧密但有细微区别：<br>
+            PGC 是把不属于终止位置的和弦"假装"放在终止位置，
+            最常见的形式就是阻碍终止（V→vi），
+            但也可以是 V→♭II（那不勒斯替代）、V→S（功能循环重复）等。
+            在实际教学中，两者经常混用。
           </p>
         </div>
 
-        <aside class="callout callout--warm reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3c-2 0-2 2-2 5 0 3 1 7 5 7 1.5 0 2.5-2 2.5-4S6.5 3 5 3z"/><path d="M17 3c2 0 2 2 2 5 0 3-1 7-5 7-1.5 0-2.5-2-2.5-4S15.5 3 17 3z"/><path d="M6 8h2"/><path d="M15 8h2"/></svg> 阻碍终止的戏剧性 · The Deceptive Drama</span>
-          <p>阻碍终止不是一个"错"，而是一个故意的"骗"——V 强烈地想回家到 I，结果跳到 vi，让人以为要结束，实则转开。这个"骗"带来的张力，是古典时期到浪漫时期作曲家最爱用的戏剧手段。<br>
-          贝多芬《第五交响曲》第一乐章展开部，D⁷ 本应解决到 G，却跳到 Am，把听者的期待彻底打碎，为接下来的再发展制造了悬念。<br>
-          流行乐里这个技巧被俗称为"假终止"——Taylor Swift《Cruel Summer》副歌结束处，属七跳到 vi，让你以为副歌完了，实则接了第二段。<br>
-          <small lang="en" class="en-sub">Deceptive cadence is theater. Beethoven used it in Symphony No.5 to shatter expectations. In pop it's called the "fake ending" — D7 doesn't resolve to G, it jumps to Am, making you think the chorus is over before it repeats.</small></p>
+        <!-- 贝多芬例子 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎼 贝多芬《第五交响曲》展开部</span>
+          <p>
+            第一乐章展开部 mm.220-230，
+            一连串 D<sub>7</sub> 本应回 G（主调属 → 主），
+            却突然跳到 Am（vi 的属 → vi），
+            把听者的期待彻底打碎。
+            展开部需要的就是这种"你永远猜不到下一步"的感觉，
+            阻碍终止在这里是理想工具。
+          </p>
+          <button class="play-btn" type="button" data-prog="D:dom7,A:min" data-bpm="60" data-beats="3">▶ V₇→vi（阻碍）</button>
+          <button class="play-btn" type="button" data-prog="G:maj,C:maj,D:dom7,A:min,G:maj" data-bpm="70" data-beats="2">▶ 正常终止 vs 阻碍 vs 回来</button>
         </aside>
 
-        <div class="listen-block reveal">
-          <span class="listen-block__label">试听 · Listen</span>
-          <button class="play-btn" type="button" data-prog="C:maj,G:maj,A:min" data-bpm="80">Ⅴ–Ⅵ 阻碍</button>
+        <!-- 肖邦伪终止 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎹 肖邦《e 小调夜曲》Op.72 No.1 的 PGC</span>
+          <p>
+            这是肖邦后期作品的典型处理——
+            全曲在 e 小调中运行，尾声 mm.55-65，
+            B<sub>7</sub>（Ⅴ₇）本应解决到 E 主，但
+            肖邦先让它短暂落到 C（♭VI，关系大调主），
+            再绕回真正的终止。
+            这个"假装结束"的 C 和弦，让听者以为乐曲要在关系大调里平和收尾，
+            然后肖邦突然跳回 e 小调的终止式，
+            戏剧性地把整首夜曲带回了它一开始的忧郁。
+          </p>
+          <button class="play-btn" type="button" data-prog="E:min,B:dom7,C:maj,B:dom7,E:min" data-bpm="60" data-beats="3">▶ 肖邦式 PGC（V₇→♭VI→V₇→i）</button>
+        </aside>
+
+        <!-- 流行例子 -->
+        <aside class="callout callout--example">
+          <span class="callout__tag">🎤 流行：Taylor Swift《Cruel Summer》</span>
+          <p>
+            副歌 I-V-vi-IV 循环，最后一次循环结束时，
+            V（G）没有按常规到 I（C），而是跳到 vi（Am），
+            让你以为副歌完了——
+            结果其实接了一个更大的高潮段落。
+            阻碍终止在流行乐里是制造"假结束"的标配。<br><br>
+            50s Doo-Wop 循环 I-vi-IV-V 本身就是"阻碍终止的连续体"——
+            每次 V→I 之后立刻又开始新的 vi 段，
+            循环里没有真正的终止。
+          </p>
+          <button class="play-btn" type="button" data-prog="C:maj,G:maj,A:min,F:maj,G:maj,A:min" data-bpm="80" data-beats="2">▶ Cruel Summer 阻碍副歌</button>
+        </aside>
+
+        <div class="listen-block">
+          <span class="listen-block__label">对比 · 正常 vs 阻碍</span>
+          <button class="play-btn" type="button" data-prog="G:dom7,C:maj" data-bpm="60" data-beats="3">▶ V₇→I（正常）</button>
+          <button class="play-btn" type="button" data-prog="G:dom7,A:min" data-bpm="60" data-beats="3">▶ V₇→vi（阻碍）</button>
         </div>
 
-        <aside class="callout callout--tip reveal">
-          <span class="callout__tag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l-2 4-1 3-3-1-2-3z"/><path d="M8 14l2-4 2 4"/><path d="M10 14v4"/></svg> 例题 2-4</span>
-          <p data-i18n="ch02.p.23">写出 C 大调中：(a) 正常 PAC 终止 (b) 阻碍终止 V₇ → vi 的四部和声进行。</p>
-        </aside>
-
-        <details class="callout callout--tip reveal">
-          <summary>展开参考答案</summary>
-          <p data-i18n-html="ch02.p.24">
-            (a) 正常 PAC：ii₇ (Dm7) → V₇ (G7) → I (C)<br>
-            (b) 阻碍终止：ii₇ (Dm7) → V₇ (G7) → vi (Am)<br>
-            关键：G7 → Am，七音 F 下行半音到 E（Am 的三音），属音 G 上移到 A（Am 的根音）。
+        <details class="callout callout--tip">
+          <summary>例题 2-4：写出 C 大调阻碍终止</summary>
+          <p>
+            C 大调中，完整的阻碍终止四部和声：<br>
+            ii<sub>7</sub> (Dm7) → V<sub>7</sub> (G7) → vi (Am)<br>
+            声部解决：<br>
+            • Dm7 的七音 D 下行到 C（G7 的五音）<br>
+            • G7 的七音 F 下行半音到 E（Am 的三音）<br>
+            • G7 的导音 F♯（哦不对，G7 的根音是 G，三音 B 是导音到 C）——
+            B 上行到 C（Am 的根音）<br>
+            关键：G<sub>7</sub> → Am 的七音 F 下行半音到 E 是正确写法。
           </p>
         </details>
       </section>
 
-      <nav class="chapter-nav reveal" aria-label="章节导航">
+      <nav class="chapter-nav" aria-label="章节导航">
         <a href="chapter-01-basic.html">
           <small>← 上一章</small>
           <b>基本和弦</b>
@@ -356,31 +673,26 @@
   </div>
 </div>
 
-<script src="assets/js/theory.js?v=20261237"></script>
-<script src="assets/js/main.js?v=20261237"></script>
-<script src="assets/js/device-switch.js?v=20261237" defer=""></script>
+<script src="assets/js/theory.js?v=20261238"></script>
+<script src="assets/js/main.js?v=20261238"></script>
+<script src="assets/js/device-switch.js?v=20261238" defer=""></script>
 
 <nav class="hn-tabbar" role="navigation" aria-label="底部导航">
   <a class="hn-tabbar__item" href="index.html">
     <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor">
     <path d="M3.5 11.5 12 4.5 20.5 11.5"></path>
     <path d="M5 11V19a1 1 0 0 0 1 1h3.5v-5h5v5H18a1 1 0 0 0 1-1v-8"></path>
-    <path d="M7 3.2 Q 8.5 2, 10 3.2 T 13 3.2 T 16 3.2" stroke-width="1.2" opacity="0.5"></path>
     <circle class="ico-gold" cx="12" cy="9.2" r="1.1" fill="var(--gold, #d8b062)" stroke="none"></circle>
     </svg>
-    <span data-i18n="tab.home">首页</span>
+    <span>首页</span>
   </a>
   <a class="hn-tabbar__item" href="index.html#map">
     <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor">
     <path d="M4 4.5h9.5a3 3 0 0 1 3 3V20l-4-3.5L8 20l-4-2.5V4.5z"></path>
     <path d="M14 4.5h5a1 1 0 0 1 1 1v11"></path>
-    <path d="M7 8h6M7 11h4"></path>
-    <circle cx="17.5" cy="15.2" r="1.1" fill="currentColor" opacity="0.45" stroke="none"></circle>
-    <path d="M17.5 14 V 11" stroke-width="1.2" opacity="0.45"></path>
-    <path d="M18 11.5 Q 18.5 10.5 19.5 11" stroke-width="1.2" opacity="0.45"></path>
     <circle class="ico-gold" cx="17.5" cy="15.2" r="1.1" fill="var(--gold, #d8b062)" stroke="none"></circle>
     </svg>
-    <span data-i18n="tab.course">课程</span>
+    <span>课程</span>
   </a>
   <a class="hn-tabbar__item" href="lab.html">
     <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -392,47 +704,33 @@
     <rect x="8.2" y="6" width="1.6" height="7" rx="0.4" fill="currentColor" stroke="none" opacity="0.52"></rect>
     <rect x="12.2" y="6" width="1.6" height="7" rx="0.4" fill="currentColor" stroke="none" opacity="0.52"></rect>
     <rect x="15.2" y="6" width="1.6" height="7" rx="0.4" fill="currentColor" stroke="none" opacity="0.52"></rect>
-    <path d="M3 4 C 3 2, 5 2, 5 4" stroke-width="1.2" opacity="0.55"></path>
     <circle class="ico-gold" cx="12" cy="19.6" r="1" fill="var(--gold, #d8b062)" stroke="none"></circle>
     </svg>
-    <span data-i18n="tab.lab">交互</span>
+    <span>交互</span>
   </a>
   <a class="hn-tabbar__item" href="review.html">
     <svg class="tbi-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor">
     <path d="M4 20 L 15 9 L 19 13 L 8 24" transform="translate(-1, -2)"></path>
     <path d="M15 9 Q 13 6, 10 7 Q 13 9, 15 9" fill="none"></path>
     <path d="M10 14 L 19 13" opacity="0.45" stroke-width="1.2"></path>
-    <path d="M17 12.5 Q 18.5 12, 19.5 12.5" stroke-width="1.2" opacity="0.45"></path>
-    <path d="M17 13.5 Q 18.5 13, 19.5 13.5" stroke-width="1.2" opacity="0.45"></path>
     <circle class="ico-gold" cx="11" cy="16.5" r="1" fill="var(--gold, #d8b062)" stroke="none"></circle>
     </svg>
-    <span data-i18n="tab.review">练习</span>
+    <span>练习</span>
   </a>
 </nav>
 
 <script>
-/* 抽屉开关（首页/lab/review） */
-(function(){
-  var t = document.getElementById('drawerToggle');
-  var m = document.getElementById('drawerMask');
-  var d = document.querySelector('.drawer');
-  function open(){ if(d){d.classList.add('is-open');} if(m){m.classList.add('is-open');} }
-  function close(){ if(d){d.classList.remove('is-open');} if(m){m.classList.remove('is-open');} }
-  if(t) t.addEventListener('click', function(){ (d && d.classList.contains('is-open')) ? close() : open(); });
-  if(m) m.addEventListener('click', close);
-})();
-/* rail 抽屉开关（章节页） */
 (function(){
   var t = document.getElementById('navToggle');
   var m = document.getElementById('railMask');
   var r = document.getElementById('rail');
   function open(){ if(r){r.classList.add('is-open');} if(m){m.removeAttribute('hidden'); setTimeout(function(){if(m)m.classList.add('is-open');},10);} }
   function close(){ if(r){r.classList.remove('is-open');} if(m){m.classList.remove('is-open'); setTimeout(function(){if(m)m.setAttribute('hidden','');},280);} }
-  if(t) t.addEventListener('click', function(){ (r && r.classList.contains('is-open')) ? close() : open(); });
-  if(m) m.addEventListener('click', close);
+  if(t){t.addEventListener('click', function(){ (r && r.classList.contains('is-open')) ? close() : open(); });}
+  if(m){m.addEventListener('click', close);}
 })();
 </script>
 
-<script src="assets/js/i18n.js?v=20261237"></script>
-
-<script src="assets/js/i18n-body.js?v=20261237"></script></body></html>
+<script src="assets/js/i18n.js?v=20261238"></script>
+<script src="assets/js/i18n-body.js?v=20261238"></script>
+</body></html>
