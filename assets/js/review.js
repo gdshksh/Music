@@ -302,6 +302,15 @@
         state.questions = shuffle(state.questions).slice(0, 20);
       }
 
+      // 正常练习模式开启新一轮 → 清空 state.done / correct（但保留 wrong / saved 用于错题本）
+      // 错题本 / 收藏模式不清空，因为那两个就是要恢复之前的答题状态
+      if (state.mode === 'normal') {
+        state.done = {};
+        state.correct = [];
+        setJSON(LS.done, {});
+        setJSON(LS.correct, []);
+      }
+
       state.currentIdx = 0;
       state.finished = false;   // 重置结束页标志
       hideLoading();
