@@ -657,59 +657,72 @@
     // 听音题播放按钮
     var playBtn = card.querySelector('.rev-ear-play');
     if (playBtn) {
+      var playTimer = null;  // 每个 card 独立 timer，避免切题时残留
       playBtn.addEventListener('click', function () {
         if (window.HT && HT.unlock) HT.unlock();
         var qid = card.getAttribute('data-qid');
         var q = findQ(qid);
         if (!q || !q.audio || !window.HT) return;
+
+        // 如果上一个 timer 还在跑，清掉（连续点的保护）
+        if (playTimer) { clearTimeout(playTimer); playTimer = null; }
         playBtn.classList.add('is-playing');
         playBtn.disabled = true;
+
+        var realDurSec = 1.5;  // theory.js 实际播放秒数
         try {
           if (q.audio.kind === 'interval') {
-            HT.playInterval(q.audio.interval, {
+            var r = HT.playInterval(q.audio.interval, {
               root: q.audio.root,
               octave: q.audio.octave || 4,
               mode: q.audio.mode || 'block',
+              down: q.audio.down || false,   // ← 补上：下行音程
+              gap: q.audio.gap || 0.28,
               duration: q.audio.duration || 1.2
             });
-            dur = (q.audio.duration || 1.5) * 1000 + 200;
+            realDurSec = (r && r.duration) || (q.audio.duration || 1.5) + 0.4;
           } else if (q.audio.kind === 'chord') {
-            HT.playChord(q.audio.spec, {
+            var r = HT.playChord(q.audio.spec, {
               mode: q.audio.mode || 'block',
               duration: q.audio.duration || 1.8
             });
-            dur = (q.audio.duration || 1.8) * 1000 + 200;
+            realDurSec = (r && r.duration) || (q.audio.duration || 1.8) + 0.4;
           } else if (q.audio.kind === 'chord_inv') {
-            // 转位和弦：audio.spec + audio.inv（0=原位,1=一转,2=二转,3=三转）
             var invN = q.audio.inv || 0;
-            var chordObj = HT.parseSpec(q.audio.spec);
+            var durArg = q.audio.duration || 1.8;
             if (invN > 0 && typeof HT.invert === 'function') {
               var invResult = HT.invert(q.audio.spec, invN);
               var invMidis = invResult.notes.map(function (n) { return n.midi; });
-              HT.playMidis(invMidis, {
+              var r = HT.playMidis(invMidis, {
                 mode: q.audio.mode || 'block',
-                duration: q.audio.duration || 1.8
+                duration: durArg
               });
+              realDurSec = (r && r.duration) || durArg + 0.4;
             } else {
-              HT.playChord(q.audio.spec, { mode: q.audio.mode || 'block', duration: q.audio.duration || 1.8 });
+              var r = HT.playChord(q.audio.spec, { mode: q.audio.mode || 'block', duration: durArg });
+              realDurSec = (r && r.duration) || durArg + 0.4;
             }
-            dur = (q.audio.duration || 1.8) * 1000 + 200;
           } else if (q.audio.kind === 'sequence') {
-            // 和弦连接：audio.chords = ['C:maj','F:maj',...], audio.bpm, audio.beats
             var bpm = q.audio.bpm || 80;
             var beats = q.audio.beats || 2;
-            HT.playSequence(q.audio.chords, {
+            var r = HT.playSequence(q.audio.chords, {
               bpm: bpm,
               beats: beats,
               mode: q.audio.mode || 'block'
             });
-            dur = q.audio.chords.length * (60 / bpm) * beats * 1000 + 400;
+            realDurSec = (r && r.duration) || q.audio.chords.length * (60 / bpm) * beats + 0.5;
           }
-        } catch (e) { console.warn('Ear play error:', e); }
-        setTimeout(function () {
+        } catch (e) {
+          console.warn('Ear play error:', e);
+          realDurSec = 0.5;  // 出错也快速恢复
+        }
+
+        var restoreMs = Math.max(500, Math.ceil(realDurSec * 1000) + 250);
+        playTimer = setTimeout(function () {
           playBtn.classList.remove('is-playing');
           playBtn.disabled = false;
-        }, dur);
+          playTimer = null;
+        }, restoreMs);
       });
     }
 
