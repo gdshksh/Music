@@ -368,13 +368,14 @@
     html += '  </div>';
     html += '  <div class="rev-stem">' + esc(getText(q, 'stem')) + '</div>';
 
-    // 听音题：播放按钮 + 选项
+    // 听音题：播放按钮 + 标准音按钮 + 选项
     if (q.type === 'ear') {
-      var playLabel = lang === 'en' ? '▶ Play audio' : '▶ 播放';
-      var replayLabel = lang === 'en' ? '↻ Replay' : '↻ 重播';
+      var playLabel = lang === 'en' ? '▶ Play' : '▶ 播放';
+      var stdLabel = lang === 'en' ? '♪ A4' : '♪ 标准音 A4';
       html += '  <div class="rev-ear-bar">';
+      html += '    <button class="rev-ear-std" type="button" title="' + (lang === 'en' ? 'Play reference pitch A4 (440Hz)' : '听标准音 A4 = 440Hz') + '">' + stdLabel + '</button>';
       html += '    <button class="rev-ear-play" data-action="play">' + playLabel + '</button>';
-      html += '    <span class="rev-ear-hint">' + (lang === 'en' ? '(Click to hear the interval)' : '(建议戴耳机)') + '</span>';
+      html += '    <span class="rev-ear-hint">' + (lang === 'en' ? '(Click ▶ to hear the question audio)' : '(先按 ♪ 校准音高，再按 ▶ 听题)') + '</span>';
       html += '  </div>';
       html += '  <div class="rev-options">';
       var earOptions = (lang === 'en' && q.en && q.en.options) ? q.en.options : q.options;
@@ -653,6 +654,18 @@
   /* ---------- 绑定卡片事件 ---------- */
   function bindCardEvents(card) {
     if (!card) return;
+
+    // 标准音按钮（听音题专属）— 弹 A4 = MIDI 69 = 440Hz
+    var stdBtn = card.querySelector('.rev-ear-std');
+    if (stdBtn) {
+      stdBtn.addEventListener('click', function () {
+        if (window.HT && HT.unlock) HT.unlock();
+        if (!window.HT || !HT.playMidis) return;
+        stdBtn.classList.add('is-playing');
+        HT.playMidis([69], { mode: 'block', duration: 1.5, velocity: 0.95 });
+        setTimeout(function () { stdBtn.classList.remove('is-playing'); }, 1700);
+      });
+    }
 
     // 听音题播放按钮
     var playBtn = card.querySelector('.rev-ear-play');

@@ -5034,6 +5034,38 @@ html[data-force-device="mobile"] .rev-pager { flex-wrap: wrap; }
   border: 1px dashed rgba(102,80,142,.3);
   border-radius: 6px;
 }
+.rev-ear-std {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: var(--sp-2) var(--sp-3);
+  background: transparent;
+  color: var(--violet);
+  border: 1.5px solid var(--violet);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--sans);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .18s ease;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.rev-ear-std:hover {
+  background: rgba(102,80,142,.08);
+  transform: translateY(-1px);
+}
+.rev-ear-std.is-playing {
+  background: var(--violet);
+  color: #fff;
+  box-shadow: 0 0 0 0 rgba(102,80,142,.4);
+  animation: earStdPulse 1s ease-in-out 1;
+}
+@keyframes earStdPulse {
+  0% { box-shadow: 0 0 0 0 rgba(102,80,142,.4); }
+  60% { box-shadow: 0 0 0 8px rgba(102,80,142,0); }
+  100% { box-shadow: 0 0 0 0 rgba(102,80,142,0); }
+}
 .rev-ear-play {
   display: inline-flex;
   align-items: center;
