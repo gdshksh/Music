@@ -53,6 +53,12 @@
       var obj = JSON.parse(raw);
       if (!obj || !Array.isArray(obj.data)) return null;
       if (Date.now() - obj.ts > CACHE_TTL) return null;   // 过期
+      // schema 版本检查：ear 题库新版有 level 字段，旧版没有 → 清旧缓存
+      if (chapter === 0 && obj.data.length > 0 &&
+          obj.data[0].level === undefined && obj.data[Math.floor(obj.data.length / 2)].level === undefined) {
+        localStorage.removeItem('qbank_0');
+        return null;
+      }
       return obj.data;
     } catch (e) { return null; }
   }
@@ -249,9 +255,12 @@
       // normal: 根据 source / chapter 过滤
       if (state.source === 'chapter') {
         f = f.filter(function (q) { return q.chapter === state.chapter; });
-        // 难度筛选（只有听音章节才有 level 字段，理论/构写章节没有，跳过）
+        // 难度筛选（只有听音章节才有 level 字段）
+        // 兜底：如果题目没 level（旧版 ear.json 缓存），默认全部通过 level 过滤
         if (state.chapter === 0 && state.level !== 'all') {
-          f = f.filter(function (q) { return q.level === state.level; });
+          f = f.filter(function (q) {
+            return q.level === undefined || q.level === state.level;
+          });
         }
       }
       // source === 'all' 则不过滤
@@ -851,6 +860,14 @@
       if (levelSelect) {
         levelSelect.addEventListener('change', function () {
           state.level = (this.value === 'all') ? 'all' : parseInt(this.value, 10);
+          // 重新过滤 allQuestions（保留已加载的题库，不重新 fetch）
+          if (state.source === 'chapter' && state.chapter === 0) {
+            var filtered = filterQuestions(state.allQuestions);
+            state.questions = (filtered.length > 20) ? shuffle(filtered).slice(0, 20) : filtered.slice();
+            state.currentIdx = 0;
+            state.finished = false;
+            renderQuestion();
+          }
         });
       }
       // 初始隐藏（默认选的是 Ch01，不是听音）

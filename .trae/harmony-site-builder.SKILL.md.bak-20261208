@@ -1,0 +1,269 @@
+---
+name: harmony-site-builder
+description: 和声/乐理教育网站构建与维护 skill。适用于本仓库的章节扩充、听音题库编写、review 页音频播放、lab 交互实验、Push 发布流程。不要用于通用前端脚手架。
+---
+
+# Harmony Site Builder
+
+本仓库是一个纯静态的音乐理论教育网站。所有功能都靠 HTML + CSS + 原生 JS（无框架），音频用 Web Audio API（自写 theory.js），无后端。
+
+## 1. 项目结构速查
+
+```
+和弦网站/
+├── index.html                 课程主页 + 课程地图 (#map)
+├── chapter-01-basic.html ~ chapter-09-advanced-modulation.html   9 个章节页
+├── lab.html                   交互实验页（6 个 panel：钢琴构造/音程构造/等音重解/终止式识别/声部连接/重属和弦）
+├── review.html                练习中心（章节练习 / 听音训练 / 构写练习 / 错题本）
+├── assets/
+│   ├── css/style.css          主样式 (~2600 行)
+│   └── js/
+│       ├── theory.js          核心音乐理论库 (HT namespace)
+│       ├── main.js            通用交互（play-btn / chord-chip / rail）
+│       ├── review.js          练习中心 ~1000 行
+│       ├── device-switch.js   手机/电脑切换
+│       ├── i18n.js / i18n-body.js  中英双语
+│       └── questions/
+│           ├── ear.js / ear.json   听音题库 (269+ 题, index 0)
+│           ├── ch01.js ~ ch09.js / .json  理论题库 (each 100 题, index 1-9)
+│           ├── build.js / build.json  构写题库 (500 题, index 10)
+│           └── convert-questions.js  把 .js 题库转 .json (Node 脚本)
+└── package.json
+```
+
+## 2. theory.js 核心 API（HT namespace）
+
+```js
+// 和弦播放（原位/转位）
+HT.playChord('C:maj', { mode: 'block', duration: 1.2 })        // 同时发声
+HT.playChord('C:maj', { mode: 'arpeggio', duration: 1.2 })     // 琶音
+HT.playChord('C:maj/3', { mode: 'block' })                     // 一转（以三音为低音）
+HT.playChord('C:maj/5', { mode: 'block' })                     // 二转（以五音为低音）
+
+// 音程播放
+HT.playInterval('m3', { root: 'C', octave: 4, mode: 'melodic' })       // 旋律上行
+HT.playInterval('m3', { root: 'C', octave: 4, mode: 'melodic', down: true }) // 旋律下行
+HT.playInterval('P5', { root: 'C', octave: 4, mode: 'block' })        // 和声同时
+
+// 和弦连接序列（返回 { duration, total }）
+HT.playSequence(['C:maj', 'F:maj', 'G:maj', 'C:maj'], {
+  bpm: 80, beats: 2, duration: 1.2
+})
+
+// 钢琴组件
+HT.createPiano(element, { start: 48, octaves: 3 })   // start=midi, C3=48
+
+// 标准音
+HT.playMidis([69])   // A4 = 440Hz = MIDI 69, 1.5s
+```
+
+### Interval Key 速查
+`P1 m2 M2 m3 M3 P4 TT P5 m6 M6 m7 M7 P8` — 共 13 种（含三全音 TT）
+
+### Chord Spec 格式
+`C:maj C:min C:dim C:aug C:dom7 C:min7 C:dim7 C:min7b5`
+
+## 3. review.js 听音题库格式（ear.js / ear.json）
+
+```js
+{
+  id: 'ear-001',
+  type: 'ear',
+  level: 1|2|3,        // 初级/中级/高级
+  difficulty: 'easy|hard',
+  question: '听辨这段音程，它是？',
+  options: ['A. 小二度', 'B. 大二度', 'C. 小三度', 'D. 大三度'],
+  answer: 0,            // options 数组下标
+  audio: {
+    kind: 'interval',    // 'interval' | 'chord' | 'sequence'
+    interval: 'm2',      // kind=interval 时
+    root: 'C',
+    octave: 4,
+    mode: 'melodic',     // 'melodic' | 'block'
+    down: false,         // 下行旋律
+    spec: 'C:maj',       // kind=chord 时
+    sequence: ['C:maj','F:maj','G:maj']  // kind=sequence 时
+  }
+}
+```
+
+### level 分配
+- **level=1 初级**：自然音程（13 种）+ 原位三和弦 + 原位七和弦（根音集中 C/D/E/F/G/A，octave=4）
+- **level=2 中级**：转位和弦（加 `inv` 字段）+ 和弦连接（`kind:'sequence'`）+ 终止式
+- **level=3 高级**：离调副属 + 减七等音重解 + 变和弦
+
+### review.js 加载链路
+```
+用户点"开始练习" → cacheGet(chapter) 命中 → 直接返回
+→ tryFetch(LOCAL_BASE + '/' + QUESTION_FILES[chapter], 2500ms)
+→ tryFetch(CDN_BASE + '/' + QUESTION_FILES[chapter] + '?v=' + Date.now(), 4000ms)
+→ loadByScript(chapter) 兜底
+→ cacheSet(chapter, arr)  ← 本地/CDN 成功也要缓存！
+```
+
+**localStorage 缓存键**：`qbank_N = JSON.stringify({ ts: timestamp, data: [...] })`，7 天过期
+
+### review.js 做题状态
+```js
+state = {
+  chapter: 0,           // 0=ear, 1-9=theory, 10=build
+  source: 'chapter',    // 'chapter' | 'random'
+  mode: 'normal',       // 'normal' | 'wrong' | 'saved'
+  level: 'all'|1|2|3,   // 听音难度筛选
+  questions: [...],     // 当前抽的 20 题
+  done: {},             // { qid: { ans, correct, skipped? } }
+  wrong: [],            // 错题本 localStorage: hn-rev-wrong
+  correct: [],          // 答对
+}
+```
+
+### 已知 review.js Bug 与修复历史
+1. **entry card 点击没同步 state.chapter**（2026-12-07）：加 `state.source='chapter'; state.chapter=ch;`
+2. **重做时之前答过的题自动恢复**（2026-12-07）：`loadQuestions()` normal 模式清空 `state.done` 和 `state.correct`
+3. **音频播放按钮只点一次就卡**（2026-12-08）：dur 变量未声明、没传 down、切题没清旧 timer。修复：`clearTimeout(playTimer)` + 用 theory.js 返回的真实 duration
+4. **听音入口卡默认应该 level='all'**（2026-12-08）：入口 click handler 加 `state.level='all';`
+
+## 4. 章节页 HTML 模板结构
+
+```html
+<meta charset="UTF-8">
+<title>xxx · Chapter N | 和声笔记</title>
+<link rel="stylesheet" href="assets/css/style.css?v=YYYYMMDD">
+
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress"><span id="progressBar"></span></div>
+<button class="nav-toggle" id="navToggle">...</button>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand">...</a>
+    <nav class="toc"><ol>...</ol></nav>
+  </aside>
+  <main id="main">
+    <section class="chapter-masthead">...</section>
+    <section class="chapter" id="section-id">
+      <header class="chapter__head">...</header>
+      <div class="prose">...</div>
+      <aside class="callout callout--tip|warn|warm|example|history">...</aside>
+      <div class="listen-block">
+        <button class="chord-chip" data-chord="C:maj" data-mode="block">▶ C</button>
+        <button class="play-btn" data-prog="C:maj,G:maj,C:maj" data-bpm="80" data-beats="2">▶ PAC</button>
+      </div>
+      <details class="callout callout--tip">
+        <summary>展开参考答案</summary>
+        <p>...</p>
+      </details>
+    </section>
+    <nav class="chapter-nav">...</nav>
+    <footer class="site-footer">...</footer>
+  </main>
+</div>
+<script src="assets/js/theory.js?v=YYYYMMDD"></script>
+<script src="assets/js/main.js?v=YYYYMMDD"></script>
+<script src="assets/js/device-switch.js?v=YYYYMMDD"></script>
+<!-- 底部 tabbar 4 按钮：首页/课程/lab/review -->
+```
+
+### callout 变体说明
+| 类 | 颜色 | 用途 |
+|----|------|------|
+| `callout--tip` | teal 青 | 知识点、例题、技术提示 |
+| `callout--warn` | accent 橙红 | 警告、易错点、争议观点 |
+| `callout--warm` | violet 紫 | 体系争议、理论流派对比 |
+| `callout--example` | gold 金 + 暖渐变 | **音乐作品实例**（古典/流行）+ play-btn |
+| `callout--history` | 金色渐变 | 历史背景 |
+
+### 试听按钮两种
+```html
+<!-- 单和弦（main.js 已绑定）-->
+<button class="chord-chip" data-chord="G:dom7" data-mode="block">V₇</button>
+
+<!-- 和弦序列（main.js data-prog 分支）-->
+<button class="play-btn" data-prog="D:dom7,A:min" data-bpm="60" data-beats="3">
+  ▶ V₇→vi（阻碍）
+</button>
+```
+
+## 5. Push 流程
+
+```powershell
+$repo = "D:\桌面\知识网站\和弦网站总\和弦网站"
+$git  = "D:\Git\cmd\git.exe"
+
+# Step 1: 统一版本号（每次改 JS/CSS/HTML 都要 +1，浏览器缓存硬版本）
+# 今天日期 +1 位
+$ver = "20261238"   # ← 改成今天
+
+Get-ChildItem "$repo\*.html" | ForEach-Object {
+  $raw = Get-Content $_.FullName -Raw
+  $raw -replace '\.css\?v=\d+', ".css?v=$ver" `
+       -replace '\.js\?v=\d+', ".js?v=$ver" | Set-Content $_.FullName -NoNewline
+}
+
+# Step 2: commit + push
+& $git -C $repo add -A
+& $git -C $repo commit -m "descriptive message"
+& $git -C $repo push origin main
+
+# GitHub Connection reset 常发生，多试几次即可，本地 commit 不受影响
+```
+
+### 题库 JSON 重新生成（改了 .js 题库文件后）
+```powershell
+node "$repo\scripts\convert-questions.js"
+# 同时输出 11 个 .json: ear / ch01-ch09 / build
+```
+
+## 6. 本地开发服务器
+
+http-server + python 混合（localhost:8088 已占用）。在项目根目录运行：
+```powershell
+npx http-server -p 8088
+# 或者
+python -m http.server 8088
+```
+
+**验证页面**：`Ctrl+Shift+R` 强制刷新绕过缓存；DevTools Application → Local Storage 清旧 `qbank_N`。
+
+## 7. 常见坑 & 踩过的雷
+
+| 坑 | 症状 | 解法 |
+|----|------|------|
+| PowerShell 5 不支持 `&&` | 链式命令报语法错 | 用 `;` 或分开 |
+| PowerShell 5 `node script.js` 被阻塞 | 报 ExecutionPolicy | 用 `node.cmd script.js` |
+| `.html` UTF-8 BOM 导致首字符显示异常 | 文件开头有不可见字符 | Write 时用 UTF-8 无 BOM |
+| `convert-questions.js` 跑出来的 JSON 有 `undefined` | 题库 .js 文件里某个字段漏了 | 用 Node `node -e "console.log(JSON.stringify(require('./assets/js/questions/ear.js')))"` 直接解析验证 |
+| localStorage 缓存旧版 ear.json | 题库里还是旧 100 题 | DevTools 手动删 `qbank_0`，或题库加 `ts: Date.now()` 让缓存过期 |
+| review.js entry card 点击只改 DOM 不改 state | 选听音结果加载 Ch01 理论题 | 加 `state.source='chapter'; state.chapter=ch;` |
+| `let`/`const` 写成 `var` 后作用域问题 | 闭包、异步回调里的变量值不对 | review.js 里 timer 变量必须声明在每个 card 独立作用域 |
+| `PlayInterval` 没传 `down: true` | 下行音程被当成上行 | 每次调用检查 options 对象里有没有所有字段 |
+| GitHub push Connection reset | 偶尔失败 | 本地 commit 已完成，直接再 push 即可 |
+
+## 8. 新增听音题目 Checklist
+
+1. 定义 question 对象（按 section 3 格式）
+2. level 1 → 根音 C/D/E/F/G/A，octave=4
+3. 自然音程 13 种全覆盖，不要缺（M2/M3/M6/M7/TT/P1/P4/P5/P8/m2/m3/m6/m7）
+4. chord spec 用 HT.playChord 能识别的格式（`C:maj C:min C:dim C:aug C:dom7 C:min7 C:dim7 C:min7b5`）
+5. 写完 ear.js 后跑 `convert-questions.js` 更新 ear.json
+6. commit + push
+7. 本地清 `qbank_0` + `Ctrl+Shift+R` 验证
+
+## 9. 新增章节内容 Checklist
+
+1. 确定章节主题（对应斯波索宾体系第几章）
+2. 补充斯波索宾 vs 勋伯格/郑英烈/桑桐等争议点
+3. 每节至少 1 个古典音乐具体作品例子（给 mm. 小节号）
+4. 每节至少 1 个流行音乐例子
+5. 每个例子加 `<button class="play-btn" data-prog="...">▶ 听</button>`
+6. callout--example 金色卡片放例子；callout--warm 紫色放体系争议
+7. 新 HTML 文件版本号 +1
+8. commit + push
+9. localhost:8088 验证 play-btn 都能响
+
+## 10. Git 远程
+
+```
+Remote: https://github.com/gdshksh/Music.git
+Branch: main
+本地路径: D:\桌面\知识网站\和弦网站总\和弦网站
+```
